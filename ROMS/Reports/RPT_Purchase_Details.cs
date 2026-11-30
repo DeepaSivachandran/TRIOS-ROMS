@@ -314,7 +314,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaScheduleId {
+        public CrystalDecisions.Shared.IParameterField Parameter_paraStatus {
             get {
                 return this.DataDefinition.ParameterFields[11];
             }
@@ -322,7 +322,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaSupplierId {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaScheduleId {
             get {
                 return this.DataDefinition.ParameterFields[12];
             }
@@ -330,7 +330,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraFromDate {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaSupplierId {
             get {
                 return this.DataDefinition.ParameterFields[13];
             }
@@ -338,7 +338,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraToDate {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraFromDate {
             get {
                 return this.DataDefinition.ParameterFields[14];
             }
@@ -346,7 +346,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraConditionType {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraToDate {
             get {
                 return this.DataDefinition.ParameterFields[15];
             }
@@ -354,9 +354,17 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraType {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraConditionType {
             get {
                 return this.DataDefinition.ParameterFields[16];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraType {
+            get {
+                return this.DataDefinition.ParameterFields[17];
             }
         }
     }

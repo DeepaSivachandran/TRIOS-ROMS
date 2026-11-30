@@ -114,16 +114,16 @@ namespace ROMS
                     //    lblNoRecordsFound.BringToFront();
                     //    return;
                     //}
-                    var selDayIds = cmbMultiUnit.CheckedIds;
-                    if (selDayIds == null || selDayIds.Count == 0)
-                    {
-                        epReport.SetError(cmbMultiUnit, "Please select at least one unit.");
-                        cmbMultiUnit.BackColor = System.Drawing.ColorTranslator.FromHtml("#fabdbd");
-                        tpUnit.ShowAlways = true;
-                        tpUnit.Show("Please select at least one unit.", cmbMultiUnit, 5000);
-                        cmbMultiUnit.Focus();
-                        return;
-                    }
+                    //var selDayIds = cmbMultiUnit.CheckedIds;
+                    //if (selDayIds == null || selDayIds.Count == 0)
+                    //{
+                    //    epReport.SetError(cmbMultiUnit, "Please select at least one unit.");
+                    //    cmbMultiUnit.BackColor = System.Drawing.ColorTranslator.FromHtml("#fabdbd");
+                    //    tpUnit.ShowAlways = true;
+                    //    tpUnit.Show("Please select at least one unit.", cmbMultiUnit, 5000);
+                    //    cmbMultiUnit.Focus();
+                    //    return;
+                    //}
                     udfnSalesProductwise(varFlag);
                 }
             }
