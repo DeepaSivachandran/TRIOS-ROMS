@@ -155,7 +155,16 @@ namespace ROMS
                 {
                     varViewType = 27;
                 }
-                    btnView.Enabled = false;
+                int varPurchaseType = 0;
+                if (Convert.ToInt32(cmbPurchaseType.SelectedValue) == 326)
+                {
+                    varPurchaseType = 1;
+                }
+                else if (Convert.ToInt32(cmbPurchaseType.SelectedValue) == 327)
+                {
+                    varPurchaseType = 2;
+                }
+                btnView.Enabled = false;
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -167,6 +176,8 @@ namespace ROMS
                 TRN_PurchaseEntry objTRN_PurchaseEntry = new TRN_PurchaseEntry();
                 objTRN_PurchaseEntry.ViewType = varViewType;
                 objTRN_PurchaseEntry.paraSupplierType = Convert.ToInt32(cmbSupplierType.SelectedValue);
+                objTRN_PurchaseEntry.paraStatus = Convert.ToInt32(cmbStatus.SelectedValue);
+                objTRN_PurchaseEntry.paraType = varPurchaseType;
                 objTRN_PurchaseEntry.paraEntryType = varInvType;
                 objTRN_PurchaseEntry.paraSupplierID = Convert.ToInt32(lblSupplierCode.Text);
                 objTRN_PurchaseEntry.paraScheduleID = Convert.ToInt32(lblschedleCode.Text);
@@ -207,7 +218,7 @@ namespace ROMS
                         varReportName = "Purchase_DaywiseSummary";
                         objBillreport.SetParameterValue("paraConcern", cmbConcern.Text);
                     }
-                        objBillreport.SetParameterValue("ParaSupplierId", Convert.ToInt32(lblSupplierCode.Text));
+                    objBillreport.SetParameterValue("ParaSupplierId", Convert.ToInt32(lblSupplierCode.Text));
                     objBillreport.SetParameterValue("paraScheduleID", Convert.ToInt32(lblschedleCode.Text));
                     objBillreport.SetParameterValue("paraFromDate", Convert.ToString(dpFromDate.Text));
                     objBillreport.SetParameterValue("paraToDate", Convert.ToString(dpToDate.Text));
@@ -222,6 +233,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
+                    objBillreport.SetParameterValue("paraType", varPurchaseType);
+                    objBillreport.SetParameterValue("paraStatus", Convert.ToInt32(cmbStatus.SelectedValue));
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
@@ -695,8 +708,11 @@ namespace ROMS
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,11) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbSupplierType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,78) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbInvType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (108)", "MST_DisplayText,MSTID", cmbFormat, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0,96) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbPurchaseType, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0,96) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbPurchaseType, "", "MST_DisplayText", "MSTID");
                 //Transaction id 	174
                 objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0) AND MSTID<>0 OR MSTID IN (" + ReportTypeIDs + ") ORDER BY MST_OrderID ASC", "MST_DisplayText,MSTID,MST_ShortName", cmbReportType, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_Status", "STSID IN (0,62,63)", "STS_Name,STSID", cmbStatus, "", "STS_Name", "STSID");
                 objDataBind = null;
                 cmbReportType.SelectedValue = -1;
                 dpFromDate.MinDate = MainForm.pbFYStartDate;
@@ -887,7 +903,7 @@ namespace ROMS
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    cmbPaymentType.Focus();
+                    cmbPurchaseType.Focus();
                 }
             }
             catch (Exception ex)
@@ -1058,11 +1074,11 @@ namespace ROMS
             }
         }
 
-        private void cmbPaymentType_Enter(object sender, EventArgs e)
+        private void cmbPurchaseType_Enter(object sender, EventArgs e)
         {
             try
             {
-                cmbPaymentType.BackColor = Color.LemonChiffon;
+                cmbPurchaseType.BackColor = Color.LemonChiffon;
             }
             catch (Exception ex)
             {
@@ -1071,7 +1087,7 @@ namespace ROMS
             }
         }
 
-        private void cmbPaymentType_KeyDown(object sender, KeyEventArgs e)
+        private void cmbPurchaseType_KeyDown(object sender, KeyEventArgs e)
         {
             try
             {
@@ -1084,10 +1100,10 @@ namespace ROMS
             {
                 objError = new DataError();
                 objError.WriteFile(ex);
-            }
+            } 
         }
 
-        private void cmbPaymentType_KeyPress(object sender, KeyPressEventArgs e)
+        private void cmbPurchaseType_KeyPress(object sender, KeyPressEventArgs e)
         {
             try
             {
@@ -1100,11 +1116,11 @@ namespace ROMS
             }
         }
 
-        private void cmbPaymentType_Leave(object sender, EventArgs e)
+        private void cmbPurchaseType_Leave(object sender, EventArgs e)
         {
             try
             {
-                cmbPaymentType.BackColor = Color.White;
+                cmbPurchaseType.BackColor = Color.White;
             }
             catch (Exception ex)
             {

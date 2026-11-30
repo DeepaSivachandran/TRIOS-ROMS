@@ -48,7 +48,7 @@
             this.label7 = new System.Windows.Forms.Label();
             this.cmbStatus = new System.Windows.Forms.ComboBox();
             this.label6 = new System.Windows.Forms.Label();
-            this.cmbPaymentType = new System.Windows.Forms.ComboBox();
+            this.cmbPurchaseType = new System.Windows.Forms.ComboBox();
             this.cmbConcern = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
             this.cmbReportType = new System.Windows.Forms.ComboBox();
@@ -237,7 +237,7 @@
             this.grpfilter.Controls.Add(this.label7);
             this.grpfilter.Controls.Add(this.cmbStatus);
             this.grpfilter.Controls.Add(this.label6);
-            this.grpfilter.Controls.Add(this.cmbPaymentType);
+            this.grpfilter.Controls.Add(this.cmbPurchaseType);
             this.grpfilter.Controls.Add(this.cmbConcern);
             this.grpfilter.Controls.Add(this.label10);
             this.grpfilter.Controls.Add(this.cmbReportType);
@@ -281,7 +281,7 @@
             this.cmbStatus.Location = new System.Drawing.Point(1164, 43);
             this.cmbStatus.Name = "cmbStatus";
             this.cmbStatus.Size = new System.Drawing.Size(96, 27);
-            this.cmbStatus.TabIndex = 111111189;
+            this.cmbStatus.TabIndex = 8;
             this.cmbStatus.Enter += new System.EventHandler(this.cmbStatus_Enter);
             this.cmbStatus.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cmbStatus_KeyDown);
             this.cmbStatus.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.cmbStatus_KeyPress);
@@ -293,22 +293,22 @@
             this.label6.Font = new System.Drawing.Font("Oswald Regular", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label6.Location = new System.Drawing.Point(1051, 23);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(84, 20);
+            this.label6.Size = new System.Drawing.Size(87, 20);
             this.label6.TabIndex = 111111188;
-            this.label6.Text = "Payment Type";
+            this.label6.Text = "Purchase Type";
             // 
-            // cmbPaymentType
+            // cmbPurchaseType
             // 
-            this.cmbPaymentType.Font = new System.Drawing.Font("Oswald Regular", 10.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbPaymentType.FormattingEnabled = true;
-            this.cmbPaymentType.Location = new System.Drawing.Point(1051, 43);
-            this.cmbPaymentType.Name = "cmbPaymentType";
-            this.cmbPaymentType.Size = new System.Drawing.Size(107, 27);
-            this.cmbPaymentType.TabIndex = 111111187;
-            this.cmbPaymentType.Enter += new System.EventHandler(this.cmbPaymentType_Enter);
-            this.cmbPaymentType.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cmbPaymentType_KeyDown);
-            this.cmbPaymentType.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.cmbPaymentType_KeyPress);
-            this.cmbPaymentType.Leave += new System.EventHandler(this.cmbPaymentType_Leave);
+            this.cmbPurchaseType.Font = new System.Drawing.Font("Oswald Regular", 10.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbPurchaseType.FormattingEnabled = true;
+            this.cmbPurchaseType.Location = new System.Drawing.Point(1051, 43);
+            this.cmbPurchaseType.Name = "cmbPurchaseType";
+            this.cmbPurchaseType.Size = new System.Drawing.Size(107, 27);
+            this.cmbPurchaseType.TabIndex = 7;
+            this.cmbPurchaseType.Enter += new System.EventHandler(this.cmbPurchaseType_Enter);
+            this.cmbPurchaseType.KeyDown += new System.Windows.Forms.KeyEventHandler(this.cmbPurchaseType_KeyDown);
+            this.cmbPurchaseType.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.cmbPurchaseType_KeyPress);
+            this.cmbPurchaseType.Leave += new System.EventHandler(this.cmbPurchaseType_Leave);
             // 
             // cmbConcern
             // 
@@ -359,7 +359,7 @@
             this.btnTelegram.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.btnTelegram.Name = "btnTelegram";
             this.btnTelegram.Size = new System.Drawing.Size(33, 29);
-            this.btnTelegram.TabIndex = 8;
+            this.btnTelegram.TabIndex = 10;
             this.btnTelegram.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnTelegram.UseVisualStyleBackColor = true;
             this.btnTelegram.Click += new System.EventHandler(this.btnTelegram_Click);
@@ -527,7 +527,7 @@
             this.btnView.Margin = new System.Windows.Forms.Padding(3, 5, 3, 5);
             this.btnView.Name = "btnView";
             this.btnView.Size = new System.Drawing.Size(33, 29);
-            this.btnView.TabIndex = 7;
+            this.btnView.TabIndex = 9;
             this.btnView.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             this.btnView.UseVisualStyleBackColor = true;
             this.btnView.Click += new System.EventHandler(this.BtnListPrint_Click);
@@ -651,7 +651,7 @@
         private System.Windows.Forms.ErrorProvider epReportError;
         private System.Windows.Forms.ComboBox cmbConcern;
         private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.ComboBox cmbPaymentType;
+        private System.Windows.Forms.ComboBox cmbPurchaseType;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.ComboBox cmbStatus;
