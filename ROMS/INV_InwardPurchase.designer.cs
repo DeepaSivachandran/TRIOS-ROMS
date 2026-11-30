@@ -150,6 +150,7 @@
             this.clmFinalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmEntrytypeProID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmStickerFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clmPurAppErrCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmStatus = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.clmStickerPrint = new System.Windows.Forms.DataGridViewImageColumn();
             this.clmRemove = new System.Windows.Forms.DataGridViewImageColumn();
@@ -340,6 +341,7 @@
             this.clmFinalQty,
             this.clmEntrytypeProID,
             this.clmStickerFlag,
+            this.clmPurAppErrCount,
             this.clmStatus,
             this.clmStickerPrint,
             this.clmRemove});
@@ -820,7 +822,7 @@
             this.lblReturn.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblReturn.Location = new System.Drawing.Point(245, 45);
             this.lblReturn.Name = "lblReturn";
-            this.lblReturn.Size = new System.Drawing.Size(37, 16);
+            this.lblReturn.Size = new System.Drawing.Size(36, 16);
             this.lblReturn.TabIndex = 1111217;
             this.lblReturn.Text = "Retrun";
             this.lblReturn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -833,7 +835,7 @@
             this.lblSuppliername.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblSuppliername.Location = new System.Drawing.Point(9, 17);
             this.lblSuppliername.Name = "lblSuppliername";
-            this.lblSuppliername.Size = new System.Drawing.Size(42, 16);
+            this.lblSuppliername.Size = new System.Drawing.Size(41, 16);
             this.lblSuppliername.TabIndex = 1111211;
             this.lblSuppliername.Text = "supplier";
             this.lblSuppliername.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -858,7 +860,7 @@
             this.lblSupplierCity.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSupplierCity.Location = new System.Drawing.Point(9, 31);
             this.lblSupplierCity.Name = "lblSupplierCity";
-            this.lblSupplierCity.Size = new System.Drawing.Size(25, 16);
+            this.lblSupplierCity.Size = new System.Drawing.Size(24, 16);
             this.lblSupplierCity.TabIndex = 1111212;
             this.lblSupplierCity.Text = "city";
             this.lblSupplierCity.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -882,7 +884,7 @@
             this.lblsupplierGST.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblsupplierGST.Location = new System.Drawing.Point(9, 45);
             this.lblsupplierGST.Name = "lblsupplierGST";
-            this.lblsupplierGST.Size = new System.Drawing.Size(21, 16);
+            this.lblsupplierGST.Size = new System.Drawing.Size(20, 16);
             this.lblsupplierGST.TabIndex = 1111213;
             this.lblsupplierGST.Text = "gst";
             this.lblsupplierGST.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -1346,6 +1348,12 @@
             this.clmStickerFlag.Name = "clmStickerFlag";
             this.clmStickerFlag.Visible = false;
             // 
+            // clmPurAppErrCount
+            // 
+            this.clmPurAppErrCount.HeaderText = "PurAppErrCount";
+            this.clmPurAppErrCount.Name = "clmPurAppErrCount";
+            this.clmPurAppErrCount.ReadOnly = true;
+            // 
             // clmStatus
             // 
             this.clmStatus.DataPropertyName = "Status";
@@ -1512,6 +1520,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn clmFinalQty;
         private System.Windows.Forms.DataGridViewTextBoxColumn clmEntrytypeProID;
         private System.Windows.Forms.DataGridViewTextBoxColumn clmStickerFlag;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clmPurAppErrCount;
         private System.Windows.Forms.DataGridViewComboBoxColumn clmStatus;
         private System.Windows.Forms.DataGridViewImageColumn clmStickerPrint;
         private System.Windows.Forms.DataGridViewImageColumn clmRemove;

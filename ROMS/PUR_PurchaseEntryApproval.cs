@@ -13,6 +13,7 @@ namespace ROMS
     public partial class PUR_PurchaseEntryApproval : Form
     {
         DataTable dtTaxTable = new DataTable();
+        DataTable dtRefresh = new DataTable();
         DateTime varmaxdate;
         DataValidation objValidation = new DataValidation();
         DataError objError;
@@ -740,15 +741,16 @@ namespace ROMS
                 MainForm objMainForm = new MainForm();
                 dtTaxTable = new DataTable();
                 objMainForm.udfnGetDefaultCompany();
+                udfnRefreshTable();
                 dtTaxTable.Columns.Add("GST%", typeof(string));
                 dtTaxTable.Columns.Add("Taxable Value", typeof(decimal));
                 dtTaxTable.Columns.Add("Tax Value", typeof(decimal));
-                dtTaxTable.Columns.Add("IGST%", typeof(decimal));
-                dtTaxTable.Columns.Add("IGST Tax Value", typeof(decimal));
-                dtTaxTable.Columns.Add("SGST%", typeof(decimal)); 
-                dtTaxTable.Columns.Add("SGST Tax Value", typeof(decimal));
-                dtTaxTable.Columns.Add("CGST%", typeof(decimal));
-                dtTaxTable.Columns.Add("CGST Tax Value", typeof(decimal));
+                dtTaxTable.Columns.Add("IGST%", typeof(string));
+                dtTaxTable.Columns.Add("IGST", typeof(decimal));
+                dtTaxTable.Columns.Add("SGST%", typeof(string));
+                dtTaxTable.Columns.Add("SGST", typeof(decimal));
+                dtTaxTable.Columns.Add("CGST%", typeof(string));
+                dtTaxTable.Columns.Add("CGST", typeof(decimal));
                 udfnDropdownLoad();
                 if (pbPurchaseno == "0")
                 {
@@ -1019,6 +1021,8 @@ namespace ROMS
                                     , Convert.ToString(objDs.Tables[1].Rows[i]["GRNID"]), Convert.ToDecimal(objDs.Tables[1].Rows[i]["TotQty"]), Convert.ToDecimal(objDs.Tables[1].Rows[i]["GRNQty"])
                                     , Convert.ToDecimal(objDs.Tables[1].Rows[i]["DCQty"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPRID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["MRP Flag"]) , Convert.ToInt32(objDs.Tables[1].Rows[i]["ID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["InvFlag"]), Convert.ToString(objDs.Tables[1].Rows[i]["PURPR_HSNID"]),
                                     Convert.ToInt32(objDs.Tables[1].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["GRNAPR_Reason"]));
+
+                                    dtRefresh.Rows.Add(Convert.ToInt16(objDs.Tables[1].Rows[i]["PRID"]), Convert.ToInt16(objDs.Tables[1].Rows[i]["PURPR_HSNID"]) );
 
                                     grdSupplierList.Columns["clmProTname"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
                                     //grdSupplierList.Columns["clmAddPro"].Visible = false;
@@ -3348,7 +3352,7 @@ namespace ROMS
                             , Convert.ToString(objDs.Tables[0].Rows[i]["ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["PRID"]), Convert.ToString(objDs.Tables[0].Rows[i]["HSNID"]), Convert.ToString(objDs.Tables[0].Rows[i]["Gst value"]),
                             Convert.ToString(objDs.Tables[0].Rows[i]["PURPR_SLID"]), Convert.ToString(objDs.Tables[0].Rows[i]["PURPR_RKID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPRID"]), Convert.ToString(objDs.Tables[0].Rows[i]["MST_DisplayText"]), 
                             Convert.ToString(objDs.Tables[0].Rows[i]["DC Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Inv Flag"]),Convert.ToString(objDs.Tables[0].Rows[i]["Costing"]),
-                            0,0,0,0,0,0, Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_Parent_PURPRID"]));
+                            0,0,0,0,0,0, Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_Parent_PURPRID"]),0);
                             if (Convert.ToString(objDs.Tables[0].Rows[i]["INVQTY"]) != "")
                             {
                                 if (varInvQty == 0)
@@ -3534,7 +3538,7 @@ namespace ROMS
                                  varDisAmtErr = 0, varDisPerErr = 0 , varPURID=0 , varPRID=0, varcheck = 0, varProMRPErr = 0 , varProExpiryErr = 0 , varProBatchErr=0;
                             decimal varGrnMrp = 0, varInvoiceMrp = 0, varPurchaseRate = 0, varPoqty = 0, varInvoiceqty = 0, varReceivedqty = 0, varDiffQty = 0, varFreeqty = 0,
                                 varDisPer = 0, varDisAmt = 0, varTaxValue = 0, varGSTper = 0, varGSTAmt = 0, varNetAmt = 0, varCosting = 0, varShelfLifePer = 0, varTotqty = 0, varGRNqty = 0, varDCqty = 0,
-                                varDiscountValue = 0, varCGSTPer = 0, varCGSTAmnt = 0, varSGSTPer = 0, varSGSTAmnt = 0, varISGSTPer = 0, varIGSTAmnt = 0;
+                                varDiscountValue = 0, varCGSTPer = 0, varCGSTAmnt = 0, varSGSTPer = 0, varSGSTAmnt = 0, varISGSTPer = 0, varIGSTAmnt = 0,varHSNResetFlag = 0;
                             string varExpiryDate = "", varBatch = ""; 
                             varPURPRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmPURPRID"].Value);
                             varPRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["proid"].Value);
@@ -3612,12 +3616,19 @@ namespace ROMS
                                     varcheck = 63;
                                 }
                             }
+
+                            if(Convert.ToString(grdPurchaseList.Rows[i].Cells["clmHSNResetFlag"].Value) != "")
+                            {
+                                varHSNResetFlag = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmHSNResetFlag"].Value);
+                                varHsnId = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["hsnid"].Value);
+                            }
+                            
                             if (varcount==0)
                             {
                                 objPurchaseentryApprovalError.Rows.Add(pbPurchaseno, varPRID,varutid, varGrnMrp, varInvoiceMrp, varExpiryDate, varBatch, varSlid, varRkid, varHsnId, varPurchaseRate,  varPoqty,
                                     varInvoiceqty, varReceivedqty, varDiffQty, varFreeqty,varDisPer, varDisAmt, varTaxValue, varGSTper, varGSTAmt, varNetAmt, 
                                 varCosting, varShelfLife, varShelfLifeValue, varShelfLifePer, varError, varPoid, varBatchNoStatus, varBatchNoGeneration, varShelfLifeFlag, varShelfLifeStatus, 
-                                varPURPR_ID,varTotqty, varGRNqty, varDCqty, varPURPRID, varID, varDiscountValue, varCGSTPer, varSGSTPer,varCGSTAmnt, varSGSTAmnt, varISGSTPer, varIGSTAmnt, varMRPerr, varPurchaseRateErr,
+                                varPURPR_ID,varTotqty, varGRNqty, varDCqty, varPURPRID, varHSNResetFlag, varDiscountValue, varCGSTPer, varSGSTPer,varCGSTAmnt, varSGSTAmnt, varISGSTPer, varIGSTAmnt, varMRPerr, varPurchaseRateErr,
                                 varExpiryErr,  varBatchErr, varInvoiceQtyErr, varReceivedQtyErr, varFreeQtyErr, varDisAmtErr, varDisPerErr, varcheck,varProMRPErr,varProBatchErr,varProExpiryErr);
                             } 
                         }
@@ -3925,36 +3936,51 @@ namespace ROMS
 
                 dtTaxTable = varTaxData.Select(item => dtTaxTable.LoadDataRow(new object[]
                 { item.GST, item.Tax.ToString("0.00"),(item.GSTamount).ToString("0.00"),
-                 Convert.ToDecimal(item.GST),(item.IGSTamount).ToString("0.00"),
+                 Convert.ToDecimal(item.GST).ToString("0.0"),(item.IGSTamount).ToString("0.00"),
                 (Convert.ToDecimal(item.GST)/2).ToString("0.0"),(item.SGSTamount).ToString("0.00"),
                 (Convert.ToDecimal(item.GST)/2).ToString("0.0"),(item.CGSTamount).ToString("0.00")
                 }, false)).CopyToDataTable();
 
-                var varTaxValue = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("Tax Value")).ToString();
-                var varIGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("IGST")).ToString();
-                var varCGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("CGST")).ToString();
-                var varSGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("CGST")).ToString();
+                //var varTaxableValue = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("Taxable Value")).ToString();
+                //var varTaxValue = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("Tax Value")).ToString();
+                //var varIGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("IGST%")).ToString();
+                //var varCGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("CGST%")).ToString();
+                //var varSGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("SGST%")).ToString();
 
-                dtTaxTable.Rows.Add("Total", 0, Convert.ToDecimal(varTaxValue), "", Convert.ToDecimal(varIGST), "",
+
+                decimal varTaxableValue = dtTaxTable.AsEnumerable() .Sum(x => x.Field<decimal?>("Taxable Value") ?? 0m);
+
+                decimal varTaxValue = dtTaxTable.AsEnumerable() .Sum(x => x.Field<decimal?>("Tax Value") ?? 0m);
+
+                decimal varIGST = dtTaxTable.AsEnumerable() .Sum(x => x.Field<decimal?>("IGST") ?? 0m);
+
+                decimal varCGST = dtTaxTable.AsEnumerable() .Sum(x => x.Field<decimal?>("CGST") ?? 0m);
+
+                decimal varSGST = dtTaxTable.AsEnumerable() .Sum(x => x.Field<decimal?>("SGST") ?? 0m);
+
+
+
+
+                dtTaxTable.Rows.Add("Total", Convert.ToDecimal(varTaxableValue), Convert.ToDecimal(varTaxValue), "", Convert.ToDecimal(varIGST), "",
                     Convert.ToDecimal(varSGST), "", Convert.ToDecimal(varCGST));
                 grdTaxDetails.DataSource = dtTaxTable;
-                grdTaxDetails.Columns["GST%"].Width = 60;
+                grdTaxDetails.Columns["GST%"].Width = 40;
                 grdTaxDetails.Columns["Taxable Value"].Width = 80;
 
-                grdTaxDetails.Columns["Tax Value"].Width = 40;
+                grdTaxDetails.Columns["Tax Value"].Width = 90;
                 grdTaxDetails.Columns["IGST%"].Width = 45;
                 grdTaxDetails.Columns["CGST%"].Width = 45;
                 grdTaxDetails.Columns["SGST%"].Width = 45;
-                grdTaxDetails.Columns["IGST Value"].Width = 80;
-                grdTaxDetails.Columns["CGST Value"].Width = 80;
-                grdTaxDetails.Columns["SGST Value"].Width = 80;
+                grdTaxDetails.Columns["IGST"].Width = 80;
+                grdTaxDetails.Columns["CGST"].Width = 80;
+                grdTaxDetails.Columns["SGST"].Width = 80;
                 grdTaxDetails.Columns["GST%"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 grdTaxDetails.Columns["IGST%"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 grdTaxDetails.Columns["SGST%"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 grdTaxDetails.Columns["Taxable Value"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                grdTaxDetails.Columns["IGST Value"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                grdTaxDetails.Columns["CGST Value"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                grdTaxDetails.Columns["SGST Value"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                grdTaxDetails.Columns["IGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                grdTaxDetails.Columns["CGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                grdTaxDetails.Columns["SGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                 grdTaxDetails.Columns["Tax Value"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
 
                 if (grdTaxDetails.Rows.Count != 0)
@@ -3967,21 +3993,21 @@ namespace ROMS
                 {
                     grdTaxDetails.Columns["SGST%"].Visible = false;
                     grdTaxDetails.Columns["CGST%"].Visible = false;
-                    grdTaxDetails.Columns["SGST Value"].Visible = false;
-                    grdTaxDetails.Columns["CGST Value"].Visible = false;
+                    grdTaxDetails.Columns["SGST"].Visible = false;
+                    grdTaxDetails.Columns["CGST"].Visible = false;
                     grdTaxDetails.Columns["IGST%"].Visible = true;
-                    grdTaxDetails.Columns["IGST Value"].Visible = true;
+                    grdTaxDetails.Columns["IGST"].Visible = true;
                 }
                 else
                 {
                     grdTaxDetails.Columns["GST%"].Visible = true;
                     grdTaxDetails.Columns["CGST%"].Visible = true;
-                    grdTaxDetails.Columns["SGST Value"].Visible = true;
-                    grdTaxDetails.Columns["CGST Value"].Visible = true;
+                    grdTaxDetails.Columns["SGST"].Visible = true;
+                    grdTaxDetails.Columns["CGST"].Visible = true;
                     grdTaxDetails.Columns["GST%"].Visible = true;
                     grdTaxDetails.Columns["CGST%"].Visible = true;
                     grdTaxDetails.Columns["IGST%"].Visible = false;
-                    grdTaxDetails.Columns["IGST Value"].Visible = false;
+                    grdTaxDetails.Columns["IGST"].Visible = false;
                 }
                 //grdTaxDetails.Columns["Taxable Value"].Visible = false;
             }
@@ -4444,6 +4470,163 @@ namespace ROMS
             }
         }
 
+        private void btnHSNRefresh_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (grdSupplierList.Rows.Count > 0)
+                {
+                    SPDataService objDServ = new SPDataService();
+                    string varMessage = objDServ.udfnGetMessages(133);
+                    objDServ.CloseConnection();
+                    DialogResult dialogResult = MessageBox.Show(varMessage, "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (dialogResult == DialogResult.Yes)
+                    {
+                        udfnRefresh();
+                    }
+                }
+                else
+                {
+                    SPDataService objDServ = new SPDataService();
+                    string varMessage = objDServ.udfnGetMessages(79);
+                    objDServ.CloseConnection();
+                    DialogResult dialogResult = MessageBox.Show(varMessage, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally { lblTpro.Text = Convert.ToString(grdSupplierList.Rows.Count); }
+        }
+        public void udfnRefreshTable()
+        {
+            try
+            {
+                dtRefresh = new DataTable();
+                dtRefresh.Columns.Add("PURPR_PRID", typeof(int));
+                dtRefresh.Columns.Add("PURPR_HSNID", typeof(int)); 
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnRefresh()
+        {
+            try
+            {
+                if (Convert.ToString(grdSupplierList.Rows.Count) != "0")
+                {
+
+                    SPDataService objspdservice = new SPDataService();
+                    DataSet objDs = new DataSet();
+                    TRN_PurchaseEntry objTRN_PurchaseEntry = new TRN_PurchaseEntry();
+                    objTRN_PurchaseEntry.ViewType = 17;
+                    objTRN_PurchaseEntry.ParaPurchaseRefresh = dtRefresh;
+                    objTRN_PurchaseEntry.paraDate = Convert.ToString(dpVoucherDate.Text);
+                    objDs = objspdservice.udfnGetPurchaseEntry(objTRN_PurchaseEntry);
+                    objspdservice.CloseConnection();
+
+                    if (objDs.Tables[0].Rows.Count != 0)
+                    {
+                        for (int i = 0; i < grdSupplierList.RowCount; i++)
+                        {
+                            int RefreshPRID = 0, Tab1PRID = 0, Tab2PRID = 0, varPurEntryApprovalStsID=0 ;
+                            varPurEntryApprovalStsID= Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value);
+                            Tab1PRID = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmProid"].Value);
+                            Tab2PRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["proid"].Value);
+                            RefreshPRID = Convert.ToInt32(objDs.Tables[0].Rows[i]["PRID"]);
+
+                            if (varPurEntryApprovalStsID != 63)
+                            { 
+                                var result = objDs.Tables[0].AsEnumerable()
+                                .Where(r => r.Field<int>("PRID") == Tab1PRID)
+                                .Select(r => new
+                                {
+                                    PRID = r.Field<int>("PRID"),
+                                    PR_HSNID = r.Field<int>("PR_HSNID"),
+                                    HSN_Name = r.Field<string>("HSN_Name"),
+                                    HSN_Code = r.Field<string>("HSN_Code"),
+                                    GST_Text = r.Field<string>("GST_Text"),
+                                    CGST = r.Field<string>("CGST"),
+                                    SGST = r.Field<string>("SGST"),
+                                    IGST = r.Field<string>("IGST"),
+                                    GST_Value = r.Field<string>("GST_Value")
+                                })
+                                  .ToList();
+
+
+                                if (result.Count != 0)
+                                {
+                                    grdSupplierList.Rows[i].Cells["clmHSNid"].Value = Convert.ToString(result[0].PR_HSNID);
+
+                                    if (i <= grdPurchaseList.RowCount)
+                                    {
+                                        grdPurchaseList.Rows[i].Cells["hsnid"].Value = Convert.ToString(result[0].PR_HSNID);
+                                        grdPurchaseList.Rows[i].Cells["clmHSN"].Value = Convert.ToString(result[0].HSN_Name);
+                                        grdPurchaseList.Rows[i].Cells["clmHSNCode"].Value = Convert.ToString(result[0].HSN_Code);
+                                        grdPurchaseList.Rows[i].Cells["clmHSNGST"].Value = Convert.ToString(result[0].GST_Text);
+                                        grdPurchaseList.Rows[i].Cells["clmGstper"].Value = Convert.ToString(result[0].GST_Value);
+                                        grdPurchaseList.Rows[i].Cells["clmCGST"].Value = Convert.ToString(result[0].CGST);
+                                        grdPurchaseList.Rows[i].Cells["clmSGST"].Value = Convert.ToString(result[0].SGST);
+                                        grdPurchaseList.Rows[i].Cells["clmIGST"].Value = Convert.ToString(result[0].IGST);
+                                        grdPurchaseList.Rows[i].Cells["GstValue"].Value = Convert.ToString(result[0].GST_Value);
+
+                                        PbGstamt = 0; PbNetamt = 0; pbDiffQty = 0; PbDiscamt = 0; PbTaxvalue = 0; pbDisper = 0;
+                                        pbCostingRate = 0; PbSGstamt = 0; PbCGstamt = 0; PbIGstamt = 0;
+                                        decimal varInvQty = 0, varRecQty = 0, varDiffQty = 0, varFreeQty = 0, varPurchaseRate = 0;
+                                        if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmInvQty"].Value)) != "")
+                                        { varInvQty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmInvQty"].Value); }
+                                        if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmRecqty"].Value)) != "")
+                                        { varRecQty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value); }
+                                        if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmDiffqty"].Value)) != "")
+                                        { varDiffQty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmDiffqty"].Value); }
+                                        if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmFreeqty"].Value)) != "")
+                                        { varFreeQty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmFreeqty"].Value); }
+                                        if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value)) != "")
+                                        {
+                                            string mrp = string.Format("{0:0.000}", Math.Round(Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value), 6, MidpointRounding.AwayFromZero));
+                                            grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value = mrp;
+                                            varPurchaseRate = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value);
+                                        }
+                                        decimal varCellDiscAmt = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Value)) != "") { varCellDiscAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Value); }
+                                        decimal varTaxValue = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmTax"].Value)) != "") { varTaxValue = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmTax"].Value); }
+                                        decimal varGstAmt = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmGstamt"].Value)) != "") { varGstAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmGstamt"].Value); }
+                                        decimal varNetAmt = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmnetamt"].Value)) != "") { varNetAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmnetamt"].Value); }
+                                        decimal varDiscPer = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value)) != "") { varDiscPer = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value); }
+                                        int varHSNGSTValue = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["GstValue"].Value)) != "") { varHSNGSTValue = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["GstValue"].Value); }
+                                        udfnValuesCalcultaion(varInvQty, varRecQty, varDiffQty, varPurchaseRate, varCellDiscAmt, varTaxValue, varGstAmt, varNetAmt, varDiscPer, varHSNGSTValue, varFreeQty);
+
+                                        grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Value = PbDiscamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmCosting"].Value = pbCostingRate.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmGstamt"].Value = PbGstamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmSGstamt"].Value = PbSGstamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmCGstamt"].Value = PbCGstamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmIGstamt"].Value = PbIGstamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmnetamt"].Value = PbNetamt.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmTax"].Value = PbTaxvalue.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmDiscountValue"].Value = PbDicountValue.ToString("0.00");
+                                        grdPurchaseList.Rows[i].Cells["clmHSNResetFlag"].Value = 1;
+                                    }
+                                }
+                            }
+                        }
+                        udfnSubtotCalc();
+                        udfnGstvalue();
+                        udfnLoadingGrandTotCalculation();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+
+            }
+        }
         private void cmbEInvoice_Leave(object sender, EventArgs e)
         {
             try
@@ -7091,46 +7274,6 @@ namespace ROMS
                 objError.WriteFile(ex);
 
             }
-        }
-
-        private void BtnClear_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (grdSupplierList.Rows.Count > 0)
-                {
-                    SPDataService objDServ = new SPDataService();
-                    string varMessage = objDServ.udfnGetMessages(104);
-                    objDServ.CloseConnection();
-                    DialogResult dialogResult = MessageBox.Show(varMessage, "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                    if (dialogResult == DialogResult.Yes)
-                    {
-                        pbRefreshFlag = 1;
-                        for (int i = grdSupplierList.Rows.Count - 1; i >= 0; i--)
-                        {
-                            grdSupplierList.Rows.RemoveAt(i);
-                            lblNoRecordsFound.Visible = true;
-                            lblNoRecordsFound.BringToFront();
-                            grdReurnDC.Rows.Clear();
-                            grdPODetails.Rows.Clear();
-                            lblFinishedNoRecord.Visible = true;
-                        }
-                    }
-                }
-                else
-                {
-                    SPDataService objDServ = new SPDataService();
-                    string varMessage = objDServ.udfnGetMessages(79);
-                    objDServ.CloseConnection();
-                    DialogResult dialogResult = MessageBox.Show(varMessage, "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                objError = new DataError();
-                objError.WriteFile(ex);
-            }
-            finally { lblTpro.Text = Convert.ToString(grdSupplierList.Rows.Count); }
         }
 
         private void TxtInvoiceamt_KeyPress(object sender, KeyPressEventArgs e)

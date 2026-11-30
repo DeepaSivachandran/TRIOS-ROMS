@@ -22,6 +22,7 @@ namespace ROMS
         public string varStatus = "", varPurApproved = "0";
         DataTable dtInwardPurchase = new DataTable();
         DataTable dtChkProducts = new DataTable();
+        DataTable dtPurErrProduct = new DataTable();
         ToolTip tpInwardNo = new ToolTip();
         bool varVoucherSkip = false;
         public int varClose = 0, varDateChange = 0, varPurchaseStatus = 0, varQuantityErr = 0, varError = 0;
@@ -30,6 +31,7 @@ namespace ROMS
         public int varErrorQty = 0, varStsErr = 0;
         public string varTempExpiryDate = "0", varExpiryDate = "";
         public string varGIPTransDate="";
+        //varEditFlag=0 from queue list and varEditFlag=1 from inward list
         public INV_InwardPurchase()
         {
             InitializeComponent();
@@ -39,6 +41,7 @@ namespace ROMS
         {
             try
             {
+              
                 if (varClose == 1)
                 {
                     this.BeginInvoke(new MethodInvoker(Close));
@@ -343,6 +346,18 @@ namespace ROMS
                 dtChkProducts.Columns.Add("GIPPR_InvoiceExpiryDate", typeof(string));
                 dtChkProducts.Columns.Add("GIPPR_InvoiceBatchNo", typeof(string));
                 dtChkProducts.Columns.Add("GIPPR_InvoiceMRP", typeof(decimal));
+
+
+                dtPurErrProduct.TableName = "TRN_Purchase_Products";
+                dtPurErrProduct.Columns.Add("SNo", typeof(int));
+                dtPurErrProduct.Columns.Add("ProMRP", typeof(decimal));
+                dtPurErrProduct.Columns.Add("InvMRP", typeof(decimal));
+                dtPurErrProduct.Columns.Add("InvExpDate", typeof(string));
+                dtPurErrProduct.Columns.Add("ProExpDate", typeof(string));
+                dtPurErrProduct.Columns.Add("ProBatchNo", typeof(string));
+                dtPurErrProduct.Columns.Add("InvBatchNo", typeof(string));
+                dtPurErrProduct.Columns.Add("PRID", typeof(int));  
+                dtPurErrProduct.Columns.Add("Id", typeof(int));  
             }
             catch (Exception ex)
             {
@@ -726,10 +741,33 @@ namespace ROMS
                                 MainForm.objLabelCount.ShowDialog();
                             }
                             break;
+                        
                     }
                 }
             }
             catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnUpdatetheValue(int Id,int rowIndex)
+        {
+            try
+            {
+                var errRow = dtPurErrProduct.AsEnumerable().FirstOrDefault(x => x.Field<int>("Id") == Convert.ToInt32(Id));
+
+                if (errRow != null)
+                {
+                    grdInward.Rows[rowIndex].Cells["clmMRP"].Value = errRow["ProMRP"];
+                    grdInward.Rows[rowIndex].Cells["clmInvoiceMRP"].Value = errRow["InvMRP"];
+                    grdInward.Rows[rowIndex].Cells["clmInvoiceExpiryDate"].Value = errRow["InvExpDate"];
+                    grdInward.Rows[rowIndex].Cells["clmExpiryDate"].Value = errRow["ProExpDate"];
+                    grdInward.Rows[rowIndex].Cells["clmBatchNo"].Value = errRow["ProBatchNo"];
+                    grdInward.Rows[rowIndex].Cells["clmInvoiceBatchNo"].Value = errRow["InvBatchNo"];
+                }
+            }
+             catch (Exception ex)
             {
                 objError = new DataError();
                 objError.WriteFile(ex);
@@ -3106,7 +3144,23 @@ namespace ROMS
                             }
                         }
                     }
-                }
+                    if (e.ColumnIndex == grdInward.Columns["clmStatus"].Index && e.RowIndex >= 0)
+                    { 
+                            int errflag = 0, Id = 0, RIndex = 0, stsid = 0;
+                            errflag = Convert.ToInt32(grdInward.CurrentRow.Cells["clmPurAppErrCount"].Value);
+                            Id = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value); 
+                            RIndex = Convert.ToInt32(grdInward.CurrentRow.Index);
+
+                            if (errflag != 0)
+                            {
+                                DialogResult dialogResult = MessageBox.Show("There is a changes in the product value.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                                if (dialogResult == DialogResult.Yes)
+                                {
+                                    udfnUpdatetheValue(Id, RIndex);
+                                }
+                            } 
+                        }
+                    }
             }
             catch (Exception ex)
             {
@@ -3163,8 +3217,7 @@ namespace ROMS
             try
             {
                 if (varID!=0 || varInwardId !=0 )
-                {
-                   
+                { 
                     varPurApproved = "0";
                     int varviewtype = 0;
                     if (varEditFlag == 1)
@@ -3349,12 +3402,16 @@ namespace ROMS
                                             ,Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Generation"]), Convert.ToString(objDs.Tables[0].Rows[i]["Shelflife Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["MRP Flag"]), 
                                            Convert.ToString(objDs.Tables[0].Rows[i]["Disable"]), Convert.ToString(objDs.Tables[0].Rows[i]["UnReadable"]), Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Stock Qty"]),0, Convert.ToString(objDs.Tables[0].Rows[i]["RM Flag"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["actuallife"]), 
                                            Convert.ToDecimal(objDs.Tables[0].Rows[i]["Per"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeValue"]), Convert.ToString(objDs.Tables[0].Rows[i]["SheflifeStatus"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeType"]), Convert.ToString(objDs.Tables[0].Rows[i]["Reason"]),
-                                           Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]));
+                                           Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]),Convert.ToString(objDs.Tables[0].Rows[i]["ProErrFlag"]));
                                     udfnStatus();
                                     if(varEditFlag==0)
                                     {
                                         grdInward.Rows[i].Cells["clmStatus"].Value = Convert.ToInt32(objDs.Tables[0].Rows[i]["PR_STSID"]);
-                                        grdInward.Rows[i].Cells["clmStatus"].Value = 82;
+                                        if(Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 63)
+                                        {
+                                            grdInward.Rows[i].Cells["clmStatus"].Value = 82;
+                                        }
+                                        else { grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true; }
                                     }
                                     else
                                     {
@@ -3368,6 +3425,10 @@ namespace ROMS
                                             //grdGrnlist.Rows[i].Cells["clmShopQty"].Style.BackColor = Color.LightGray;
                                         }
                                         if(Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value) == 82)
+                                        {
+                                            grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true;
+                                        }
+                                        if (Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 62)
                                         {
                                             grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true;
                                         }
@@ -3537,6 +3598,13 @@ namespace ROMS
                                         txttotalProduct.Enabled = false;
                                     }
                                 }
+                            }
+                            if (objDs.Tables[5].Rows.Count != 0)
+                            {
+                                dtPurErrProduct.Rows.Add(Convert.ToInt32(objDs.Tables[5].Rows[0]["S.No."]), Convert.ToDecimal(objDs.Tables[5].Rows[0]["ProMRP"]),
+                                    Convert.ToDecimal(objDs.Tables[5].Rows[0]["InvMRP"]), 
+                                    Convert.ToString(objDs.Tables[5].Rows[0]["InvExpDate"]), Convert.ToString(objDs.Tables[5].Rows[0]["ProExpDate"]), Convert.ToString(objDs.Tables[5].Rows[0]["ProBatchNo"]), Convert.ToString(objDs.Tables[5].Rows[0]["InvBatchNo"]), Convert.ToInt32(objDs.Tables[5].Rows[0]["Prid"]),
+                                    Convert.ToInt32(objDs.Tables[5].Rows[0]["Id"]));
                             }
                             
                             /*
