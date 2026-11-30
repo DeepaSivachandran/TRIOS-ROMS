@@ -76,7 +76,8 @@ namespace ROMS
         private readonly string _recoveryKey = "PurchaseEntry";
         private System.Windows.Forms.Timer _recoveryTimer;
         private bool _isRestoringRecovery = false;
-        public int varLPFlag = 0, varNoDiffFlag = 0, varExpDateValidFlag = 0, MA_ReasonFlag = 0, varProValidation = 0, varReasonFlag = 0, MismatchQtyError = 0, varUpDownKeyLocation = 0 ;
+        public int varLPFlag = 0, varNoDiffFlag = 0, varExpDateValidFlag = 0, MA_ReasonFlag = 0, varProValidation = 0, varReasonFlag = 0, MismatchQtyError = 0, varUpDownKeyLocation = 0 ; 
+        public int pbvarRateErr = 0;
         public CP_Purchase()
         {
             InitializeComponent();
@@ -7070,6 +7071,7 @@ namespace ROMS
         {
             try
             {
+                pbvarRateErr = 0;
                 grdSupplierList.ClearSelection();
                 grdPurchaseList.ClearSelection();
                 udfntooltiphide(); udfnrowclear();
@@ -7315,7 +7317,7 @@ namespace ROMS
                             }
                             if (grdSupplierList.Rows.Count == grdPurchaseList.Rows.Count)
                             {
-                                if (varcount == 0 && Convert.ToInt32(VarGridError) == 0 && shelfLifeError == 0 && varQuantityErr == 0 && varDiscountErr == 0 && InvoiceAmountErr == 0 && varPrCountFlag == 0)
+                                if (varcount == 0 && Convert.ToInt32(VarGridError) == 0 && shelfLifeError == 0 && varQuantityErr == 0 && varDiscountErr == 0 && InvoiceAmountErr == 0 && varPrCountFlag == 0 && pbvarRateErr == 0)
                                 {
                                     flagSave = 0;
                                 }
@@ -7796,6 +7798,10 @@ namespace ROMS
                     objDServ.CloseConnection();
                     MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
+                if (pbvarRateErr != 0)
+                {
+                    MessageBox.Show("Bill Rate should not exceed MRP.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
                 if (varDiscountErr != 0)
                 {
                     //Against dc receivedquantity+freeqty+diffqty and inward quantity not equal
@@ -8067,6 +8073,7 @@ namespace ROMS
         public DataTable udfnobjPurchaseprodDetails()
         {
             varcount1 = 0; varQuantityErr = 0;//used for-- if error redirect to 2nd tab
+            pbvarRateErr = 0;
             varDiscountErr = 0;
             string varConvertProductFlag = "0";
             DataTable objPurchaseentryDetails = new DataTable();
@@ -8240,6 +8247,18 @@ namespace ROMS
                                     varDiscountErr++;
                                     grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.BackColor = Color.LightPink;
                                     grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.ForeColor = Color.Black;
+                                }
+                                // MRP and Purchase Rate validation
+                                decimal varMRP = 0;
+
+                                if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clminvMRP"].Value) != "")
+                                {
+                                    varMRP = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clminvMRP"].Value);
+                                }
+
+                                if (varMRP < varPurchaseRate)
+                                {
+                                    pbvarRateErr = 1;
                                 }
                             }  
                             

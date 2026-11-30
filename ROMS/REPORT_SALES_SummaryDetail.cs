@@ -2259,6 +2259,7 @@ namespace ROMS
                 mtbTime2.Enabled = false;
                 cmbFormat2.Enabled = false;
                 cmbReportFormat.Enabled = false;
+                cmbReportFormat.SelectedValue = 0;
                 lblDays.Text = "";
                 lblMonths.Text = "";
                 epReport.Clear();

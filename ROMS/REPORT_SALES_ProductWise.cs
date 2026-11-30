@@ -361,7 +361,7 @@ namespace ROMS
                 string varUnitIds = "0";
                 var selUnitIds = cmbMultiUnit.CheckedIds;
                 var selUnitItems = units.Where(d => selUnitIds.Contains(d.Id)).ToList();
-                if (string.IsNullOrWhiteSpace(lblUnits.Text))
+                if (cmbMultiUnit.CheckedIds.Count < 1)
                 {
                     varUnitIds = "0";
                 }
