@@ -6924,6 +6924,7 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraCusCategoryId", objMR_Sales.paraCUS_CategoryTypeID);
                 varSqlCommand.Parameters.AddWithValue("@paraCustomerName", objMR_Sales.paraCUS_Name);
                 varSqlCommand.Parameters.AddWithValue("@paraUnitIds", objMR_Sales.paraUnitIds);
+                varSqlCommand.Parameters.AddWithValue("@paraDayFilter", objMR_Sales.paraDayFilter);
                 varSqlCommand.CommandTimeout = 0;
 
                 SqlDataAdapter sa = new SqlDataAdapter(varSqlCommand);

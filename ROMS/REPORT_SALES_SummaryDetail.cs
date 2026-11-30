@@ -574,6 +574,7 @@ namespace ROMS
                 objMR_Sales.paraDays = varDays;
                 objMR_Sales.paraMonths = varMonths;
                 objMR_Sales.paraBillCategory = varBillCategoryId;
+                objMR_Sales.paraDayFilter = Convert.ToInt32(cmbReportFormat.SelectedValue);
                 objDs = objdserv.udfnSalesReports(objMR_Sales);
                 objdserv.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
@@ -625,6 +626,7 @@ namespace ROMS
                     else if (Convert.ToInt32(cmbReportType.SelectedValue) == 668)
                     {
                         objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Daywise.rpt");
+                        objBillreport.SetParameterValue("paraDayFilter", Convert.ToInt32(cmbReportFormat.SelectedValue));
                         if (varFilterSalesType == 505)
                         {
                             varHeaderName = "Daywise Sales Report";
@@ -863,6 +865,7 @@ namespace ROMS
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MSTID IN (0,511,516,533,534,665) ", "MST_DisplayText,MSTID", cmbSchemeType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,157) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbCustomerCategory, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,201) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbBillCategory, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_Master", "MSTID IN (0,356)", "MST_DisplayText,MSTID", cmbReportFormat, "", "MST_DisplayText", "MSTID");
                 objDataBind = null;
                 udfnLoadMonths();
                 udfnLoadDays();
@@ -1736,7 +1739,7 @@ namespace ROMS
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    btnView.Focus();
+                    cmbReportFormat.Focus();
                 }
             }
             catch (Exception ex)
@@ -2255,6 +2258,7 @@ namespace ROMS
                 mtbTime2.Text = "";
                 mtbTime2.Enabled = false;
                 cmbFormat2.Enabled = false;
+                cmbReportFormat.Enabled = false;
                 lblDays.Text = "";
                 lblMonths.Text = "";
                 epReport.Clear();
@@ -2326,6 +2330,10 @@ namespace ROMS
                         dpFromDate.Enabled = false;
                         dpToDate.Enabled = false;
                         break;
+                }
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == 668)
+                {
+                    cmbReportFormat.Enabled = true;
                 }
             }
             catch (Exception ex)
@@ -2836,6 +2844,61 @@ namespace ROMS
                     cmbSchemeType.Enabled = false;
                     cmbSchemeType.SelectedValue = 0;
                 }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportFormat_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbReportFormat.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportFormat_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if(e.KeyCode == Keys.Enter)
+                {
+                    btnView.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportFormat_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            try
+            {
+                e.Handled = true;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportFormat_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbReportFormat.BackColor = Color.White;
             }
             catch (Exception ex)
             {
