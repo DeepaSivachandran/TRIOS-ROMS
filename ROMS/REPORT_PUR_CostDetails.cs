@@ -143,12 +143,20 @@ namespace ROMS
             try
             {
                 string varSupplierName = "-All-";
-                int varSupplierId = 0, varScheduleId = 0;
+                int varSupplierId = 0, varScheduleId = 0, varPurchaseType = 0;
                 if (txtSupplier.Text.Trim() != "")
                 {
                     varSupplierName = txtSupplier.Text;
                     varSupplierId = Convert.ToInt32(lblSupplierCode.Text);
                     varScheduleId = Convert.ToInt32(lblScheduleCode.Text);
+                }
+                if (Convert.ToInt32(cmbPurchaseType.SelectedValue) == 326)
+                {
+                    varPurchaseType = 1;
+                }
+                else if (Convert.ToInt32(cmbPurchaseType.SelectedValue) == 327)
+                {
+                    varPurchaseType = 2;
                 }
                 epReport.Clear();
                 btnListPrint.Enabled = false;
@@ -160,7 +168,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objdserv = new SPDataService();
-                objDs = objdserv.udfnPurHsnReport("TRNG_Purchase_Reports_13_17", 13, Convert.ToInt32(cmbSupplierType.SelectedValue), "", 0, dpFromDate.Text, dpToDate.Text, 0, 0, 0, 0, 0, Convert.ToInt32(cmbConcern.SelectedValue), varSupplierId, varScheduleId, 0, Convert.ToInt32(cmbPaymentType.SelectedValue), Convert.ToInt32(cmbPurchaseType.SelectedValue), Convert.ToInt32(cmbConditionType.SelectedValue), Convert.ToInt32(cmbProductName.SelectedValue), "", "", 0, 0, 0, 0, 0, 0, "", 0);
+                objDs = objdserv.udfnPurHsnReport("TRNG_Purchase_Reports_13_17", 13, Convert.ToInt32(cmbSupplierType.SelectedValue), "", 0, dpFromDate.Text, dpToDate.Text, 0, 0, 0, 0, 0, Convert.ToInt32(cmbConcern.SelectedValue), varSupplierId, varScheduleId, 0, Convert.ToInt32(cmbPaymentType.SelectedValue), varPurchaseType, Convert.ToInt32(cmbConditionType.SelectedValue), Convert.ToInt32(cmbProductName.SelectedValue), "", "", 0, 0, 0, 0, 0, 0, "", 0);
                 objdserv.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -178,7 +186,7 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraCompanyId", Convert.ToInt32(cmbConcern.SelectedValue));
                     objBillreport.SetParameterValue("paraInvioceType", 0);
                     objBillreport.SetParameterValue("paraPaymentType", Convert.ToInt32(cmbPaymentType.SelectedValue));
-                    objBillreport.SetParameterValue("paraPurchaseType", Convert.ToInt32(cmbPurchaseType.SelectedValue));
+                    objBillreport.SetParameterValue("paraPurchaseType", varPurchaseType);
                     objBillreport.SetParameterValue("paraConditionType", Convert.ToInt32(cmbConditionType.SelectedValue));
                     objBillreport.SetParameterValue("paraBrandID", 0);
                     objBillreport.SetParameterValue("paraAlpha", "");
@@ -198,6 +206,27 @@ namespace ROMS
 
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
+
+
+                    objBillreport.SetParameterValue("paraSupplierType", Convert.ToInt32(cmbSupplierType.SelectedValue), objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraHSNCode",0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraGST", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraProductId", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraGroupId", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraSubgroupId", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraBrandID", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraInvioceType", 0, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraPaymentType", Convert.ToInt32(cmbPaymentType.SelectedValue), objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraPurchaseType", varPurchaseType, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraConditionType", Convert.ToInt32(cmbConditionType.SelectedValue), objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraProductNameType", Convert.ToInt32(cmbProductName.SelectedValue), objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraAlpha", "", objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraCompanyId", Convert.ToInt32(cmbConcern.SelectedValue), objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraSupplierID", varSupplierId, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraScheduleID", varScheduleId, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraFromDate", dpFromDate.Text, objBillreport.Subreports[0].Name.ToString());
+                    objBillreport.SetParameterValue("paraToDate", dpToDate.Text, objBillreport.Subreports[0].Name.ToString());
+
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
                     if (varFlag == 0)
