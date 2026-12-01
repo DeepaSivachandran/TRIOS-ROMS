@@ -218,9 +218,17 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.CrystalReports.Engine.Section Section5 {
+        public CrystalDecisions.CrystalReports.Engine.Section ReportFooterSection7 {
             get {
                 return this.ReportDefinition.Sections[21];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.CrystalReports.Engine.Section Section5 {
+            get {
+                return this.ReportDefinition.Sections[22];
             }
         }
         
@@ -322,7 +330,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaScheduleId {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_paraConditionType {
             get {
                 return this.DataDefinition.ParameterFields[12];
             }
@@ -330,7 +338,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaSupplierId {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_paraFromDate {
             get {
                 return this.DataDefinition.ParameterFields[13];
             }
@@ -338,7 +346,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraFromDate {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_ParaScheduleId {
             get {
                 return this.DataDefinition.ParameterFields[14];
             }
@@ -346,7 +354,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraToDate {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_paraStatus {
             get {
                 return this.DataDefinition.ParameterFields[15];
             }
@@ -354,7 +362,7 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraConditionType {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_ParaSupplierId {
             get {
                 return this.DataDefinition.ParameterFields[16];
             }
@@ -362,9 +370,65 @@ namespace ROMS.Reports {
         
         [Browsable(false)]
         [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
-        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraType {
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_paraToDate {
             get {
                 return this.DataDefinition.ParameterFields[17];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_Sumrpt_paraType {
+            get {
+                return this.DataDefinition.ParameterFields[18];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaScheduleId {
+            get {
+                return this.DataDefinition.ParameterFields[19];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_ParaSupplierId {
+            get {
+                return this.DataDefinition.ParameterFields[20];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraFromDate {
+            get {
+                return this.DataDefinition.ParameterFields[21];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraToDate {
+            get {
+                return this.DataDefinition.ParameterFields[22];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraConditionType {
+            get {
+                return this.DataDefinition.ParameterFields[23];
+            }
+        }
+        
+        [Browsable(false)]
+        [DesignerSerializationVisibilityAttribute(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+        public CrystalDecisions.Shared.IParameterField Parameter_RPT_Purchase_Details_SupplierTyperpt_paraType {
+            get {
+                return this.DataDefinition.ParameterFields[24];
             }
         }
     }
