@@ -1810,6 +1810,7 @@ namespace ROMS
                                     DGV_FilterSubgroup.Columns["PRSG_TName"].Width = 200;
                                     DGV_FilterSubgroup.Columns["PRSG_EName"].DisplayIndex = 0;
                                     DGV_FilterSubgroup.Columns["PRSG_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
+                                    DGV_FilterSubgroup.Columns["PRSG_TName"].Visible = false;
                                     DGV_FilterSubgroup.BringToFront();
                                 }
                                 else
@@ -2050,6 +2051,7 @@ namespace ROMS
                                     DGV_FilterGroup.Columns["PRG_TName"].Width = 130;
                                     DGV_FilterGroup.Columns["PRG_EName"].DisplayIndex = 0;
                                     DGV_FilterGroup.Columns["PRG_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
+                                    DGV_FilterGroup.Columns["PRG_TName"].Visible = false;
                                     DGV_FilterGroup.BringToFront();
                                 }
                                 else

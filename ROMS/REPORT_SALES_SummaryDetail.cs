@@ -575,6 +575,7 @@ namespace ROMS
                 objMR_Sales.paraMonths = varMonths;
                 objMR_Sales.paraBillCategory = varBillCategoryId;
                 objMR_Sales.paraDayFilter = Convert.ToInt32(cmbReportFormat.SelectedValue);
+                objMR_Sales.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objDs = objdserv.udfnSalesReports(objMR_Sales);
                 objdserv.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
@@ -661,6 +662,7 @@ namespace ROMS
                     if (varReportType == 666)
                     {
                         string subReportName0 = objBillreport.Subreports[0].Name;
+                        string subReportName1 = objBillreport.Subreports[1].Name;
 
                         objBillreport.SetParameterValue("paraCategoryName", Convert.ToString(cmbBillCategory.Text));
                         objBillreport.SetParameterValue("paraProductName", varProductName);
@@ -695,6 +697,18 @@ namespace ROMS
                         objBillreport.SetParameterValue("paraViewType", varViewType, subReportName0);
                         objBillreport.SetParameterValue("paraFromDate", dpFromDate.Text.Trim(), subReportName0);
                         objBillreport.SetParameterValue("paraToDate", dpToDate.Text.Trim(), subReportName0);
+
+
+                        objBillreport.SetParameterValue("paraFromDate", dpFromDate.Text.Trim(), subReportName1);
+                        objBillreport.SetParameterValue("paraToDate", dpToDate.Text.Trim(), subReportName1);
+                        objBillreport.SetParameterValue("paraBilltype", varBillType, subReportName1);
+                        objBillreport.SetParameterValue("paraFromTime", varFromTime, subReportName1);
+                        objBillreport.SetParameterValue("paraToTime", varToTime, subReportName1);
+                        objBillreport.SetParameterValue("paraViewType", varViewType, subReportName1);
+                        objBillreport.SetParameterValue("paraBilledBy", varBilledBy, subReportName1);
+                        objBillreport.SetParameterValue("paraCusCategoryId", varCusCategoryId, subReportName1);
+                        objBillreport.SetParameterValue("paraCustomerId", varCustomerId, subReportName1);
+                        objBillreport.SetParameterValue("paraSchemeType", varSchemeType, subReportName1);
                     }
                     else if (varReportType == 667)
                     {
@@ -722,6 +736,7 @@ namespace ROMS
                         objBillreport.SetParameterValue("paraViewType", varViewType);
                         objBillreport.SetParameterValue("paraBillCategory", varBillCategoryId);
                         objBillreport.SetParameterValue("paraPrintType", Convert.ToInt32(cmbPrintType.SelectedValue));
+                        objBillreport.SetParameterValue("paraProductCategory", Convert.ToInt32(cmbCategory.SelectedValue));
 
                         // Subreport 0 - DOES NOT HAVE paraFlag
                         objBillreport.SetParameterValue("paraCategoryName", varCategoryName, subReportName0);
@@ -866,6 +881,7 @@ namespace ROMS
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,157) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbCustomerCategory, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,201) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbBillCategory, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MSTID IN (0,356)", "MST_DisplayText,MSTID", cmbReportFormat, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_Master", "MSTID IN (0,15)", "MST_DisplayText,MSTID", cmbCategory, "", "MST_DisplayText", "MSTID");
                 objDataBind = null;
                 udfnLoadMonths();
                 udfnLoadDays();
@@ -1225,7 +1241,7 @@ namespace ROMS
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    btnView.Focus();
+                    cmbCategory.Focus();
                 }
             }
             catch (Exception ex)
@@ -2247,6 +2263,7 @@ namespace ROMS
                 //cmbBillCategory.Enabled = false;
                 cmbBillCategory.SelectedValue = 0;
                 cmbPrintType.Enabled = false;
+                cmbCategory.Enabled = false;
                 cmbMultiSelectDays.Enabled = false;
                 cmbMultiMonths.Enabled = false;
                 cmbDayFilter.Enabled = false;
@@ -2301,6 +2318,7 @@ namespace ROMS
                         }
 
                         cmbPrintType.Enabled = true;
+                        cmbCategory.Enabled = true;
                         if (chkTimeRange.Checked == true)
                         {
                             mtbTime1.Enabled = true;
@@ -2872,7 +2890,7 @@ namespace ROMS
             {
                 if(e.KeyCode == Keys.Enter)
                 {
-                    btnView.Focus();
+                    cmbCategory.Focus();
                 }
             }
             catch (Exception ex)
@@ -2900,6 +2918,61 @@ namespace ROMS
             try
             {
                 cmbReportFormat.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbCategory_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbCategory.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbCategory_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if(e.KeyCode == Keys.Enter)
+                {
+                    btnView.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbCategory_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            try
+            {
+                e.Handled = true;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbCategory_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbCategory.BackColor = Color.White;
             }
             catch (Exception ex)
             {

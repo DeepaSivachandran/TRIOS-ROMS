@@ -919,6 +919,15 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraFromDate", Convert.ToString(dpFromDate.Text), objBillreport.Subreports[0].Name.ToString());
                     objBillreport.SetParameterValue("paraToDate", Convert.ToString(dpToDate.Text), objBillreport.Subreports[0].Name.ToString());
 
+
+                    objBillreport.SetParameterValue("paraType", varPurchaseType, objBillreport.Subreports[1].Name.ToString());
+                    //objBillreport.SetParameterValue("paraStatus", Convert.ToInt32(cmbStatus.SelectedValue), objBillreport.Subreports[1].Name.ToString());
+                    objBillreport.SetParameterValue("paraConditionType", Convert.ToInt32(cmbConditionType.SelectedValue), objBillreport.Subreports[1].Name.ToString());
+                    objBillreport.SetParameterValue("paraSupplierID", Convert.ToInt32(lblSupplierCode.Text), objBillreport.Subreports[1].Name.ToString());
+                    objBillreport.SetParameterValue("paraScheduleID", Convert.ToInt32(lblschedleCode.Text), objBillreport.Subreports[1].Name.ToString());
+                    objBillreport.SetParameterValue("paraFromDate", Convert.ToString(dpFromDate.Text), objBillreport.Subreports[1].Name.ToString());
+                    objBillreport.SetParameterValue("paraToDate", Convert.ToString(dpToDate.Text), objBillreport.Subreports[1].Name.ToString());
+
                     objBillreport.SetParameterValue("paraPayTypeName", Convert.ToString(cmbPayType.Text));
                     objBillreport.SetParameterValue("paraConditionName", Convert.ToString(cmbConditionType.Text));
                     objBillreport.SetParameterValue("paraSupplierName", varSupplierName);
