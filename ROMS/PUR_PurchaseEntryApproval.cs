@@ -840,6 +840,11 @@ namespace ROMS
                         grdPurchaseList.Columns["clmPurchaseRate"].ReadOnly = true;
                     }
                 }
+                else
+                {
+                    BillrateViewAccess = true;
+                    BillrateEditAccess = true;
+                }
             }
             catch (Exception ex)
             {
@@ -4719,81 +4724,83 @@ namespace ROMS
                     {
                         //if(Convert.ToString(grdSupplierList.CurrentRow.Cells["clmCheck"].Value)!="")
                         //{ 
-                        if ((Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) == 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63) || Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) > 0 && (Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 230 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 234 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63))
+                        if ((Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) == 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63) 
+                            || 
+                            Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) > 0 && (Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 230 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 234 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63))
                         {
                             switch (grdPurchaseList.Columns[e.ColumnIndex].Name)
                             {
-                                //case "clmInvQty":
-                                //    if (e.Button == MouseButtons.Right)
-                                //    {
-                                //        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                //        if (grdPurchaseList.CurrentRow.Cells["clmInvoiceError"].Value.ToString() == "0")
-                                //        {
-                                //            //cm.MenuItems.Add(new MenuItem("Error"));
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                //            cm.Name = "Error";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(error_Click);
-                                //        }
-                                //        else
-                                //        {
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                //            cm.Name = "Clear";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(clear_Click);
-                                //        }
-                                //    }
-                                //    break;
+                                case "clmInvQty":
+                                    if (e.Button == MouseButtons.Right)
+                                    {
+                                        ContextMenuStrip menustrip = new ContextMenuStrip();
+                                        if (grdPurchaseList.CurrentRow.Cells["clmInvoiceError"].Value.ToString() == "0")
+                                        {
+                                            //cm.MenuItems.Add(new MenuItem("Error"));
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                            cm.Name = "Error";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(error_Click);
+                                        }
+                                        else
+                                        {
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                            cm.Name = "Clear";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(clear_Click);
+                                        }
+                                    }
+                                    break;
 
-                                //case "clmRecqty":
-                                //    if (e.Button == MouseButtons.Right)
-                                //    {
-                                //        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                //        if (grdPurchaseList.CurrentRow.Cells["clmReceivedErr"].Value.ToString() == "0")
-                                //        {
-                                //            //cm.MenuItems.Add(new MenuItem("Error"));
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                //            cm.Name = "Error";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(error_Click);
-                                //        }
-                                //        else
-                                //        {
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                //            cm.Name = "Clear";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(clear_Click);
-                                //        }
-                                //    }
-                                //    break;
+                                case "clmRecqty":
+                                    if (e.Button == MouseButtons.Right)
+                                    {
+                                        ContextMenuStrip menustrip = new ContextMenuStrip();
+                                        if (grdPurchaseList.CurrentRow.Cells["clmReceivedErr"].Value.ToString() == "0")
+                                        {
+                                            //cm.MenuItems.Add(new MenuItem("Error"));
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                            cm.Name = "Error";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(error_Click);
+                                        }
+                                        else
+                                        {
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                            cm.Name = "Clear";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(clear_Click);
+                                        }
+                                    }
+                                    break;
 
-                                //case "clmFreeqty":
-                                //    if (e.Button == MouseButtons.Right)
-                                //    {
-                                //        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                //        if (grdPurchaseList.CurrentRow.Cells["clmFreeQtyErr"].Value.ToString() == "0")
-                                //        {
-                                //            //cm.MenuItems.Add(new MenuItem("Error"));
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                //            cm.Name = "Error";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(error_Click);
-                                //        }
-                                //        else
-                                //        {
-                                //            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                //            cm.Name = "Clear";
-                                //            menustrip.Items.Add(cm);
-                                //            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                //            cm.Click += new EventHandler(clear_Click);
-                                //        }
-                                //    }
-                                //    break;
+                                case "clmFreeqty":
+                                    if (e.Button == MouseButtons.Right)
+                                    {
+                                        ContextMenuStrip menustrip = new ContextMenuStrip();
+                                        if (grdPurchaseList.CurrentRow.Cells["clmFreeQtyErr"].Value.ToString() == "0")
+                                        {
+                                            //cm.MenuItems.Add(new MenuItem("Error"));
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                            cm.Name = "Error";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(error_Click);
+                                        }
+                                        else
+                                        {
+                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                            cm.Name = "Clear";
+                                            menustrip.Items.Add(cm);
+                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                            cm.Click += new EventHandler(clear_Click);
+                                        }
+                                    }
+                                    break;
 
                                 case "clmPurchaseRate":
                                     if (BillrateEditAccess == true)

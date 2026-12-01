@@ -97,16 +97,16 @@ namespace ROMS
         {
             try
             {
-                string json = PurchaseRecoveryStore.Load(_recoveryKey); 
-                var snapshot =
-                            JsonConvert.DeserializeObject<PurchaseRecoverySnapshot>(
-                                json);
+                //string json = PurchaseRecoveryStore.Load(_recoveryKey); 
+                //var snapshot =
+                //            JsonConvert.DeserializeObject<PurchaseRecoverySnapshot>(
+                //                json);
                  
                 errPurchaseentry.Clear();
                 DGV_FilterProduct.Visible = false;
                 txtProductName.Text = ""; 
                 udfnrowclear();
-                if (pbPurchaseno == "0" && snapshot == null)
+                if (pbPurchaseno == "0"  )
                 {
                     grdSupplierList.Enabled = true;
                     btnViewDataView.Visible = true;
