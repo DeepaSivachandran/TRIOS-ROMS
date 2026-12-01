@@ -1088,6 +1088,13 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\RPT_Purchase_Details_Sum.cs">
+      <DependentUpon>RPT_Purchase_Details_Sum.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\RPT_PUR_DET_Cost_Details_Sum.cs">
       <DependentUpon>RPT_PUR_DET_Cost_Details_Sum.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -1261,6 +1268,13 @@
       <DependentUpon>RPT_PUR_PurchaseReturnDC.rpt</DependentUpon>
       <SubType>Component</SubType>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Compile>
+    <Compile Include="Reports\RPT_SALES_Summary_GST_Sum.cs">
+      <DependentUpon>RPT_SALES_Summary_GST_Sum.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DesignTime>True</DesignTime>
     </Compile>
     <Compile Include="Reports\RPT_SALES_SCH_DiscountScheme_Product.cs">
       <DependentUpon>RPT_SALES_SCH_DiscountScheme_Product.rpt</DependentUpon>
@@ -6697,6 +6711,11 @@
       <LastGenOutput>RPT_PUR_DET_Batch_Details_Sum.cs</LastGenOutput>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RPT_Purchase_Details_Sum.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RPT_Purchase_Details_Sum.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\RPT_PUR_DET_Cost_Details_Sum.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RPT_PUR_DET_Cost_Details_Sum.cs</LastGenOutput>
@@ -6985,6 +7004,11 @@
     <Content Include="Reports\RPT_SALES_CUS_DeliveryTiming_PackingPreference.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RPT_SALES_CUS_DeliveryTiming_PackingPreference.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Reports\RPT_SALES_Summary_GST_Sum.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RPT_SALES_Summary_GST_Sum.cs</LastGenOutput>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <EmbeddedResource Include="Reports\RPT_SALES_SCH_DiscountScheme_Product.rpt">
