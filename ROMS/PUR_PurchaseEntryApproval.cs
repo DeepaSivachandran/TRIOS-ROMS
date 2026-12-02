@@ -1025,7 +1025,8 @@ namespace ROMS
                                     Convert.ToString(objDs.Tables[1].Rows[i]["SLID"]), Convert.ToString(objDs.Tables[1].Rows[i]["RKID"]), Convert.ToString(objDs.Tables[1].Rows[i]["RackCount"])
                                     , Convert.ToString(objDs.Tables[1].Rows[i]["GRNID"]), Convert.ToDecimal(objDs.Tables[1].Rows[i]["TotQty"]), Convert.ToDecimal(objDs.Tables[1].Rows[i]["GRNQty"])
                                     , Convert.ToDecimal(objDs.Tables[1].Rows[i]["DCQty"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPRID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["MRP Flag"]) , Convert.ToInt32(objDs.Tables[1].Rows[i]["ID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["InvFlag"]), Convert.ToString(objDs.Tables[1].Rows[i]["PURPR_HSNID"]),
-                                    Convert.ToInt32(objDs.Tables[1].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["GRNAPR_Reason"]));
+                                    Convert.ToInt32(objDs.Tables[1].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPR_EntryApprovalSTSID"]), 
+                                    Convert.ToInt32(objDs.Tables[1].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["ProCategoryID"]));
 
                                     dtRefresh.Rows.Add(Convert.ToInt16(objDs.Tables[1].Rows[i]["PRID"]), Convert.ToInt16(objDs.Tables[1].Rows[i]["PURPR_HSNID"]) );
 
@@ -4539,13 +4540,14 @@ namespace ROMS
                     {
                         for (int i = 0; i < grdSupplierList.RowCount; i++)
                         {
-                            int RefreshPRID = 0, Tab1PRID = 0, Tab2PRID = 0, varPurEntryApprovalStsID=0 ;
+                            int RefreshPRID = 0, Tab1PRID = 0, Tab2PRID = 0, varPurEntryApprovalStsID=0,varProCategoryID=0 ;
                             varPurEntryApprovalStsID= Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value);
                             Tab1PRID = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmProid"].Value);
                             Tab2PRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["proid"].Value);
                             RefreshPRID = Convert.ToInt32(objDs.Tables[0].Rows[i]["PRID"]);
+                            varProCategoryID = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmProCategoryID"].Value);
 
-                            if (varPurEntryApprovalStsID != 63)
+                            if (varPurEntryApprovalStsID != 63 && varProCategoryID!=15) //Not appproved and product type shouldnot be free
                             { 
                                 var result = objDs.Tables[0].AsEnumerable()
                                 .Where(r => r.Field<int>("PRID") == Tab1PRID)

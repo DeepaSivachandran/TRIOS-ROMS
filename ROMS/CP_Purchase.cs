@@ -91,7 +91,7 @@ namespace ROMS
             _recoveryTimer.Interval = 5000; // Every 5 seconds
             _recoveryTimer.Tick += RecoveryTimer_Tick;
 
-            this.Shown += PurchaseEntryForm_Shown;
+            //this.Shown += PurchaseEntryForm_Shown;
         }
         private void CmbType_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -106,7 +106,7 @@ namespace ROMS
                 DGV_FilterProduct.Visible = false;
                 txtProductName.Text = ""; 
                 udfnrowclear();
-                if (pbPurchaseno == "0"  )
+                if (pbPurchaseno == "0")
                 {
                     grdSupplierList.Enabled = true;
                     btnViewDataView.Visible = true;
@@ -7746,8 +7746,7 @@ namespace ROMS
                                         if (varTabFlag == 1)
                                         {
                                             tbDetails.SelectedIndex = 1;
-                                        }
-
+                                        } 
                                     }
                                     else if (varConvertFlag == 1)
                                     {
