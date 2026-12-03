@@ -2175,7 +2175,7 @@ namespace ROMS
                                     {
                                         ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
                                     }
-                                    if (PbApprovalStsid == 70) // approval incomplete then allow to edit allow error column
+                                    if (PbApprovalStsid == 70) // approval incomplete then allow to edit  error column
                                     {
                                         if (Convert.ToInt16(objDs.Tables[1].Rows[i]["BatchNoErr"]) == 1)
                                         {
