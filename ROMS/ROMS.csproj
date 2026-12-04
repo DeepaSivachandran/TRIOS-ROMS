@@ -1095,6 +1095,13 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\RPT_Purchase_Summary_BillCount_Supplierwise.cs">
+      <DependentUpon>RPT_Purchase_Summary_BillCount_Supplierwise.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\RPT_Purchase_Summary_BillCount_Monthwise.cs">
       <DependentUpon>RPT_Purchase_Summary_BillCount_Monthwise.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -6756,6 +6763,11 @@
     <EmbeddedResource Include="Reports\RPT_Product_Portrait_Print_SP_A7.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RPT_Product_Portrait_Print_SP_A7.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\RPT_Purchase_Summary_BillCount_Supplierwise.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RPT_Purchase_Summary_BillCount_Supplierwise.cs</LastGenOutput>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\RPT_Purchase_Summary_BillCount_Monthwise.rpt">
