@@ -1109,6 +1109,13 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DesignTime>True</DesignTime>
     </Compile>
+    <Compile Include="Reports\RPT_PUR_UnitWise_Daywise.cs">
+      <DependentUpon>RPT_PUR_UnitWise_Daywise.rpt</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <SubType>Component</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <DesignTime>True</DesignTime>
+    </Compile>
     <Compile Include="Reports\RPT_PUR_UnitWise_Supplierwise.cs">
       <DependentUpon>RPT_PUR_UnitWise_Supplierwise.rpt</DependentUpon>
       <AutoGen>True</AutoGen>
@@ -7030,6 +7037,11 @@
       <LastGenOutput>RPT_SALES_Summary_GST_Sum.cs</LastGenOutput>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <EmbeddedResource Include="Reports\RPT_PUR_UnitWise_Daywise.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RPT_PUR_UnitWise_Daywise.cs</LastGenOutput>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Reports\RPT_PUR_UnitWise_Supplierwise.rpt">
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RPT_PUR_UnitWise_Supplierwise.cs</LastGenOutput>
