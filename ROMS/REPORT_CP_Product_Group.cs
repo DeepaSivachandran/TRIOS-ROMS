@@ -156,6 +156,10 @@ namespace ROMS
                     {
                         udfnProductGroupSubgroup(0);
                     }
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 753)
+                    {
+                        udfnProductGroupDescription(0);
+                    }
                 }
             }
             catch (Exception ex)
@@ -168,6 +172,15 @@ namespace ROMS
         {
             try
             {
+                int varGroupId = 0, varSubgroupId = 0;
+                if (txtGroup.Text.Trim() != "")
+                {
+                    varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                }
+                if (txtSubGroup.Text.Trim() != "")
+                {
+                    varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text);
+                }
                 btnListPrint.Enabled = false;
                 lblNoRecordsFound.Visible = false;
                 lblStatus.Focus();
@@ -178,7 +191,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnGroupList(10, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), 0, 0);
+                objDs = objspservice.udfnGroupList(10, varGroupId, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), Convert.ToInt32(cmbConcern.SelectedValue), varSubgroupId);
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -240,6 +253,15 @@ namespace ROMS
         {
             try
             {
+                int varGroupId = 0, varSubgroupId = 0;
+                if (txtGroup.Text.Trim() != "")
+                {
+                    varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                }
+                if (txtSubGroup.Text.Trim() != "")
+                {
+                    varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text);
+                }
                 btnListPrint.Enabled = false;
                 lblNoRecordsFound.Visible = false;
                 lblStatus.Focus();
@@ -250,7 +272,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnGroupList(11, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), 0, 0);
+                objDs = objspservice.udfnGroupList(11, varGroupId, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), Convert.ToInt32(cmbConcern.SelectedValue), varSubgroupId);
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -308,6 +330,100 @@ namespace ROMS
                 GC.Collect();
             }
         }
+        public void udfnProductGroupDescription(int varFlag)
+        {
+            try
+            {
+                int varGroupId = 0, varSubgroupId = 0;
+                if (txtGroup.Text.Trim() != "")
+                {
+                    varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                }
+                if (txtSubGroup.Text.Trim() != "")
+                {
+                    varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text);
+                }
+                btnListPrint.Enabled = false;
+                lblNoRecordsFound.Visible = false;
+                lblStatus.Focus();
+                picLoader.Visible = true;
+                RPTViewer.Visible = false;
+                picLoader.BringToFront();
+                Application.DoEvents();
+                int varPrint = 0;
+                DataSet objDs = new DataSet();
+                SPDataService objspservice = new SPDataService();
+                objDs = objspservice.udfnGroupList(14, varGroupId, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), Convert.ToInt32(cmbConcern.SelectedValue), varSubgroupId);
+                objspservice.CloseConnection();
+                if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
+                if (varPrint == 1)
+                {
+                    string varGroupName = "-All-", varSubgroupName = "-All-";
+                    if (txtGroup.Text.Trim() != "")
+                    {
+                        varGroupName = txtGroup.Text.Trim();
+                    }
+                    if (txtSubGroup.Text.Trim() != "")
+                    {
+                        varSubgroupName = txtSubGroup.Text.Trim();
+                    }
+                    RPTViewer.Visible = true;
+                    RPTViewer.BringToFront();
+                    RPTViewer.ReuseParameterValuesOnRefresh = true;
+                    /////RPTViewer.RefreshReport();
+                    CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+
+                    objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+                    objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_Product_Group_Description.rpt");
+                    objBillreport.SetParameterValue("paraStatusCode", Convert.ToInt32(cmbStatus.SelectedValue));
+                    objBillreport.SetParameterValue("paraStatusName", Convert.ToString(cmbStatus.Text));
+                    objBillreport.SetParameterValue("paraCompanyCode", Convert.ToInt32(cmbConcern.SelectedValue));
+                    objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
+                    objBillreport.SetParameterValue("paraPRGID", varGroupId);
+                    objBillreport.SetParameterValue("paraGroupName", varGroupName);
+                    objBillreport.SetParameterValue("paraPRSGID", varSubgroupId);
+                    objBillreport.SetParameterValue("paraSubgroupName", varSubgroupName);
+                    objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
+                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
+                    objValidation.CrySqlConnection(objBillreport);
+                    /* 0 - from view, 1- from telegram*/
+                    if (varFlag == 0)
+                    {
+                        RPTViewer.ReportSource = objBillreport;
+                        RPTViewer.Refresh();
+                        //Btn_Print.Enabled = true;
+                    }
+                    else
+                    {
+                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
+                        string varReportName = "Product_Group";
+                        string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
+                        if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
+                        objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
+                        objMainForm.udfnSendToTelegram(varfilePath);
+                        btnTelegram.Enabled = true;
+                        MessageBox.Show("Sent Successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    lblNoRecordsFound.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally
+            {
+                picLoader.Visible = false;
+                picLoader.SendToBack();
+                btnListPrint.Enabled = true;
+                btnListPrint.Focus();
+                GC.Collect();
+            }
+        }
         private void REPORT_CP_Product_Group_Load(object sender, EventArgs e)
         {
             try
@@ -327,6 +443,7 @@ namespace ROMS
                 //Transaction id 	48
                 objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0) AND MSTID<>0 OR MSTID IN (" + ReportTypeIDs + ")", "MST_DisplayText,MSTID,MST_ShortName", cmbReportType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Status", "STS_ModuleID IN (1) OR STSID=0", "STS_Name,STSID", cmbStatus, "", "STS_Name", "STSID");
+                objDataBind.BindComboBoxListSelected("MR_Company", "COM_STSID in(1,2) and COMID !=-1 Order by COMID", "COM_ShortName,COMID", cmbConcern, "", "COM_ShortName", "COMID");
                 objDataBind = null;
                 cmbReportType.SelectedValue = -1;
                 cmbStatus.SelectedValue = 0;
@@ -832,11 +949,16 @@ namespace ROMS
             {
                 if (varUpDownKeySubgroup == 0)
                 {
+                    int varGroupId = 0;
+                    if (txtGroup.Text.Trim() != "")
+                    {
+                        varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                    }
                     SPDataService objspdservice = new SPDataService();
                     DataSet objDs = new DataSet();
                     if (txtSubGroup.Text.Length > 0)
                     {
-                        objDs = objspdservice.udfnSubGroupList(9, 0, "", Convert.ToInt32(lblGroupCode.Text), 0, txtSubGroup.Text, 0, 0, 0, 0, 0, 0);
+                        objDs = objspdservice.udfnSubGroupList(9, 0, "", varGroupId, 0, txtSubGroup.Text, 0, 0, 0, 0, 0, 0);
                         objspdservice.CloseConnection();
                         if (objDs != null)
                         {
