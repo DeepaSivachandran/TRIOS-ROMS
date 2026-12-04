@@ -188,7 +188,7 @@ namespace ROMS
                 SPDataService objDServ = new SPDataService();
                 objDSHSN = objDServ.udfnHsnList(0, 0, 0, 0, "", "", 0);
                 objDSUnit = objDServ.udfnUnitList(0, 0, 0);
-                objDSGroup = objDServ.udfnGroupList(0, 0, 0, "", 0);
+                objDSGroup = objDServ.udfnGroupList(0, 0, 0, "", 0, 0, 0);
                 objDSSubGroup = objDServ.udfnSubGroupList(0, 0, "", 0, 0, "", 0, 0, 0, 0, 0,0);
                 objDSBrand = objDServ.udfnBrandList(0, "", 0, 0, 0, "", 0);
                 MR_Location objMR_Location = new MR_Location();
@@ -2063,7 +2063,7 @@ namespace ROMS
                 DataSet objDs = new DataSet();
                 if (txtProductGroup.Text.Length > 0)
                 {
-                    objDs = objspdservice.udfnGroupList(8, 0, 0, txtProductGroup.Text.Trim(), 0);
+                    objDs = objspdservice.udfnGroupList(8, 0, 0, txtProductGroup.Text.Trim(), 0, 0, 0);
                     objspdservice.CloseConnection();
                     if (objDs != null)
                     {
@@ -2144,7 +2144,7 @@ namespace ROMS
                 {
                     DataSet objDgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDgroup = objDserv.udfnGroupList(9, 0, 0, txtProductGroup.Text.Trim(), 0);
+                    objDgroup = objDserv.udfnGroupList(9, 0, 0, txtProductGroup.Text.Trim(), 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDgroup != null)
                     {

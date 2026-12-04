@@ -178,7 +178,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnGroupList(10, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue));
+                objDs = objspservice.udfnGroupList(10, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), 0, 0);
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -250,7 +250,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnGroupList(11, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue));
+                objDs = objspservice.udfnGroupList(11, 0, 0, "", Convert.ToInt32(cmbStatus.SelectedValue), 0, 0);
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -514,7 +514,7 @@ namespace ROMS
                     DataSet objDs = new DataSet();
                     if (txtGroup.Text.Length > 0)
                     {
-                        objDs = objspdservice.udfnGroupList(7, 0, 0, txtGroup.Text, 0);
+                        objDs = objspdservice.udfnGroupList(7, 0, 0, txtGroup.Text, 0, 0, 0);
                         objspdservice.CloseConnection();
                         if (objDs != null)
                         {
