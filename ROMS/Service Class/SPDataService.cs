@@ -3512,6 +3512,8 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraLoadingCharges", objTRN_PurchaseEntryApproval.paraLoadingCharges);
                 varSqlCommand.Parameters.AddWithValue("@paraPurchaseEntryApprovalDate", objTRN_PurchaseEntryApproval.paraPurchaseEntryApprovalDate);
                 varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products_Error", objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products_Error);
+                varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products", objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products);
+                varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products_Details", objTRN_PurchaseEntryApproval.Purchase_Products_Details);
                 varSqlCommand.CommandTimeout = 0;
                 result = varSqlCommand.ExecuteScalar().ToString();
             }

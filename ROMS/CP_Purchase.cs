@@ -8135,9 +8135,14 @@ namespace ROMS
                             pbConditionIDs = Convert.ToString(grdPurchaseList.Rows[i].Cells["clmGRNProType"].Value);
                             var idSet = new HashSet<string>(pbConditionIDs.Split(',').Select(id => id.Trim()));
                             decimal varQty = 0, varFreeQuantity = 0, varRecqty = 0, varDiffQty = 0, varInvqty = 0, varFlag = 0, varDCQty = 0, varerrFlag = 0;
-                            int varProductType = 0,varConvertProductID=0;
+                            int varProductType = 0,varConvertProductID=0,varProCategoryId=0;
                             decimal varPurchaseRate = 0, varDiscAmt = 0; decimal varPOqty = 0, varCosting = 0, varDiscountValue = 0;
                             decimal varSGSTPer = 0, varCGSTPer = 0, varIGSTPer = 0, varSGSTAmt = 0, varCGSTAmt = 0, varIGSTAmt = 0;
+
+
+                            if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmProCategoryID"].Value) != "")
+                            { varProCategoryId = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmProCategoryID"].Value); }
+
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value) != "")
                             { varRecqty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value); }
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmFreeqty"].Value) != "")
@@ -8174,6 +8179,7 @@ namespace ROMS
                             { varCGSTAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmCGSTamt"].Value); }
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmIGSTamt"].Value) != "")
                             { varIGSTAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmIGSTamt"].Value); }
+
                             if (rbDiscountAfter.Checked == true)
                             {
                                 if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmDiscountValue"].Value) != "")
@@ -8184,7 +8190,7 @@ namespace ROMS
                             {
                                 if (!idSet.Contains("281") && varConvertProductID==0)  //Parent item and condition should be pro not received
                                 {
-                                    if (varPurchaseRate == 0)
+                                    if (varPurchaseRate == 0 && varProCategoryId!=15) //free category pro bill rate is 0
                                     {
                                         varcount++; varcount1++;
                                         grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.LightPink;

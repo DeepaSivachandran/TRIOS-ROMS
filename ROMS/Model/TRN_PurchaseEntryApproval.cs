@@ -62,6 +62,8 @@ namespace ROMS.Model
         public decimal paraUnLoadingChargesGRN { get; set; } = 0;
         public byte[] paraQrimg { get; set; } = null;
         public DataTable ParaTRN_Purchase_Products_Error { get; set; } = null;
+        public DataTable ParaTRN_Purchase_Products { get; set; } = null;
+        public DataTable Purchase_Products_Details { get; set; } = null;
         public string paraEinvoice { get; set; } = "";
         public string ParaPEToDate { get; set; } = "";
         public string ParaPEFromDate { get; set; } = ""; 
