@@ -7,7 +7,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms; 
+using System.Windows.Forms;
 using System.IO;
 
 namespace ROMS
@@ -20,7 +20,7 @@ namespace ROMS
         DataValidation objValidation = new DataValidation();
         DataError objError;
         CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
-        public int varUpDownKeyGroup = 0, varUpDownKeySubgroup = 0, varUpDownKeyProduct = 0, varUpDownKeyLocation = 0;
+        public int varUpDownKeyGroup = 0, varUpDownKeySubgroup = 0, varUpDownKeySearchProduct = 0, varUpDownKeyLocation = 0, varUpDownKeyBrand = 0, varUpDownKeyProduct = 0;
         public REPORT_CP_Product()
         {
             InitializeComponent();
@@ -72,8 +72,6 @@ namespace ROMS
         {
             try
             {
-                lvGroup.Visible = false;
-                lvSubGroup.Visible = false;
                 udfnGridNull((Control)sender);
                 cmbStatus.BackColor = Color.LemonChiffon;
             }
@@ -124,7 +122,19 @@ namespace ROMS
                     DGV_FilterSubgroup.DataSource = null;
                     DGV_FilterSubgroup.Visible = false;
                 }
+                if (skipControl != txtBrand)
+                {
+                    varUpDownKeyBrand = 0;
+                    DGV_FilterBrand.DataSource = null;
+                    DGV_FilterBrand.Visible = false;
+                }
                 if (skipControl != txtSearchByPICode)
+                {
+                    varUpDownKeySearchProduct = 0;
+                    DGV_FilterSearchProduct.DataSource = null;
+                    DGV_FilterSearchProduct.Visible = false;
+                }
+                if (skipControl != txtProductName)
                 {
                     varUpDownKeyProduct = 0;
                     DGV_FilterProduct.DataSource = null;
@@ -153,9 +163,6 @@ namespace ROMS
                 }
                 else
                 {
-                    lvGroup.Visible = false;
-                    lvSubGroup.Visible = false;
-
                     if (Convert.ToInt32(cmbReportType.SelectedValue) == 127)
                     {
                         udfnProductGST(varFlag);
@@ -192,6 +199,10 @@ namespace ROMS
                     {
                         udfnProductCreatedDetails(varFlag);
                     }
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 272)
+                    {
+                        udfnProductUsage(varFlag);
+                    }
                 }
             }
             catch (Exception ex)
@@ -211,7 +222,7 @@ namespace ROMS
                 objError = new DataError();
                 objError.WriteFile(ex);
             }
-        } 
+        }
         public void udfnProductGST(int varFlag)
         {
             try
@@ -260,7 +271,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -324,7 +335,7 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
-                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName); 
+                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
                     objValidation.CrySqlConnection(objBillreport);
@@ -416,7 +427,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -519,12 +530,12 @@ namespace ROMS
             {
                 picLoader.Visible = false;
                 picLoader.SendToBack();
-                btnListPrint.Enabled = true; 
+                btnListPrint.Enabled = true;
                 btnListPrint.Focus();
                 GC.Collect();
             }
         }
-        public void udfnProductDefaultStock(int varFlag) 
+        public void udfnProductDefaultStock(int varFlag)
         {
             try
             {
@@ -572,7 +583,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -697,7 +708,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -853,7 +864,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -948,7 +959,7 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
-                     
+
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
@@ -1010,7 +1021,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -1166,7 +1177,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -1300,7 +1311,7 @@ namespace ROMS
                 picLoader.Visible = false;
                 picLoader.SendToBack();
                 btnListPrint.Enabled = true;
-                btnListPrint.Focus(); 
+                btnListPrint.Focus();
                 GC.Collect();
             }
         }
@@ -1385,7 +1396,7 @@ namespace ROMS
         public void udfnProductCreatedDetails(int varFlag)
         {
             try
-            { 
+            {
                 /* Check product group is valid or not*/
                 string varId_Group = "0";
                 string varGroupName = "";
@@ -1430,7 +1441,7 @@ namespace ROMS
                 {
                     DataSet objDssubgroup = new DataSet();
                     SPDataService objDserv = new SPDataService();
-                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0,0);
+                    objDssubgroup = objDserv.udfnSubGroupList(11, 0, "", 0, 0, txtSubGroup.Text.Trim(), 0, 0, 0, 0, 0, 0);
                     objDserv.CloseConnection();
                     if (objDssubgroup != null)
                     {
@@ -1451,7 +1462,7 @@ namespace ROMS
                 lblSubGroupCode.Text = Convert.ToString(varId_SubGroup);
 
                 string locationname = "--All--";
-                if(Convert.ToString(txtLocation.Text.Trim())!="")
+                if (Convert.ToString(txtLocation.Text.Trim()) != "")
                 { locationname = txtLocation.Text; }
 
 
@@ -1542,11 +1553,142 @@ namespace ROMS
                 GC.Collect();
             }
         }
+
+        public void udfnProductUsage(int varFlag)
+        {
+            try
+            {
+                string varGroupName = "-All-", varSubgroupName = "-All-", varBrandName = "-All-", varLocationName = "-All-";
+                int varGroupId = 0, varSubgroupId = 0, varBrandId = 0, varLocationID = 0;
+
+
+                if (txtGroup.Text.Trim() != "")
+                {
+                    varGroupName = txtGroup.Text;
+                    varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                }
+                if (txtSubGroup.Text.Trim() != "")
+                {
+                    varSubgroupName = txtSubGroup.Text;
+                    varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text);
+                }
+                if (txtLocation.Text.Trim() != "")
+                {
+                    varLocationName = txtLocation.Text;
+                    varLocationID = Convert.ToInt32(lblLocationId.Text);
+                }
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandName = txtBrand.Text;
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                btnListPrint.Enabled = false;
+                lblNoRecordsFound.Visible = false;
+                picLoader.Visible = true;
+                RPTViewer.Visible = false;
+                picLoader.BringToFront();
+                Application.DoEvents();
+                int varPrint = 0;
+                MR_Product objMR_ProductReport = new MR_Product();
+                objMR_ProductReport.paraViewType = 1;
+                objMR_ProductReport.ParaCompanycode = Convert.ToInt32(cmbConcern.SelectedValue);
+                objMR_ProductReport.paraGroup = varGroupId;
+                objMR_ProductReport.paraSubgroup = varSubgroupId;
+                objMR_ProductReport.paraBrandID = varBrandId;
+                objMR_ProductReport.paraLocationId = varLocationID;
+                objMR_ProductReport.ParaProductCode = varLocationID;
+                objMR_ProductReport.paraPicode = txtSearchByPICode.Text.Trim();
+                objMR_ProductReport.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
+                objMR_ProductReport.paraStatusId = Convert.ToInt32(cmbStatus.SelectedValue);
+                objMR_ProductReport.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
+                DataSet objDs = new DataSet();
+                SPDataService objspservice = new SPDataService();
+                objDs = objspservice.udfnproductmasterReport(objMR_ProductReport);
+                objspservice.CloseConnection();
+                if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
+                if (varPrint == 1)
+                {
+                    RPTViewer.Visible = true;
+                    RPTViewer.BringToFront();
+                    RPTViewer.ReuseParameterValuesOnRefresh = true;
+                    /////RPTViewer.RefreshReport();
+                    CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+
+                    objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 492) //Locationwise weight
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWise.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 493) //Locationwise Product Group Weight  Report
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseGroup.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 494) //Locationwise Product subgroup Weight  Report
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseSubgroup.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 495) //Locationwise Product Weight  Detail Report
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseProductDetail.rpt");
+                    }
+                    objBillreport.SetParameterValue("ParaConcernName", Convert.ToString(cmbConcern.Text));
+                    objBillreport.SetParameterValue("paraLocationName", varLocationName);
+                    objBillreport.SetParameterValue("paraGroup", varGroupId);
+                    objBillreport.SetParameterValue("paraSubgroupName", varSubgroupName);
+                    objBillreport.SetParameterValue("paraBrandName", varBrandName);
+                    objBillreport.SetParameterValue("paraProCategory", Convert.ToString(cmbCategory.Text));
+                    objBillreport.SetParameterValue("paraBrandID", varBrandId);
+                    objBillreport.SetParameterValue("ParaCompanycode", Convert.ToInt16(cmbConcern.SelectedValue));
+                    objBillreport.SetParameterValue("paraLocationId", varLocationID);
+                    objBillreport.SetParameterValue("paraProductCategory", Convert.ToInt16(cmbCategory.SelectedValue));
+                    objBillreport.SetParameterValue("paraSubgroup", varSubgroupId);
+                    objBillreport.SetParameterValue("paraGroupName", varGroupName);
+                    objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
+                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
+                    objValidation.CrySqlConnection(objBillreport);
+                    /* 0 - from view, 1- from telegram*/
+                    if (varFlag == 0)
+                    {
+                        RPTViewer.ReportSource = objBillreport;
+                        RPTViewer.Refresh();
+                        //Btn_Print.Enabled = true;
+                    }
+                    else
+                    {
+                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
+                        string varReportName = "Product_Category";
+                        string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
+                        if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
+                        objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
+                        objMainForm.udfnSendToTelegram(varfilePath);
+                        btnTelegram.Enabled = true;
+                        MessageBox.Show("Sent Successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    lblNoRecordsFound.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally
+            {
+                picLoader.Visible = false;
+                picLoader.SendToBack();
+                btnListPrint.Enabled = true;
+                GC.Collect();
+            }
+        }
         private void CmbReportType_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
             {
-                BeginInvoke(new Action(() => cmbReportType.Select(int.MaxValue, 0))); 
+                BeginInvoke(new Action(() => cmbReportType.Select(int.MaxValue, 0)));
                 if (cmbReportType.SelectedIndex == 1)
                 {
                     udfnClear();
@@ -1573,7 +1715,7 @@ namespace ROMS
                 }
                 if (cmbReportType.SelectedIndex == 7)
                 {
-                    udfnClear(); 
+                    udfnClear();
                 }
                 if (cmbReportType.SelectedItem is DataRowView drv)
                 {
@@ -1596,21 +1738,21 @@ namespace ROMS
                 objError = new DataError();
                 objError.WriteFile(ex);
             }
-        } 
+        }
         public void udfnClear()
         {
             txtGroup.Text = "";
             txtSubGroup.Text = "";
             cmbStatus.SelectedValue = 0;
             cmbConcern.SelectedValue = 0;
-        } 
+        }
         private void CmbReportType_KeyDown(object sender, KeyEventArgs e)
         {
             try
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    cmbConcern.Focus();  
+                    cmbConcern.Focus();
                 }
             }
             catch (Exception ex)
@@ -1661,8 +1803,7 @@ namespace ROMS
         private void TxtSubGroup_Enter(object sender, EventArgs e)
         {
             try
-            { 
-                lvGroup.Visible = false;
+            {
                 udfnGridNull((Control)sender);
                 txtSubGroup.BackColor = Color.LemonChiffon;
             }
@@ -1773,7 +1914,7 @@ namespace ROMS
         {
             try
             {
-                    txtSubGroup.BackColor = Color.White;
+                txtSubGroup.BackColor = Color.White;
             }
             catch (Exception ex)
             {
@@ -1788,12 +1929,11 @@ namespace ROMS
             {
                 if (varUpDownKeySubgroup == 0)
                 {
-                    lvSubGroup.Items.Clear();
                     SPDataService objspdservice = new SPDataService();
                     DataSet objDs = new DataSet();
                     if (txtSubGroup.Text.Length > 0)
                     {
-                        objDs = objspdservice.udfnSubGroupList(9, 0, "", Convert.ToInt32(lblGroupCode.Text), 0, txtSubGroup.Text, 0, 0, 0, 0, 0,0);
+                        objDs = objspdservice.udfnSubGroupList(9, 0, "", Convert.ToInt32(lblGroupCode.Text), 0, txtSubGroup.Text, 0, 0, 0, 0, 0, 0);
                         objspdservice.CloseConnection();
                         if (objDs != null)
                         {
@@ -1882,7 +2022,6 @@ namespace ROMS
             }
             finally
             {
-                lvSubGroup.Visible = false;
                 cmbStatus.Focus();
             }
         }
@@ -2015,7 +2154,7 @@ namespace ROMS
         {
             try
             {
-                    txtGroup.BackColor = Color.White;
+                txtGroup.BackColor = Color.White;
             }
             catch (Exception ex)
             {
@@ -2123,7 +2262,6 @@ namespace ROMS
             }
             finally
             {
-                lvGroup.Visible = false;
                 if (txtSubGroup.Enabled == true)
                 {
                     txtSubGroup.Focus();
@@ -2232,45 +2370,44 @@ namespace ROMS
         {
             try
             {
-                varUpDownKeyProduct = 0;
+                varUpDownKeySearchProduct = 0;
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                 {
-                    DGV_FilterProduct.Focus();
-
+                    DGV_FilterSearchProduct.Focus();
                 }
-                if (e.KeyCode == Keys.Enter && DGV_FilterProduct.Visible == false)
+                if (e.KeyCode == Keys.Enter && DGV_FilterSearchProduct.Visible == false)
                 {
                     cmbLocationType.Focus();
                 }
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
                 {
-                    DGV_FilterProduct.Focus();
+                    DGV_FilterSearchProduct.Focus();
                 }
-                if (DGV_FilterProduct.CurrentCell == null && DGV_FilterProduct.RowCount == 0)
+                if (DGV_FilterSearchProduct.CurrentCell == null && DGV_FilterSearchProduct.RowCount == 0)
                 {
                     return;
                 }
                 else
                 {
-                    DGV_FilterProduct.Focus();
-                    int RowIndex = DGV_FilterProduct.CurrentCell.RowIndex;
-                    int ClmIndex = DGV_FilterProduct.CurrentCell.ColumnIndex;
+                    DGV_FilterSearchProduct.Focus();
+                    int RowIndex = DGV_FilterSearchProduct.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterSearchProduct.CurrentCell.ColumnIndex;
                     if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                     {
-                        varUpDownKeyProduct = 1;
+                        varUpDownKeySearchProduct = 1;
                     }
                     else
                     {
-                        varUpDownKeyProduct = 0;
+                        varUpDownKeySearchProduct = 0;
                     }
                     switch (e.KeyCode)
                     {
                         case Keys.Up:
                             RowIndex--;
-                            if (RowIndex >= 0) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex >= 0) DGV_FilterSearchProduct.CurrentCell = DGV_FilterSearchProduct.Rows[RowIndex].Cells[ClmIndex];
                             if (RowIndex != (-1))
                             {
-                                txtSearchByPICode.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
+                                txtSearchByPICode.Text = DGV_FilterSearchProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
                             }
                             txtSearchByPICode.Focus();
                             txtSearchByPICode.SelectionStart = txtSearchByPICode.Text.Length;
@@ -2278,11 +2415,11 @@ namespace ROMS
                             break;
                         case Keys.Down:
                             RowIndex++;
-                            if (RowIndex < DGV_FilterProduct.Rows.Count) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex < DGV_FilterSearchProduct.Rows.Count) DGV_FilterSearchProduct.CurrentCell = DGV_FilterSearchProduct.Rows[RowIndex].Cells[ClmIndex];
 
-                            if (RowIndex != (DGV_FilterProduct.Rows.Count))
+                            if (RowIndex != (DGV_FilterSearchProduct.Rows.Count))
                             {
-                                txtSearchByPICode.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
+                                txtSearchByPICode.Text = DGV_FilterSearchProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
                             }
 
                             txtSearchByPICode.Focus();
@@ -2291,11 +2428,11 @@ namespace ROMS
                             break;
                         case Keys.Enter:
                             {
-                                if (DGV_FilterProduct.Rows.Count > 0)
+                                if (DGV_FilterSearchProduct.Rows.Count > 0)
                                 {
-                                    varUpDownKeyProduct = 1;
-                                    udfnListviewProduct();
-                                    DGV_FilterProduct.Visible = false;
+                                    varUpDownKeySearchProduct = 1;
+                                    udfnListviewSearchProduct();
+                                    DGV_FilterSearchProduct.Visible = false;
                                 }
                                 e.Handled = e.SuppressKeyPress = true;
                                 break;
@@ -2313,7 +2450,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        cmbLocationType.Focus(); 
+                        cmbLocationType.Focus();
                     }
                 }
             }
@@ -2573,7 +2710,7 @@ namespace ROMS
         {
             try
             {
-                if (varUpDownKeyProduct == 0)
+                if (varUpDownKeySearchProduct == 0)
                 {
                     SPDataService objspdservice = new SPDataService();
                     DataSet objDs = new DataSet();
@@ -2592,43 +2729,43 @@ namespace ROMS
                             {
                                 if (objDs.Tables[0].Rows.Count != 0)
                                 {
-                                    DGV_FilterProduct.Visible = true;
-                                    DGV_FilterProduct.DataSource = objDs.Tables[0];
-                                    DGV_FilterProduct.Columns["PRID"].Visible = false;
-                                    DGV_FilterProduct.Columns["PR_EName"].Visible = false;
-                                    DGV_FilterProduct.Columns["PR_TName"].HeaderText = "Product Tamil Name";
-                                    DGV_FilterProduct.Columns["PR_PICode"].HeaderText = "P.I Code";
-                                    DGV_FilterProduct.Columns["UNIT"].HeaderText = "Unit";
-                                    DGV_FilterProduct.Columns["PR_PICode"].Width = 120;
-                                    DGV_FilterProduct.Columns["PR_TName"].Width = 350;
-                                    DGV_FilterProduct.Columns["UNIT"].Width = 50;
-                                    DGV_FilterProduct.Columns["PR_PICode"].DisplayIndex = 0;
-                                    DGV_FilterProduct.Columns["PR_TName"].DisplayIndex = 1;
-                                    DGV_FilterProduct.Columns["PR_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
-                                    DGV_FilterProduct.BringToFront();
+                                    DGV_FilterSearchProduct.Visible = true;
+                                    DGV_FilterSearchProduct.DataSource = objDs.Tables[0];
+                                    DGV_FilterSearchProduct.Columns["PRID"].Visible = false;
+                                    DGV_FilterSearchProduct.Columns["PR_EName"].Visible = false;
+                                    DGV_FilterSearchProduct.Columns["PR_TName"].HeaderText = "Product Tamil Name";
+                                    DGV_FilterSearchProduct.Columns["PR_PICode"].HeaderText = "P.I Code";
+                                    DGV_FilterSearchProduct.Columns["UNIT"].HeaderText = "Unit";
+                                    DGV_FilterSearchProduct.Columns["PR_PICode"].Width = 120;
+                                    DGV_FilterSearchProduct.Columns["PR_TName"].Width = 350;
+                                    DGV_FilterSearchProduct.Columns["UNIT"].Width = 50;
+                                    DGV_FilterSearchProduct.Columns["PR_PICode"].DisplayIndex = 0;
+                                    DGV_FilterSearchProduct.Columns["PR_TName"].DisplayIndex = 1;
+                                    DGV_FilterSearchProduct.Columns["PR_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
+                                    DGV_FilterSearchProduct.BringToFront();
                                 }
                                 else
                                 {
-                                    DGV_FilterProduct.Visible = false;
-                                    DGV_FilterProduct.DataSource = null;
+                                    DGV_FilterSearchProduct.Visible = false;
+                                    DGV_FilterSearchProduct.DataSource = null;
                                 }
                             }
                             else
                             {
-                                DGV_FilterProduct.Visible = false;
-                                DGV_FilterProduct.DataSource = null;
+                                DGV_FilterSearchProduct.Visible = false;
+                                DGV_FilterSearchProduct.DataSource = null;
                             }
                         }
                         else
                         {
-                            DGV_FilterProduct.Visible = false;
-                            DGV_FilterProduct.DataSource = null;
+                            DGV_FilterSearchProduct.Visible = false;
+                            DGV_FilterSearchProduct.DataSource = null;
                         }
                     }
                     else
                     {
-                        DGV_FilterProduct.Visible = false;
-                        DGV_FilterProduct.DataSource = null;
+                        DGV_FilterSearchProduct.Visible = false;
+                        DGV_FilterSearchProduct.DataSource = null;
                     }
                 }
             }
@@ -2643,12 +2780,12 @@ namespace ROMS
             }
         }
 
-        private void DGV_FilterProduct_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        private void DGV_FilterSearchProduct_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
             try
             {
-                varUpDownKeyProduct = 1;
-                udfnListviewProduct();
+                varUpDownKeySearchProduct = 1;
+                udfnListviewSearchProduct();
                 btnListPrint.Focus();
             }
             catch (Exception ex)
@@ -2658,29 +2795,29 @@ namespace ROMS
             }
         }
 
-        private void DGV_FilterProduct_KeyDown(object sender, KeyEventArgs e)
+        private void DGV_FilterSearchProduct_KeyDown(object sender, KeyEventArgs e)
         {
             try
             {
                 if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down || e.KeyCode == Keys.Enter)
                 {
-                    int RowIndex = DGV_FilterProduct.CurrentCell.RowIndex;
-                    int ClmIndex = DGV_FilterProduct.CurrentCell.ColumnIndex;
+                    int RowIndex = DGV_FilterSearchProduct.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterSearchProduct.CurrentCell.ColumnIndex;
                     if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                     {
-                        varUpDownKeyProduct = 1;
+                        varUpDownKeySearchProduct = 1;
                     }
                     else
                     {
-                        varUpDownKeyProduct = 0;
+                        varUpDownKeySearchProduct = 0;
                     }
                     switch (e.KeyCode)
                     {
                         case Keys.Up:
                             RowIndex--;
-                            if (RowIndex >= 0) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex >= 0) DGV_FilterSearchProduct.CurrentCell = DGV_FilterSearchProduct.Rows[RowIndex].Cells[ClmIndex];
 
-                            txtSearchByPICode.Text = DGV_FilterProduct.SelectedRows[0].Cells["PR_PICode"].Value.ToString();
+                            txtSearchByPICode.Text = DGV_FilterSearchProduct.SelectedRows[0].Cells["PR_PICode"].Value.ToString();
 
                             txtSearchByPICode.Focus();
                             txtSearchByPICode.SelectionStart = txtSearchByPICode.Text.Length;
@@ -2688,11 +2825,11 @@ namespace ROMS
                             break;
                         case Keys.Down:
                             RowIndex++;
-                            if (RowIndex < DGV_FilterProduct.Rows.Count) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex < DGV_FilterSearchProduct.Rows.Count) DGV_FilterSearchProduct.CurrentCell = DGV_FilterSearchProduct.Rows[RowIndex].Cells[ClmIndex];
 
-                            if (RowIndex != (DGV_FilterProduct.Rows.Count))
+                            if (RowIndex != (DGV_FilterSearchProduct.Rows.Count))
                             {
-                                txtSearchByPICode.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
+                                txtSearchByPICode.Text = DGV_FilterSearchProduct.Rows[RowIndex].Cells["PR_PICode"].Value.ToString();
                             }
 
                             txtSearchByPICode.Focus();
@@ -2701,11 +2838,11 @@ namespace ROMS
                             break;
                         case Keys.Enter:
                             {
-                                if (DGV_FilterProduct.Rows.Count > 0)
+                                if (DGV_FilterSearchProduct.Rows.Count > 0)
                                 {
-                                    varUpDownKeyProduct = 1;
-                                    udfnListviewProduct();
-                                    DGV_FilterProduct.Visible = false;
+                                    varUpDownKeySearchProduct = 1;
+                                    udfnListviewSearchProduct();
+                                    DGV_FilterSearchProduct.Visible = false;
                                 }
                                 e.Handled = e.SuppressKeyPress = true;
                                 break;
@@ -2719,7 +2856,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnListPrint.Focus();   
+                        btnListPrint.Focus();
                     }
                 }
             }
@@ -2734,8 +2871,6 @@ namespace ROMS
         {
             try
             {
-                lvGroup.Visible = false;
-                lvSubGroup.Visible = false;
                 udfnGridNull((Control)sender);
                 cmbCategory.BackColor = Color.LemonChiffon;
             }
@@ -2752,7 +2887,7 @@ namespace ROMS
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    txtSearchByPICode.Focus();
+                    btnListPrint.Focus();
                 }
             }
             catch (Exception ex)
@@ -2788,12 +2923,13 @@ namespace ROMS
             }
         }
 
-        
+
 
         private void btnTelegram_Enter(object sender, EventArgs e)
         {
             try
             {
+                udfnGridNull((Control)sender);
                 btnTelegram.BackColor = Color.LemonChiffon;
             }
             catch (Exception ex)
@@ -2995,7 +3131,7 @@ namespace ROMS
             {
                 varUpDownKeyLocation = 1;
                 udfnSLocationEvent();
-                cmbLocationType.Focus();
+                txtSearchByPICode.Focus();
             }
             catch (Exception ex)
             {
@@ -3066,7 +3202,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnListPrint.Focus();
+                        txtSearchByPICode.Focus();
                     }
                 }
             }
@@ -3077,6 +3213,577 @@ namespace ROMS
             }
         }
 
+        private void txtBrand_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                udfnGridNull((Control)sender);
+                txtBrand.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtBrand_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                varUpDownKeyBrand = 0;
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                {
+                    DGV_FilterBrand.Focus();
+                }
+                if (e.KeyCode == Keys.Enter && DGV_FilterBrand.Visible == false)
+                {
+                    cmbLocationType.Focus();
+                }
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
+                {
+                    DGV_FilterBrand.Focus();
+                }
+                if (DGV_FilterBrand.CurrentCell == null && DGV_FilterBrand.RowCount == 0)
+                {
+                    return;
+                }
+                else
+                {
+                    DGV_FilterBrand.Focus();
+                    int RowIndex = DGV_FilterBrand.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterBrand.CurrentCell.ColumnIndex;
+                    if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                    {
+                        varUpDownKeyBrand = 1;
+                    }
+                    else
+                    {
+                        varUpDownKeyBrand = 0;
+                    }
+                    switch (e.KeyCode)
+                    {
+                        case Keys.Up:
+                            RowIndex--;
+                            if (RowIndex >= 0) DGV_FilterBrand.CurrentCell = DGV_FilterBrand.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex != (-1))
+                            {
+                                txtBrand.Text = DGV_FilterBrand.Rows[RowIndex].Cells["BD_EName"].Value.ToString();
+                            }
+                            txtBrand.Focus();
+                            txtBrand.SelectionStart = txtBrand.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Down:
+                            RowIndex++;
+                            if (RowIndex < DGV_FilterBrand.Rows.Count) DGV_FilterBrand.CurrentCell = DGV_FilterBrand.Rows[RowIndex].Cells[ClmIndex];
+
+                            if (RowIndex != (DGV_FilterBrand.Rows.Count))
+                            {
+                                txtBrand.Text = DGV_FilterBrand.Rows[RowIndex].Cells["BD_EName"].Value.ToString();
+                            }
+
+                            txtBrand.Focus();
+                            txtBrand.SelectionStart = txtBrand.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Enter:
+                            {
+                                if (DGV_FilterBrand.Rows.Count > 0)
+                                {
+                                    varUpDownKeyBrand = 1;
+                                    udfnBrandAutocomplete();
+                                    DGV_FilterBrand.Visible = false;
+                                }
+                                e.Handled = e.SuppressKeyPress = true;
+                                break;
+                            }
+                    }
+                    txtBrand.Focus();
+                    //txtBrand.SelectionStart = txtBrand.Text.Length;
+                    e.Handled = true;
+                    if (((Control.ModifierKeys & Keys.Control) == Keys.Control) && (e.KeyCode == Keys.A))
+                    {
+                        //txtBrand.SelectedText = true;
+                        TextBox txtBrand = sender as TextBox;
+                        txtBrand.SelectAll();
+                        e.Handled = true;
+                    }
+                    if (e.KeyCode == Keys.Enter)
+                    {
+                        cmbLocationType.Focus();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtBrand_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                txtBrand.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtBrand_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                if (varUpDownKeyBrand == 0)
+                {
+                    SPDataService objspdservice = new SPDataService();
+                    DataSet objDs = new DataSet();
+                    if (txtBrand.Text.Length > 0)
+                    {
+                        objDs = objspdservice.udfnBrandList(6, "0", 0, 0, 0, txtBrand.Text.Trim(), 0);
+                        objspdservice.CloseConnection();
+                        if (objDs != null)
+                        {
+                            if (objDs.Tables.Count != 0)
+                            {
+                                if (objDs.Tables[0].Rows.Count != 0)
+                                {
+                                    DGV_FilterBrand.Visible = true;
+                                    DGV_FilterBrand.DataSource = objDs.Tables[0];
+                                    DGV_FilterBrand.Columns["BDID"].Visible = false;
+                                    DGV_FilterBrand.Columns["BD_EName"].HeaderText = "Brand English Name";
+                                    DGV_FilterBrand.Columns["BD_TName"].HeaderText = "Brand Tamil Name";
+                                    DGV_FilterBrand.Columns["BD_EName"].Width = 180;
+                                    DGV_FilterBrand.Columns["BD_TName"].Width = 200;
+                                    DGV_FilterBrand.Columns["BD_EName"].DisplayIndex = 0;
+                                    DGV_FilterBrand.Columns["BD_TName"].DisplayIndex = 1;
+                                    DGV_FilterBrand.Columns["BD_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
+                                    DGV_FilterBrand.Columns["BD_TName"].Visible = false;
+                                    DGV_FilterBrand.BringToFront();
+                                }
+                                else
+                                {
+                                    DGV_FilterBrand.Visible = false;
+                                    DGV_FilterBrand.DataSource = null;
+                                }
+                            }
+                            else
+                            {
+                                DGV_FilterBrand.Visible = false;
+                                DGV_FilterBrand.DataSource = null;
+                            }
+                        }
+                        else
+                        {
+                            DGV_FilterBrand.Visible = false;
+                            DGV_FilterBrand.DataSource = null;
+                        }
+                    }
+                    else
+                    {
+                        DGV_FilterBrand.Visible = false;
+                        DGV_FilterBrand.DataSource = null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void DGV_FilterBrand_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                varUpDownKeyBrand = 1;
+                udfnBrandAutocomplete();
+                cmbLocationType.Focus();
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void DGV_FilterBrand_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down || e.KeyCode == Keys.Enter)
+                {
+                    int RowIndex = DGV_FilterBrand.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterBrand.CurrentCell.ColumnIndex;
+                    if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                    {
+                        varUpDownKeyBrand = 1;
+                    }
+                    else
+                    {
+                        varUpDownKeyBrand = 0;
+                    }
+                    switch (e.KeyCode)
+                    {
+                        case Keys.Up:
+                            RowIndex--;
+                            if (RowIndex >= 0) DGV_FilterBrand.CurrentCell = DGV_FilterBrand.Rows[RowIndex].Cells[ClmIndex];
+
+                            txtBrand.Text = DGV_FilterBrand.SelectedRows[0].Cells["BD_EName"].Value.ToString();
+
+                            txtBrand.Focus();
+                            txtBrand.SelectionStart = txtBrand.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Down:
+                            RowIndex++;
+                            if (RowIndex < DGV_FilterBrand.Rows.Count) DGV_FilterBrand.CurrentCell = DGV_FilterBrand.Rows[RowIndex].Cells[ClmIndex];
+
+                            if (RowIndex != (DGV_FilterBrand.Rows.Count))
+                            {
+                                txtBrand.Text = DGV_FilterBrand.Rows[RowIndex].Cells["BD_EName"].Value.ToString();
+                            }
+
+                            txtBrand.Focus();
+                            txtBrand.SelectionStart = txtBrand.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Enter:
+                            {
+                                if (DGV_FilterBrand.Rows.Count > 0)
+                                {
+                                    varUpDownKeyBrand = 1;
+                                    udfnBrandAutocomplete();
+                                    DGV_FilterBrand.Visible = false;
+                                }
+                                e.Handled = e.SuppressKeyPress = true;
+                                break;
+                            }
+                    }
+                    if (((Control.ModifierKeys & Keys.Control) == Keys.Control) && (e.KeyCode == Keys.A))
+                    {
+                        TextBox txtBrand = sender as TextBox;
+                        txtBrand.SelectAll();
+                        e.Handled = true;
+                    }
+                    if (e.KeyCode == Keys.Enter)
+                    {
+                        cmbLocationType.Focus();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtProductName_TextChanged(object sender, EventArgs e)
+        {
+            try
+            {
+                int varGroupId = 0, varSubgroupId = 0, varBrandId = 0;
+                if (txtGroup.Text.Trim() != "") { varGroupId = Convert.ToInt32(lblGroupCode.Text); }
+                if (txtSubGroup.Text.Trim() != "") { varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text); }
+                if (txtBrand.Text.Trim() != "") { varBrandId = Convert.ToInt32(lblBrandCode.Text); }
+                if (varUpDownKeyProduct == 0)
+                {
+                    SPDataService objspdservice = new SPDataService();
+                    DataSet objDs = new DataSet();
+                    if (txtProductName.Text.Length > 0)
+                    {
+                        MR_Product objMR_Product = new MR_Product();
+                        objMR_Product.paraViewType = 49;
+                        objMR_Product.paraGroup = varGroupId;
+                        objMR_Product.paraSubgroup = varSubgroupId;
+                        objMR_Product.paraBrandID = varBrandId;
+                        objMR_Product.paraProductName = txtProductName.Text;
+                        objDs = objspdservice.udfnproductmasterlist(objMR_Product);
+                        if (objDs != null)
+                        {
+                            if (objDs.Tables.Count != 0)
+                            {
+                                if (objDs.Tables[0].Rows.Count != 0)
+                                {
+                                    DGV_FilterProduct.Visible = true;
+                                    DGV_FilterProduct.DataSource = objDs.Tables[0];
+                                    DGV_FilterProduct.Columns["PRID"].Visible = false;
+                                    DGV_FilterProduct.Columns["PR_EName"].Visible = false;
+                                    DGV_FilterProduct.Columns["PR_TName"].HeaderText = "Product Tamil Name";
+                                    DGV_FilterProduct.Columns["PR_PICode"].HeaderText = "P.I Code";
+                                    DGV_FilterProduct.Columns["UNIT"].HeaderText = "Unit";
+                                    DGV_FilterProduct.Columns["PR_PICode"].Width = 120;
+                                    DGV_FilterProduct.Columns["PR_TName"].Width = 350;
+                                    DGV_FilterProduct.Columns["UNIT"].Width = 50;
+                                    DGV_FilterProduct.Columns["PR_PICode"].DisplayIndex = 0;
+                                    DGV_FilterProduct.Columns["PR_TName"].DisplayIndex = 1;
+                                    DGV_FilterProduct.Columns["PR_TName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
+                                    DGV_FilterProduct.BringToFront();
+                                }
+                                else
+                                {
+                                    DGV_FilterProduct.Visible = false;
+                                    DGV_FilterProduct.DataSource = null;
+                                }
+                            }
+                            else
+                            {
+                                DGV_FilterProduct.Visible = false;
+                                DGV_FilterProduct.DataSource = null;
+                            }
+                        }
+                        else
+                        {
+                            DGV_FilterProduct.Visible = false;
+                            DGV_FilterProduct.DataSource = null;
+                        }
+                    }
+                    else
+                    {
+                        DGV_FilterProduct.Visible = false;
+                        DGV_FilterProduct.DataSource = null;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtProductName_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                udfnGridNull((Control)sender);
+                txtProductName.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtProductName_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                varUpDownKeyProduct = 0;
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                {
+                    DGV_FilterProduct.Focus();
+                }
+                if (e.KeyCode == Keys.Enter && DGV_FilterProduct.Visible == false)
+                {
+                    cmbStatus.Focus();
+                }
+                if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
+                {
+                    DGV_FilterProduct.Focus();
+                }
+                if (DGV_FilterProduct.CurrentCell == null && DGV_FilterProduct.RowCount == 0)
+                {
+                    return;
+                }
+                else
+                {
+                    DGV_FilterProduct.Focus();
+                    int RowIndex = DGV_FilterProduct.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterProduct.CurrentCell.ColumnIndex;
+                    if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                    {
+                        varUpDownKeyProduct = 1;
+                    }
+                    else
+                    {
+                        varUpDownKeyProduct = 0;
+                    }
+                    switch (e.KeyCode)
+                    {
+                        case Keys.Up:
+                            RowIndex--;
+                            if (RowIndex >= 0) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+                            if (RowIndex != (-1))
+                            {
+                                txtProductName.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_EName"].Value.ToString();
+                            }
+                            txtProductName.Focus();
+                            txtProductName.SelectionStart = txtProductName.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Down:
+                            RowIndex++;
+                            if (RowIndex < DGV_FilterProduct.Rows.Count) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+
+                            if (RowIndex != (DGV_FilterProduct.Rows.Count))
+                            {
+                                txtProductName.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_EName"].Value.ToString();
+                            }
+
+                            txtProductName.Focus();
+                            txtProductName.SelectionStart = txtProductName.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Enter:
+                            {
+                                if (DGV_FilterProduct.Rows.Count > 0)
+                                {
+                                    varUpDownKeyProduct = 1;
+                                    udfnListviewProduct();
+                                    DGV_FilterProduct.Visible = false;
+                                }
+                                e.Handled = e.SuppressKeyPress = true;
+                                break;
+                            }
+                    }
+                    txtProductName.Focus();
+                    //txtProductName.SelectionStart = txtProductName.Text.Length;
+                    e.Handled = true;
+                    if (((Control.ModifierKeys & Keys.Control) == Keys.Control) && (e.KeyCode == Keys.A))
+                    {
+                        //txtProductName.SelectedText = true;
+                        TextBox txtProductName = sender as TextBox;
+                        txtProductName.SelectAll();
+                        e.Handled = true;
+                    }
+                    if (e.KeyCode == Keys.Enter)
+                    {
+                        cmbStatus.Focus();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtProductName_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                txtProductName.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void DGV_FilterProduct_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            try
+            {
+                varUpDownKeyProduct = 1;
+                udfnListviewProduct();
+                cmbStatus.Focus();
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void DGV_FilterProduct_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Up || e.KeyCode == Keys.Down || e.KeyCode == Keys.Enter)
+                {
+                    int RowIndex = DGV_FilterProduct.CurrentCell.RowIndex;
+                    int ClmIndex = DGV_FilterProduct.CurrentCell.ColumnIndex;
+                    if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+                    {
+                        varUpDownKeyProduct = 1;
+                    }
+                    else
+                    {
+                        varUpDownKeyProduct = 0;
+                    }
+                    switch (e.KeyCode)
+                    {
+                        case Keys.Up:
+                            RowIndex--;
+                            if (RowIndex >= 0) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+
+                            txtProductName.Text = DGV_FilterProduct.SelectedRows[0].Cells["PR_EName"].Value.ToString();
+
+                            txtProductName.Focus();
+                            txtProductName.SelectionStart = txtProductName.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Down:
+                            RowIndex++;
+                            if (RowIndex < DGV_FilterProduct.Rows.Count) DGV_FilterProduct.CurrentCell = DGV_FilterProduct.Rows[RowIndex].Cells[ClmIndex];
+
+                            if (RowIndex != (DGV_FilterProduct.Rows.Count))
+                            {
+                                txtProductName.Text = DGV_FilterProduct.Rows[RowIndex].Cells["PR_EName"].Value.ToString();
+                            }
+
+                            txtProductName.Focus();
+                            txtProductName.SelectionStart = txtProductName.Text.Length;
+                            e.Handled = true;
+                            break;
+                        case Keys.Enter:
+                            {
+                                if (DGV_FilterProduct.Rows.Count > 0)
+                                {
+                                    varUpDownKeyProduct = 1;
+                                    udfnListviewProduct();
+                                    DGV_FilterProduct.Visible = false;
+                                }
+                                e.Handled = e.SuppressKeyPress = true;
+                                break;
+                            }
+                    }
+                    if (((Control.ModifierKeys & Keys.Control) == Keys.Control) && (e.KeyCode == Keys.A))
+                    {
+                        TextBox txtProductName = sender as TextBox;
+                        txtProductName.SelectAll();
+                        e.Handled = true;
+                    }
+                    if (e.KeyCode == Keys.Enter)
+                    {
+                        cmbStatus.Focus();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        public void udfnBrandAutocomplete()
+        {
+            try
+            {
+                if (txtBrand.Text.Trim() != "")
+                {
+                    txtBrand.Text = DGV_FilterBrand.SelectedRows[0].Cells["BD_EName"].Value.ToString();
+                    lblBrandCode.Text = DGV_FilterBrand.SelectedRows[0].Cells["BDID"].Value.ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
         private void txtLocation_KeyDown(object sender, KeyEventArgs e)
         {
             try
@@ -3085,11 +3792,10 @@ namespace ROMS
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                 {
                     DGV_FilterLocation.Focus();
-
                 }
                 if (e.KeyCode == Keys.Enter && DGV_FilterLocation.Visible == false)
                 {
-                    btnListPrint.Focus();
+                    txtSearchByPICode.Focus();
                 }
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
                 {
@@ -3162,7 +3868,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnListPrint.Focus();
+                        txtSearchByPICode.Focus();
                     }
                 }
             }
@@ -3173,15 +3879,15 @@ namespace ROMS
             }
         }
 
-        public void udfnListviewProduct()
+        public void udfnListviewSearchProduct()
         {
             try
             {
                 if (txtSearchByPICode.Text.Trim() != "")
                 {
-                    txtSearchByPICode.Text = DGV_FilterProduct.SelectedRows[0].Cells["PR_PICode"].Value.ToString();
+                    txtSearchByPICode.Text = DGV_FilterSearchProduct.SelectedRows[0].Cells["PR_PICode"].Value.ToString();
                 }
-                cmbLocationType.Focus(); 
+                cmbLocationType.Focus();
             }
             catch (Exception ex)
             {
@@ -3189,7 +3895,23 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
-
+        public void udfnListviewProduct()
+        {
+            try
+            {
+                if (txtProductName.Text.Trim() != "")
+                {
+                    lblProductcode.Text = DGV_FilterProduct.SelectedRows[0].Cells["PRID"].Value.ToString();
+                    txtProductName.Text = DGV_FilterProduct.SelectedRows[0].Cells["PR_EName"].Value.ToString();
+                }
+                txtSearchByPICode.Focus();
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
         private void CmbConcern_Leave(object sender, EventArgs e)
         {
             try
