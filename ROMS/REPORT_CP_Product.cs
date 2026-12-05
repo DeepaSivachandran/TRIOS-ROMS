@@ -199,7 +199,7 @@ namespace ROMS
                     {
                         udfnProductCreatedDetails(varFlag);
                     }
-                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 272)
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 756)
                     {
                         udfnProductUsage(varFlag);
                     }
@@ -1558,8 +1558,8 @@ namespace ROMS
         {
             try
             {
-                string varGroupName = "-All-", varSubgroupName = "-All-", varBrandName = "-All-", varLocationName = "-All-";
-                int varGroupId = 0, varSubgroupId = 0, varBrandId = 0, varLocationID = 0;
+                string varGroupName = "-All-", varSubgroupName = "-All-", varBrandName = "-All-", varLocationName = "-All-",varProductName="-All-";
+                int varGroupId = 0, varSubgroupId = 0, varBrandId = 0, varLocationID = 0, varProductCode = 0;
 
 
                 if (txtGroup.Text.Trim() != "")
@@ -1582,6 +1582,11 @@ namespace ROMS
                     varBrandName = txtBrand.Text;
                     varBrandId = Convert.ToInt32(lblBrandCode.Text);
                 }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductName = txtProductName.Text;
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 btnListPrint.Enabled = false;
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
@@ -1590,13 +1595,13 @@ namespace ROMS
                 Application.DoEvents();
                 int varPrint = 0;
                 MR_Product objMR_ProductReport = new MR_Product();
-                objMR_ProductReport.paraViewType = 1;
+                objMR_ProductReport.paraViewType = 12;
                 objMR_ProductReport.ParaCompanycode = Convert.ToInt32(cmbConcern.SelectedValue);
                 objMR_ProductReport.paraGroup = varGroupId;
                 objMR_ProductReport.paraSubgroup = varSubgroupId;
                 objMR_ProductReport.paraBrandID = varBrandId;
                 objMR_ProductReport.paraLocationId = varLocationID;
-                objMR_ProductReport.ParaProductCode = varLocationID;
+                objMR_ProductReport.ParaProductCode = varProductCode;
                 objMR_ProductReport.paraPicode = txtSearchByPICode.Text.Trim();
                 objMR_ProductReport.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_ProductReport.paraStatusId = Convert.ToInt32(cmbStatus.SelectedValue);
@@ -1615,35 +1620,19 @@ namespace ROMS
                     CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
 
                     objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
-
-                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 492) //Locationwise weight
-                    {
-                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWise.rpt");
-                    }
-                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 493) //Locationwise Product Group Weight  Report
-                    {
-                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseGroup.rpt");
-                    }
-                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 494) //Locationwise Product subgroup Weight  Report
-                    {
-                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseSubgroup.rpt");
-                    }
-                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 495) //Locationwise Product Weight  Detail Report
-                    {
-                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_ProductWeight_LocationWiseProductDetail.rpt");
-                    }
+                    objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_CP_Product_Usage.rpt");
                     objBillreport.SetParameterValue("ParaConcernName", Convert.ToString(cmbConcern.Text));
-                    objBillreport.SetParameterValue("paraLocationName", varLocationName);
+                    objBillreport.SetParameterValue("ParaCompanycode", Convert.ToInt32(cmbConcern.SelectedValue));
+                    objBillreport.SetParameterValue("paraStatusId", Convert.ToInt32(cmbStatus.SelectedValue));
+                    objBillreport.SetParameterValue("paraProductCategory", Convert.ToInt32(cmbCategory.SelectedValue));
+                    objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraGroup", varGroupId);
-                    objBillreport.SetParameterValue("paraSubgroupName", varSubgroupName);
-                    objBillreport.SetParameterValue("paraBrandName", varBrandName);
-                    objBillreport.SetParameterValue("paraProCategory", Convert.ToString(cmbCategory.Text));
-                    objBillreport.SetParameterValue("paraBrandID", varBrandId);
-                    objBillreport.SetParameterValue("ParaCompanycode", Convert.ToInt16(cmbConcern.SelectedValue));
-                    objBillreport.SetParameterValue("paraLocationId", varLocationID);
-                    objBillreport.SetParameterValue("paraProductCategory", Convert.ToInt16(cmbCategory.SelectedValue));
                     objBillreport.SetParameterValue("paraSubgroup", varSubgroupId);
-                    objBillreport.SetParameterValue("paraGroupName", varGroupName);
+                    objBillreport.SetParameterValue("paraBrandID", varBrandId);
+                    objBillreport.SetParameterValue("paraLocationId", varLocationID);
+                    objBillreport.SetParameterValue("ParaProductCode", varProductCode);
+                    objBillreport.SetParameterValue("paraProductName", varProductName);
+                    objBillreport.SetParameterValue("paraPicode", txtSearchByPICode.Text.Trim());
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objValidation.CrySqlConnection(objBillreport);
@@ -1657,7 +1646,7 @@ namespace ROMS
                     else
                     {
                         MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
-                        string varReportName = "Product_Category";
+                        string varReportName = "Product_Usage";
                         string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
                         if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
                         objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
@@ -1822,11 +1811,10 @@ namespace ROMS
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                 {
                     DGV_FilterSubgroup.Focus();
-
                 }
                 if (e.KeyCode == Keys.Enter && DGV_FilterSubgroup.Visible == false)
                 {
-                    cmbStatus.Focus();
+                    txtBrand.Focus();
                 }
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
                 {
@@ -1899,7 +1887,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        cmbStatus.Focus();
+                        txtBrand.Focus();
                     }
                 }
             }
@@ -2377,7 +2365,7 @@ namespace ROMS
                 }
                 if (e.KeyCode == Keys.Enter && DGV_FilterSearchProduct.Visible == false)
                 {
-                    cmbLocationType.Focus();
+                    txtProductName.Focus();
                 }
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
                 {
@@ -2450,7 +2438,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        cmbLocationType.Focus();
+                        txtProductName.Focus();
                     }
                 }
             }
@@ -2624,7 +2612,7 @@ namespace ROMS
             {
                 varUpDownKeySubgroup = 1;
                 udfnSubGroupAutocomplete();
-                cmbStatus.Focus();
+                txtBrand.Focus();
             }
             catch (Exception ex)
             {
@@ -2695,7 +2683,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        cmbStatus.Focus();
+                        txtBrand.Focus();
                     }
                 }
             }
@@ -2786,7 +2774,7 @@ namespace ROMS
             {
                 varUpDownKeySearchProduct = 1;
                 udfnListviewSearchProduct();
-                btnListPrint.Focus();
+                txtProductName.Focus();
             }
             catch (Exception ex)
             {
@@ -2856,7 +2844,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnListPrint.Focus();
+                        txtProductName.Focus();
                     }
                 }
             }
