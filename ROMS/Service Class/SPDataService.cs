@@ -4148,7 +4148,7 @@ namespace ROMS
             }
             return ds;
         }
-        public DataSet udfnPurHsnReport(string pbSPName, int paraViewType, int paraSupplierType, string paraHSNCode, int paraGST, string paraFromDate, string paraToDate, int paraProductId, int paraGroupId, int paraSubgroupId, int paraFlag, int paraBrandID, int paraCompanyId, int paraSupplierID, int paraScheduleID, int paraInvioceType, int paraPaymentType, int paraPurchaseType, int paraConditionType, int paraProductNameType, string paraAlpha, string paraMonth, int paraCityID, int paraProductCategory, int paraType, int paraSubgroupType, int paraDayFilter, int paraLocationId, string paraPicode,int paraOrderBy)
+        public DataSet udfnPurHsnReport(string pbSPName, int paraViewType, int paraSupplierType, string paraHSNCode, int paraGST, string paraFromDate, string paraToDate, int paraProductId, int paraGroupId, int paraSubgroupId, int paraFlag, int paraBrandID, int paraCompanyId, int paraSupplierID, int paraScheduleID, int paraInvioceType, int paraPaymentType, int paraPurchaseType, int paraConditionType, int paraProductNameType, string paraAlpha, string paraMonth, int paraCityID, int paraProductCategory, int paraType, int paraSubgroupType, int paraDayFilter, int paraLocationId, string paraPicode,int paraOrderBy,string paraUnitIds,string paraDayIds,string paraMonthIds)
         {
             DataSet ds = new DataSet();
             try
@@ -4185,6 +4185,9 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraLocationId", paraLocationId);
                 varSqlCommand.Parameters.AddWithValue("@paraPicode", paraPicode);
                 varSqlCommand.Parameters.AddWithValue("@paraOrderBy", paraOrderBy);
+                varSqlCommand.Parameters.AddWithValue("@paraUnitIds", paraUnitIds);
+                varSqlCommand.Parameters.AddWithValue("@paraDayIds", paraDayIds);
+                varSqlCommand.Parameters.AddWithValue("@paraMonthIds", paraMonthIds);
                 varSqlCommand.Parameters.AddWithValue("@paraUserID", MainForm.pbUserID);
                 varSqlCommand.Parameters.AddWithValue("@paraIPAddress", MainForm.pbIpAddress);
                 varSqlCommand.CommandTimeout = 0;
