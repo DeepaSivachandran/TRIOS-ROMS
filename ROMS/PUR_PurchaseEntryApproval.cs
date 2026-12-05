@@ -47,6 +47,7 @@ namespace ROMS
         public bool ApproveAccess = false,BillrateViewAccess=false, BillrateEditAccess = false;
         public int varConvertFlag = 0;
         public string pbConditionIDs = "0", pbCondition = "";
+        public int btnConvertVisibile = 0,pbConvertSaveFlag=0;
         public DataTable dtPurchaseAutoComplete = new DataTable();
         public DataTable objDtProductCondition = new DataTable();
         public PUR_PurchaseEntryApproval()
@@ -3502,7 +3503,7 @@ namespace ROMS
                             Convert.ToString(objDs.Tables[0].Rows[i]["DC Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Inv Flag"]),Convert.ToString(objDs.Tables[0].Rows[i]["Costing"]),
                             0,0,0,0,0,0, Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_Parent_PURPRID"]),0,
                             Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"]), Convert.ToInt16(objDs.Tables[0].Rows[i]["Converted ProductID"]),
-                            Convert.ToInt16(objDs.Tables[0].Rows[i]["PEA_ConvertFlag"]));
+                            Convert.ToInt16(objDs.Tables[0].Rows[i]["PEA_ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ErrMarkFlag"]));
                             if (Convert.ToString(objDs.Tables[0].Rows[i]["INVQTY"]) != "")
                             {
                                 if (varInvQty == 0)
@@ -3526,12 +3527,13 @@ namespace ROMS
                             }
                             if(Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"])==1)
                             {
-                                grdPurchaseList.Rows[i].ReadOnly = false;
-                                grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.PaleGreen;
-                                grdPurchaseList.Rows[i].Cells["clmFreeqty"].Style.BackColor = Color.PaleGreen;
-                                grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.BackColor = Color.PaleGreen;
-                                grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.BackColor = Color.PaleGreen;
-                                grdPurchaseList.Rows[i].Cells["clmDiscPer"].Style.BackColor = Color.PaleGreen; 
+                                grdPurchaseList.Rows[i].ReadOnly = false; 
+                                grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.BackColor = Color.PaleGreen; 
+                            }
+                            else
+                            {
+                                grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.BackColor = Color.LightGray;
+                                grdPurchaseList.Rows[i].Cells["clmRecqty"].ReadOnly = true;
                             }
                         }
                         grdPurchaseList.Columns["clmProductName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
@@ -5442,6 +5444,8 @@ namespace ROMS
             }
             return objPurchaseentryDetails;
         }
+         
+
         private void btnConvert_Click(object sender, EventArgs e)
         {
             try
@@ -5460,12 +5464,12 @@ namespace ROMS
                 result = objspdservice.udfnSetPurchaseEntryApproval(objTRN_PurchaseEntryApproval);
                 objspdservice.CloseConnection();
                 string[] varvalue = result.Split('~');
-                //if (varvalue[0] == "3")
-                //{
-                //    udfnEditLoad();
-                //    //udfnPurchaseEntryTabLoad();
-                //    tbDetails.SelectedIndex = 1;
-                //}
+                if (varvalue[0] == "3")
+                {
+                    udfnEditLoad();
+                    udfnPurchaseEntryTabLoad();
+                    tbDetails.SelectedIndex = 1;
+                }
             }
             catch (Exception ex)
             {
@@ -5551,91 +5555,19 @@ namespace ROMS
                     {
                         //if(Convert.ToString(grdSupplierList.CurrentRow.Cells["clmCheck"].Value)!="")
                         //{ 
-                        if ((Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) == 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63) 
-                            || 
-                            Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) > 0 && (Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 230 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 234 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63))
+                        if (Convert.ToString(grdPurchaseList.CurrentRow.Cells["clmErrorMarkFlag"].Value) != "0")
                         {
-                            switch (grdPurchaseList.Columns[e.ColumnIndex].Name)
+                            if ((Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) == 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63)
+                            ||
+                            Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmErrorPro"].Value) > 0 && (Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 230 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 234 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmReason"].Value) != 0 && Convert.ToInt32(grdPurchaseList.CurrentRow.Cells["clmApprovalStatus"].Value) != 63))
                             {
-                                case "clmInvQty":
-                                    if (e.Button == MouseButtons.Right)
-                                    {
-                                        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                        if (grdPurchaseList.CurrentRow.Cells["clmInvoiceError"].Value.ToString() == "0")
-                                        {
-                                            //cm.MenuItems.Add(new MenuItem("Error"));
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                            cm.Name = "Error";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(error_Click);
-                                        }
-                                        else
-                                        {
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                            cm.Name = "Clear";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(clear_Click);
-                                        }
-                                    }
-                                    break;
-
-                                case "clmRecqty":
-                                    if (e.Button == MouseButtons.Right)
-                                    {
-                                        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                        if (grdPurchaseList.CurrentRow.Cells["clmReceivedErr"].Value.ToString() == "0")
-                                        {
-                                            //cm.MenuItems.Add(new MenuItem("Error"));
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                            cm.Name = "Error";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(error_Click);
-                                        }
-                                        else
-                                        {
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                            cm.Name = "Clear";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(clear_Click);
-                                        }
-                                    }
-                                    break;
-
-                                case "clmFreeqty":
-                                    if (e.Button == MouseButtons.Right)
-                                    {
-                                        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                        if (grdPurchaseList.CurrentRow.Cells["clmFreeQtyErr"].Value.ToString() == "0")
-                                        {
-                                            //cm.MenuItems.Add(new MenuItem("Error"));
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                            cm.Name = "Error";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(error_Click);
-                                        }
-                                        else
-                                        {
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                            cm.Name = "Clear";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(clear_Click);
-                                        }
-                                    }
-                                    break;
-
-                                case "clmPurchaseRate":
-                                    if (BillrateEditAccess == true)
-                                    {
+                                switch (grdPurchaseList.Columns[e.ColumnIndex].Name)
+                                {
+                                    case "clmInvQty":
                                         if (e.Button == MouseButtons.Right)
                                         {
                                             ContextMenuStrip menustrip = new ContextMenuStrip();
-                                            if (grdPurchaseList.CurrentRow.Cells["clmPurchaseRateErr"].Value.ToString() == "0")
+                                            if (grdPurchaseList.CurrentRow.Cells["clmInvoiceError"].Value.ToString() == "0")
                                             {
                                                 //cm.MenuItems.Add(new MenuItem("Error"));
                                                 ToolStripMenuItem cm = new ToolStripMenuItem("Error");
@@ -5653,56 +5585,131 @@ namespace ROMS
                                                 cm.Click += new EventHandler(clear_Click);
                                             }
                                         }
-                                    }
-                                    break;
+                                        break;
 
-                                case "clmDiscAmt":
-                                    if (e.Button == MouseButtons.Right)
-                                    {
-                                        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                        if (grdPurchaseList.CurrentRow.Cells["clmDiscountErr"].Value.ToString() == "0")
+                                    case "clmRecqty":
+                                        if (e.Button == MouseButtons.Right)
                                         {
-                                            //cm.MenuItems.Add(new MenuItem("Error"));
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                            cm.Name = "Error";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(error_Click);
+                                            ContextMenuStrip menustrip = new ContextMenuStrip();
+                                            if (grdPurchaseList.CurrentRow.Cells["clmReceivedErr"].Value.ToString() == "0")
+                                            {
+                                                //cm.MenuItems.Add(new MenuItem("Error"));
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                                cm.Name = "Error";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(error_Click);
+                                            }
+                                            else
+                                            {
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                                cm.Name = "Clear";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(clear_Click);
+                                            }
                                         }
-                                        else
-                                        {
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                            cm.Name = "Clear";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(clear_Click);
-                                        }
-                                    }
-                                    break;
+                                        break;
 
-                                case "clmDiscPer":
-                                    if (e.Button == MouseButtons.Right)
-                                    {
-                                        ContextMenuStrip menustrip = new ContextMenuStrip();
-                                        if (grdPurchaseList.CurrentRow.Cells["clmDisPerErr"].Value.ToString() == "0")
+                                    case "clmFreeqty":
+                                        if (e.Button == MouseButtons.Right)
                                         {
-                                            //cm.MenuItems.Add(new MenuItem("Error"));
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Error");
-                                            cm.Name = "Error";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(error_Click);
+                                            ContextMenuStrip menustrip = new ContextMenuStrip();
+                                            if (grdPurchaseList.CurrentRow.Cells["clmFreeQtyErr"].Value.ToString() == "0")
+                                            {
+                                                //cm.MenuItems.Add(new MenuItem("Error"));
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                                cm.Name = "Error";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(error_Click);
+                                            }
+                                            else
+                                            {
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                                cm.Name = "Clear";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(clear_Click);
+                                            }
                                         }
-                                        else
+                                        break;
+
+                                    case "clmPurchaseRate":
+                                        if (BillrateEditAccess == true)
                                         {
-                                            ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
-                                            cm.Name = "Clear";
-                                            menustrip.Items.Add(cm);
-                                            menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
-                                            cm.Click += new EventHandler(clear_Click);
+                                            if (e.Button == MouseButtons.Right)
+                                            {
+                                                ContextMenuStrip menustrip = new ContextMenuStrip();
+                                                if (grdPurchaseList.CurrentRow.Cells["clmPurchaseRateErr"].Value.ToString() == "0")
+                                                {
+                                                    //cm.MenuItems.Add(new MenuItem("Error"));
+                                                    ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                                    cm.Name = "Error";
+                                                    menustrip.Items.Add(cm);
+                                                    menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                    cm.Click += new EventHandler(error_Click);
+                                                }
+                                                else
+                                                {
+                                                    ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                                    cm.Name = "Clear";
+                                                    menustrip.Items.Add(cm);
+                                                    menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                    cm.Click += new EventHandler(clear_Click);
+                                                }
+                                            }
                                         }
-                                    }
-                                    break;
+                                        break;
+
+                                    case "clmDiscAmt":
+                                        if (e.Button == MouseButtons.Right)
+                                        {
+                                            ContextMenuStrip menustrip = new ContextMenuStrip();
+                                            if (grdPurchaseList.CurrentRow.Cells["clmDiscountErr"].Value.ToString() == "0")
+                                            {
+                                                //cm.MenuItems.Add(new MenuItem("Error"));
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                                cm.Name = "Error";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(error_Click);
+                                            }
+                                            else
+                                            {
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                                cm.Name = "Clear";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(clear_Click);
+                                            }
+                                        }
+                                        break;
+
+                                    case "clmDiscPer":
+                                        if (e.Button == MouseButtons.Right)
+                                        {
+                                            ContextMenuStrip menustrip = new ContextMenuStrip();
+                                            if (grdPurchaseList.CurrentRow.Cells["clmDisPerErr"].Value.ToString() == "0")
+                                            {
+                                                //cm.MenuItems.Add(new MenuItem("Error"));
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Error");
+                                                cm.Name = "Error";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(error_Click);
+                                            }
+                                            else
+                                            {
+                                                ToolStripMenuItem cm = new ToolStripMenuItem("Clear");
+                                                cm.Name = "Clear";
+                                                menustrip.Items.Add(cm);
+                                                menustrip.Show(grdPurchaseList, grdPurchaseList.PointToClient(Cursor.Position));
+                                                cm.Click += new EventHandler(clear_Click);
+                                            }
+                                        }
+                                        break;
+                                }
                             }
                         }
                     }
@@ -7663,6 +7670,7 @@ namespace ROMS
                             {
                                 DataGridViewRow row = grdSupplierList.Rows[e.RowIndex];
                                 grdSupplierList.Rows.Remove(row);
+                                udfnConvertButtonVisibility();
                             }
                             break;
 
@@ -7723,25 +7731,27 @@ namespace ROMS
                                     //grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvertProductFlag"].Value = "1"; 
                                     grdSupplierList.Columns["clmRemove"].Visible = true;
                                     int rowcount = Convert.ToInt32(grdSupplierList.RowCount - 1);
-                                    for (int i = 0; i < rowcount; i++)
-                                    {
-                                        if (i == rowcount)
-                                        {
-                                            grdSupplierList.Rows[i].ReadOnly = false;
-                                        }
-                                        else
-                                        {
-                                            grdSupplierList.Rows[i].ReadOnly = true;
-                                        }
-                                        //if (Convert.ToString(grdSupplierList.Rows[i].Cells["clmConvertProductFlag"].Value) == "0")
-                                        //{
-                                        //    ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmRemove"]).Value = new System.Drawing.Bitmap(1, 1);
-                                        //}
-                                    }
-                                     ((DataGridViewImageCell)grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1); 
+                                    //for (int i = 0; i < rowcount; i++)
+                                    //{
+                                    //    if (i == rowcount)
+                                    //    {
+                                    //        grdSupplierList.Rows[i].ReadOnly = false;
+                                    //    }
+                                    //    else
+                                    //    {
+                                    //        grdSupplierList.Rows[i].ReadOnly = true;
+                                    //    }
+                                    //    //if (Convert.ToString(grdSupplierList.Rows[i].Cells["clmConvertProductFlag"].Value) == "0")
+                                    //    //{
+                                    //    //    ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmRemove"]).Value = new System.Drawing.Bitmap(1, 1);
+                                    //    //}
+                                    //}
+                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].ReadOnly = false;
+                                    ((DataGridViewImageCell)grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1); 
                                     grdSupplierList.CurrentCell = grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"];
                                     grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"].ReadOnly = false ; 
-                                    udfnConvertProductDetails(sender, e); 
+                                    udfnConvertProductDetails(sender, e);
+                                    udfnConvertButtonVisibility();
                                 }
                             }
                             catch (Exception ex)
@@ -7752,6 +7762,36 @@ namespace ROMS
                             break;
                     }
                 } 
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnConvertButtonVisibility()
+        {
+            try
+            {
+                int varParentCount = grdSupplierList.Rows
+                .Cast<DataGridViewRow>()
+                .Count(row =>
+                !row.IsNewRow &&
+                int.TryParse(
+                Convert.ToString(row.Cells["clmParentPURPRID"].Value)?.Trim(),
+                out int parentId
+                ) && parentId != 0
+                );
+                if(varParentCount==0)
+                {
+                    btnConvert.Visible = false;
+                    btnApprove.Enabled = true;
+                }
+                else
+                {
+                    btnConvert.Visible = true;
+                    btnApprove.Enabled = false;
+                }
             }
             catch (Exception ex)
             {
