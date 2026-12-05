@@ -1416,7 +1416,7 @@ namespace ROMS
             // 
             this.tsmTaxChanges.Name = "tsmTaxChanges";
             this.tsmTaxChanges.Size = new System.Drawing.Size(225, 22);
-            this.tsmTaxChanges.Text = "Tax Changes";
+            this.tsmTaxChanges.Text = "Tax && HSN Changes";
             this.tsmTaxChanges.Visible = false;
             this.tsmTaxChanges.Click += new System.EventHandler(this.tsmTaxChanges_Click);
             // 
