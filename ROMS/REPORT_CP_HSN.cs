@@ -151,7 +151,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnHsnList(5, 0, 0, Convert.ToInt32(cmbStatus.SelectedValue), "","");
+                objDs = objspservice.udfnHsnList(5, 0, 0, Convert.ToInt32(cmbStatus.SelectedValue), "", "");
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -170,12 +170,12 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
-                    objValidation.CrySqlConnection(objBillreport); 
+                    objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
                     if (varFlag == 0)
                     {
                         RPTViewer.ReportSource = objBillreport;
-                        RPTViewer.Refresh(); 
+                        RPTViewer.Refresh();
                     }
                     else
                     {
@@ -212,8 +212,8 @@ namespace ROMS
         {
             try
             {
-                string varHSNCode = "",HSNCodeName="";
-                if(txtHsnName.Text=="")
+                string varHSNCode = "", HSNCodeName = "";
+                if (txtHsnName.Text == "")
                 {
                     varHSNCode = "0";
                     HSNCodeName = "-All-";
@@ -223,7 +223,7 @@ namespace ROMS
                     varHSNCode = txtHsnName.Text.Trim();
                     HSNCodeName = txtHsnName.Text.Trim();
                 }
-                btnListPrint.Enabled = false; 
+                btnListPrint.Enabled = false;
                 lblStatus.Focus();
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
@@ -325,7 +325,7 @@ namespace ROMS
                 int varPrint = 0;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
-                objDs = objspservice.udfnHsnList(4,0, Convert.ToInt32(cmbGST.SelectedValue),0,"",varHSNCode);
+                objDs = objspservice.udfnHsnList(4, 0, Convert.ToInt32(cmbGST.SelectedValue), 0, "", varHSNCode);
                 objspservice.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -428,10 +428,10 @@ namespace ROMS
                    ?? Enumerable.Empty<string>());
                 dynamicLabelControl.BindMenuHierarchy(currentMUCode);
                 udfnHsnLoad();
-                 
+
                 DataBind objDataBind = new DataBind();
                 //Transaction id 	35
-                objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0) AND MSTID<>0 OR MSTID IN ("+ ReportTypeIDs + ")", "MST_DisplayText,MSTID,MST_ShortName", cmbReportType, "", "MST_DisplayText", "MSTID");
+                objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0) AND MSTID<>0 OR MSTID IN (" + ReportTypeIDs + ")", "MST_DisplayText,MSTID,MST_ShortName", cmbReportType, "", "MST_DisplayText", "MSTID");
                 //objDataBind.BindComboBoxListSelected("DEF_GST", " GSTID  NOT IN (-1)", "GST_Text,GSTID", cmbGST, "", "GST_Text", "GSTID");
                 objDataBind.BindComboBoxListSelected("DEF_Status", "STS_ModuleID IN (1) OR STSID=0", "STS_Name,STSID", cmbStatus, "", "STS_Name", "STSID");
                 objDataBind = null;
@@ -462,21 +462,21 @@ namespace ROMS
             try
             {
                 BeginInvoke(new Action(() => cmbReportType.Select(int.MaxValue, 0)));
-                if(cmbReportType.SelectedIndex==1)
+                if (cmbReportType.SelectedIndex == 1)
                 {
                     txtHsnName.Enabled = false;
                     cmbGST.Enabled = false;
                     cmbStatus.Enabled = true;
                     udfnClear();
                 }
-                if(cmbReportType.SelectedIndex==2)
+                if (cmbReportType.SelectedIndex == 2)
                 {
                     txtHsnName.Enabled = true;
                     cmbGST.Enabled = true;
                     cmbStatus.Enabled = true;
                     udfnClear();
                 }
-                if(cmbReportType.SelectedIndex==3)
+                if (cmbReportType.SelectedIndex == 3)
                 {
                     txtHsnName.Enabled = true;
                     cmbGST.Enabled = true;
@@ -1062,7 +1062,7 @@ namespace ROMS
             }
         }
 
-        
+
 
         private void btnTelegram_Enter(object sender, EventArgs e)
         {
