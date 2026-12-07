@@ -63,7 +63,7 @@ namespace ROMS
                     varUpDownKeyCustomer = 0;
                     DGV_Customer.DataSource = null;
                     DGV_Customer.Visible = false;
-                } 
+                }
             }
             catch (Exception ex)
             {
