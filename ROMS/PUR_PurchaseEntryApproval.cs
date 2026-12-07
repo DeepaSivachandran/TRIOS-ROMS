@@ -3503,7 +3503,8 @@ namespace ROMS
                             Convert.ToString(objDs.Tables[0].Rows[i]["DC Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Inv Flag"]),Convert.ToString(objDs.Tables[0].Rows[i]["Costing"]),
                             0,0,0,0,0,0, Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_Parent_PURPRID"]),0,
                             Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"]), Convert.ToInt16(objDs.Tables[0].Rows[i]["Converted ProductID"]),
-                            Convert.ToInt16(objDs.Tables[0].Rows[i]["PEA_ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ErrMarkFlag"]));
+                            Convert.ToInt16(objDs.Tables[0].Rows[i]["PEA_ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ErrMarkFlag"]),
+                            Convert.ToString(objDs.Tables[0].Rows[i]["CategoryId"]));
                             if (Convert.ToString(objDs.Tables[0].Rows[i]["INVQTY"]) != "")
                             {
                                 if (varInvQty == 0)
@@ -3661,11 +3662,13 @@ namespace ROMS
                             string varZero = "0";
                             int varDecimal = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["UT_Decimal"].Value);
                             varZero = 0 + objValidation.udfnDecimal(Convert.ToString(varZero), varDecimal);
+                            int proCategoryId = 0;
+                            proCategoryId = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmCategoryID"].Value);
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmGRNProType"].Value) != "226")  //Product not received
                             {
                                 if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmParentFlag"].Value) == "0")
                                 {
-                                    if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value) == "" || Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value) == 0)
+                                    if ((Convert.ToString(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value) == "" || Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value) == 0)&& proCategoryId!=15)
                                     {
                                         varcount++;
                                         varcount1++;

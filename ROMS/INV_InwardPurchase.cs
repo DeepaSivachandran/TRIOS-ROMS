@@ -3036,8 +3036,15 @@ namespace ROMS
                         {
                             varStatus = Convert.ToInt32(grdInward.CurrentRow.Cells["clmStatus"].Value);
                         }
-                        int varSnovalue = Convert.ToInt32(grdInward.CurrentRow.Cells["clmDuplicateSno"].Value);
-                        var varRowsToUpdate = dtInwardPurchase.AsEnumerable().Where(r => r.Field<int>("GIPPR_SNO") == Convert.ToInt32(varSnovalue));
+                        int varSnovalue = 0;
+
+                        if(varEditFlag==0)
+                        {
+                            varSnovalue=Convert.ToInt32(grdInward.CurrentRow.Cells["clmDuplicateSno"].Value);
+                        }
+                        else { varSnovalue= Convert.ToInt32(grdInward.CurrentRow.Cells["clmEntrytypeProID"].Value); }
+
+                            var varRowsToUpdate = dtInwardPurchase.AsEnumerable().Where(r => r.Field<int>("GIPPR_SNO") == Convert.ToInt32(varSnovalue));
                         if (grdInward.CurrentCell.OwningColumn.Name == "clmStatus")
                         {
                             foreach (var row in varRowsToUpdate)
@@ -3380,29 +3387,40 @@ namespace ROMS
                             {
                                 for (int i = 0; i < objDs.Tables[0].Rows.Count; i++)
                                 {
-                                    string OrderID = "";
-                                    if (varEditFlag==0)
+                                    string OrderID = "",duplicateSno= "";
+                                    if (varEditFlag == 0)
                                     {
                                         OrderID = "S.No.";
                                     }
                                     else
                                     {
                                         OrderID = "ORDER ID";
-                                    }
+                                    } 
                                     string varRackName = "None";
                                     if (Convert.ToString(objDs.Tables[0].Rows[i]["Rack"]).Trim() != "")
                                     {
                                         varRackName = Convert.ToString(objDs.Tables[0].Rows[i]["Rack"]);
                                     }
-                                    grdInward.Rows.Add(false, null, Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["P.I Code"]), Convert.ToString(objDs.Tables[0].Rows[i]["Product Name in Tamil"]), Convert.ToString(objDs.Tables[0].Rows[i]["Pro MRP"]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice MRP"]),
-                                        Convert.ToString(objDs.Tables[0].Rows[i]["Pro Expiry Date"]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice Expiry Date"]),Convert.ToString(objDs.Tables[0].Rows[i]["Pro Batch No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice Batch No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Pending Qty"]), 
-                                        Convert.ToString(objDs.Tables[0].Rows[i][Quantity]),Convert.ToString(objDs.Tables[0].Rows[i]["Received Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Shop Qty"]),
-                                         Convert.ToString(objDs.Tables[0].Rows[i]["Unit"]), varRackName, Convert.ToString(objDs.Tables[0].Rows[i]["Product ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["Location ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["Rack ID"]),
-                                           Convert.ToString(objDs.Tables[0].Rows[i]["Unit ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["UT_Decimal"]), Convert.ToString(objDs.Tables[0].Rows[i]["RackCount"]), Convert.ToString(objDs.Tables[0].Rows[i]["Convert"]), Convert.ToString(objDs.Tables[0].Rows[i][OrderID]),0
-                                            ,Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Generation"]), Convert.ToString(objDs.Tables[0].Rows[i]["Shelflife Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["MRP Flag"]), 
-                                           Convert.ToString(objDs.Tables[0].Rows[i]["Disable"]), Convert.ToString(objDs.Tables[0].Rows[i]["UnReadable"]), Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Stock Qty"]),0, Convert.ToString(objDs.Tables[0].Rows[i]["RM Flag"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["actuallife"]), 
-                                           Convert.ToDecimal(objDs.Tables[0].Rows[i]["Per"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeValue"]), Convert.ToString(objDs.Tables[0].Rows[i]["SheflifeStatus"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeType"]), Convert.ToString(objDs.Tables[0].Rows[i]["Reason"]),
-                                           Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]),Convert.ToString(objDs.Tables[0].Rows[i]["ProErrFlag"]));
+
+                                    if(varEditFlag==0)
+                                    {
+                                        duplicateSno = Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]);
+                                    }
+                                    else
+                                    {
+                                        duplicateSno = Convert.ToString(objDs.Tables[0].Rows[i]["DuplicateSNo"]);
+                                    }
+
+                                        grdInward.Rows.Add(false, null, Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["P.I Code"]), Convert.ToString(objDs.Tables[0].Rows[i]["Product Name in Tamil"]), Convert.ToString(objDs.Tables[0].Rows[i]["Pro MRP"]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice MRP"]),
+                                            Convert.ToString(objDs.Tables[0].Rows[i]["Pro Expiry Date"]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice Expiry Date"]), Convert.ToString(objDs.Tables[0].Rows[i]["Pro Batch No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Invoice Batch No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Pending Qty"]),
+                                            Convert.ToString(objDs.Tables[0].Rows[i][Quantity]), Convert.ToString(objDs.Tables[0].Rows[i]["Received Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Shop Qty"]),
+                                             Convert.ToString(objDs.Tables[0].Rows[i]["Unit"]), varRackName, Convert.ToString(objDs.Tables[0].Rows[i]["Product ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["Location ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["Rack ID"]),
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["Unit ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["ID"]), Convert.ToString(objDs.Tables[0].Rows[i]["UT_Decimal"]), Convert.ToString(objDs.Tables[0].Rows[i]["RackCount"]), Convert.ToString(objDs.Tables[0].Rows[i]["Convert"]), Convert.ToString(objDs.Tables[0].Rows[i][OrderID]), 0
+                                                , Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["BatchNo Generation"]), Convert.ToString(objDs.Tables[0].Rows[i]["Shelflife Status"]), Convert.ToString(objDs.Tables[0].Rows[i]["MRP Flag"]),
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["Disable"]), Convert.ToString(objDs.Tables[0].Rows[i]["UnReadable"]),
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Stock Qty"]), 0, Convert.ToString(objDs.Tables[0].Rows[i]["RM Flag"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["actuallife"]),
+                                               Convert.ToDecimal(objDs.Tables[0].Rows[i]["Per"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeValue"]), Convert.ToString(objDs.Tables[0].Rows[i]["SheflifeStatus"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeType"]), Convert.ToString(objDs.Tables[0].Rows[i]["Reason"]),
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ProErrFlag"]));
                                     udfnStatus();
                                     if(varEditFlag==0)
                                     {

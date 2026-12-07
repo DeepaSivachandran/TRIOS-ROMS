@@ -393,6 +393,7 @@
             this.clmConvertedProID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ConvertFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmErrorMarkFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clmCategoryID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tsPurchase.SuspendLayout();
             this.panel1.SuspendLayout();
             this.groupBox1.SuspendLayout();
@@ -1652,7 +1653,8 @@
             this.clmConvertedProFlag,
             this.clmConvertedProID,
             this.ConvertFlag,
-            this.clmErrorMarkFlag});
+            this.clmErrorMarkFlag,
+            this.clmCategoryID});
             this.grdPurchaseList.EnableHeadersVisualStyles = false;
             this.grdPurchaseList.GridColor = System.Drawing.Color.White;
             this.grdPurchaseList.Location = new System.Drawing.Point(5, 5);
@@ -1662,7 +1664,7 @@
             this.grdPurchaseList.RowTemplate.Height = 25;
             this.grdPurchaseList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.grdPurchaseList.Size = new System.Drawing.Size(1316, 401);
-            this.grdPurchaseList.TabIndex = 1111201; 
+            this.grdPurchaseList.TabIndex = 1111201;
             this.grdPurchaseList.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdPurchaseList_CellEndEdit);
             this.grdPurchaseList.CellLeave += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdPurchaseList_CellLeave);
             this.grdPurchaseList.CellMouseDown += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.GrdPurchaseList_CellMouseDown);
@@ -4091,6 +4093,12 @@
             this.clmErrorMarkFlag.Name = "clmErrorMarkFlag";
             this.clmErrorMarkFlag.ReadOnly = true;
             // 
+            // clmCategoryID
+            // 
+            this.clmCategoryID.HeaderText = "Pro Category";
+            this.clmCategoryID.Name = "clmCategoryID";
+            this.clmCategoryID.ReadOnly = true;
+            // 
             // PUR_PurchaseEntryApproval
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 17F);
@@ -4468,5 +4476,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn clmConvertedProID;
         private System.Windows.Forms.DataGridViewTextBoxColumn ConvertFlag;
         private System.Windows.Forms.DataGridViewTextBoxColumn clmErrorMarkFlag;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clmCategoryID;
     }
 }
