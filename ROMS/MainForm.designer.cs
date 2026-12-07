@@ -286,6 +286,7 @@ namespace ROMS
             this.timer2 = new System.Windows.Forms.Timer(this.components);
             this.statusBar = new System.Windows.Forms.StatusStrip();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.tsmUnitwisePurchase = new System.Windows.Forms.ToolStripMenuItem();
             this.ms.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -1600,7 +1601,8 @@ namespace ROMS
             this.tsmRcPriceList,
             this.tsmPurchaseConsolidated,
             this.tsmPurchaseProductwiseBatch,
-            this.tsmPurchaseReturnDCReport});
+            this.tsmPurchaseReturnDCReport,
+            this.tsmUnitwisePurchase});
             this.tsmPurchaseReport.Name = "tsmPurchaseReport";
             this.tsmPurchaseReport.Size = new System.Drawing.Size(191, 22);
             this.tsmPurchaseReport.Text = "Purchase";
@@ -2599,6 +2601,13 @@ namespace ROMS
             this.helpToolStripMenuItem.Size = new System.Drawing.Size(32, 19);
             this.helpToolStripMenuItem.Text = "Help";
             // 
+            // tsmUnitwisePurchase
+            // 
+            this.tsmUnitwisePurchase.Name = "tsmUnitwisePurchase";
+            this.tsmUnitwisePurchase.Size = new System.Drawing.Size(280, 22);
+            this.tsmUnitwisePurchase.Text = "Unitwise Purchase";
+            this.tsmUnitwisePurchase.Click += new System.EventHandler(this.tsmUnitwisePurchase_Click);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 17F);
@@ -2887,5 +2896,6 @@ namespace ROMS
         private System.Windows.Forms.ToolStripMenuItem tsmTokenGroupMappingList;
         private System.Windows.Forms.ToolStripMenuItem tsmCourier;
         private System.Windows.Forms.ToolStripMenuItem tsmProductWeight;
+        private System.Windows.Forms.ToolStripMenuItem tsmUnitwisePurchase;
     }
 }
