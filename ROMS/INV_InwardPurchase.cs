@@ -2134,9 +2134,16 @@ namespace ROMS
                                     }
                                 }
                             }
-                            if (chkCompleted.Checked==true)
+                            if (chkCompleted.Checked == true)
                             {
-                                if (Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value) == 81)
+                                int inwardstsid = 0, convertType = 0;
+                                convertType = Convert.ToInt32(grdInward.Rows[i].Cells["clmConvertType"].Value);
+                                if (Convert.ToString(grdInward.Rows[i].Cells["clmStatus"].Value) != "")
+                                {
+                                    inwardstsid = Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value);
+                                }
+
+                                if (inwardstsid == 81 && convertType == 1)
                                 {
                                     varStsErr++;
                                 }
@@ -3144,7 +3151,7 @@ namespace ROMS
                                     cellRkname.Style.BackColor = Color.LightPink;
                                     cellRkid.Value = Convert.ToString(varId_PurchaseRack);
                                 }
-                                if(Convert.ToString(grdInward.Rows[e.RowIndex].Cells["clmRack"].Value) == "None" || Convert.ToString(grdInward.Rows[e.RowIndex].Cells["clmRack"].Value) == "none")
+                                if (Convert.ToString(grdInward.Rows[e.RowIndex].Cells["clmRack"].Value) == "None" || Convert.ToString(grdInward.Rows[e.RowIndex].Cells["clmRack"].Value) == "none")
                                 {
                                     cellRkid.Value = 0;
                                 }
@@ -3152,22 +3159,22 @@ namespace ROMS
                         }
                     }
                     if (e.ColumnIndex == grdInward.Columns["clmStatus"].Index && e.RowIndex >= 0)
-                    { 
-                            int errflag = 0, Id = 0, RIndex = 0, stsid = 0;
-                            errflag = Convert.ToInt32(grdInward.CurrentRow.Cells["clmPurAppErrCount"].Value);
-                            Id = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value); 
-                            RIndex = Convert.ToInt32(grdInward.CurrentRow.Index);
+                    {
+                        int errflag = 0, Id = 0, RIndex = 0, stsid = 0;
+                        errflag = Convert.ToInt32(grdInward.CurrentRow.Cells["clmPurAppErrCount"].Value);
+                        Id = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value);
+                        RIndex = Convert.ToInt32(grdInward.CurrentRow.Index);
 
-                            if (errflag != 0)
+                        if (errflag != 0)
+                        {
+                            DialogResult dialogResult = MessageBox.Show("There is a changes in the product value.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                            if (dialogResult == DialogResult.Yes)
                             {
-                                DialogResult dialogResult = MessageBox.Show("There is a changes in the product value.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                                if (dialogResult == DialogResult.Yes)
-                                {
-                                    udfnUpdatetheValue(Id, RIndex);
-                                }
-                            } 
+                                udfnUpdatetheValue(Id, RIndex);
+                            }
                         }
                     }
+                }
             }
             catch (Exception ex)
             {
