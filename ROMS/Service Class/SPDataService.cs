@@ -1882,6 +1882,10 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraUserLocations", objMR_ProductReport.paraUserLocations);
                 varSqlCommand.Parameters.AddWithValue("@paraType", objMR_ProductReport.paraType);
                 varSqlCommand.Parameters.AddWithValue("@paraStatusId", objMR_ProductReport.paraStatusId);
+                varSqlCommand.Parameters.AddWithValue("@ParaFromDate", objMR_ProductReport.ParaFromDate);
+                varSqlCommand.Parameters.AddWithValue("@ParaToDate", objMR_ProductReport.ParaToDate);
+                varSqlCommand.Parameters.AddWithValue("@paraUserCode", objMR_ProductReport.paraUserCode);
+                varSqlCommand.Parameters.AddWithValue("@paraGstId", objMR_ProductReport.paraGstId);
                 varSqlCommand.Parameters.AddWithValue("@paraUserID", MainForm.pbUserID);
                 varSqlCommand.Parameters.AddWithValue("@paraIPAddress", MainForm.pbIpAddress);
                 varSqlCommand.CommandTimeout = 0;

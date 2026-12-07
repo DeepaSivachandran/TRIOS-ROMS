@@ -3,8 +3,9 @@ using System;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
-using System.Windows.Forms;
 using System.IO;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace ROMS
 {
@@ -86,7 +87,18 @@ namespace ROMS
         {
             try
             {
-                udfnTaxChangesReport(0);
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == -1)
+                {
+                    cmbReportType.Focus();
+                }
+                else if (Convert.ToInt32(cmbReportType.SelectedValue) == 757)
+                {
+                    udfnTaxChangesReport(0);
+                }
+                else if (Convert.ToInt32(cmbReportType.SelectedValue) == 758)
+                {
+                    udfnHSNChangesReport(0);
+                }
             }
             catch (Exception ex)
             {
@@ -213,6 +225,127 @@ namespace ROMS
                 GC.Collect();
             }
         }
+        public void udfnHSNChangesReport(int varFlag)
+        {
+            try
+            {
+                string varGroupName = "-All-", varSubgroupName = "-All-", varProductName = "-All-", varUserName = "-All-";
+                int varGroupId = 0, varSubgroupId = 0, varProductId = 0, varUserCode = 0;
+                if (txtGroup.Text.Trim() != "")
+                {
+                    varGroupName = txtGroup.Text;
+                    varGroupId = Convert.ToInt32(lblGroupCode.Text);
+                }
+                if (txtSubGroup.Text.Trim() != "")
+                {
+                    varSubgroupName = txtSubGroup.Text;
+                    varSubgroupId = Convert.ToInt32(lblSubGroupCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductName = txtProductName.Text;
+                    varProductId = Convert.ToInt32(lblProductcode.Text);
+                }
+                if (txtUser.Text.Trim() != "")
+                {
+                    varUserName = txtUser.Text.Trim();
+                    varUserCode = Convert.ToInt32(lblUserCode.Text);
+                }
+
+                btnView.Enabled = false;
+                lblNoRecordsFound.Visible = false;
+                picLoader.Visible = true;
+                RPTViewer.Visible = false;
+                picLoader.BringToFront();
+                Application.DoEvents();
+                int varPrint = 0;
+                MR_Product objMR_ProductReport = new MR_Product();
+                objMR_ProductReport.paraViewType = 13;
+                objMR_ProductReport.paraGroup = varGroupId;
+                objMR_ProductReport.paraSubgroup = varSubgroupId;
+                objMR_ProductReport.ParaProductCode = varProductId;
+                objMR_ProductReport.ParaCompanycode = Convert.ToInt32(cmbConcern.SelectedValue);
+                objMR_ProductReport.paraGstId = Convert.ToInt32(cmbGSTPer.SelectedValue);
+                objMR_ProductReport.paraType = Convert.ToInt32(cmbDateType.SelectedValue);
+                objMR_ProductReport.paraFlag = Convert.ToInt32(cmbGST.SelectedValue);
+                objMR_ProductReport.ParaFromDate = dpFromDate.Text;
+                objMR_ProductReport.ParaToDate = dpToDate.Text;
+                objMR_ProductReport.paraUserCode = varUserCode;
+                DataSet objDs = new DataSet();
+                SPDataService objspservice = new SPDataService();
+                objDs = objspservice.udfnproductmasterReport(objMR_ProductReport);
+                objspservice.CloseConnection();
+                if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
+                if (varPrint == 1)
+                {
+                    RPTViewer.Visible = true;
+                    RPTViewer.BringToFront();
+                    RPTViewer.ReuseParameterValuesOnRefresh = true;
+                    /////RPTViewer.RefreshReport();
+                    CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+
+                    objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+                    objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_HSN_Changes.rpt");
+                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
+                    objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
+                    objBillreport.SetParameterValue("paraGroupName", Convert.ToString(varGroupName));
+                    objBillreport.SetParameterValue("paraSubgroupName", Convert.ToString(varSubgroupName));
+                    objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
+                    objBillreport.SetParameterValue("paraType", Convert.ToInt32(cmbDateType.SelectedValue));
+                    objBillreport.SetParameterValue("paraDateType", Convert.ToString(cmbDateType.Text));
+                    objBillreport.SetParameterValue("paraProductName", Convert.ToString(varProductName));
+                    objBillreport.SetParameterValue("paraGSTName", Convert.ToString(cmbGST.Text));
+                    objBillreport.SetParameterValue("paraSystemUser", Convert.ToString(varUserName));
+
+                    objBillreport.SetParameterValue("ParaCompanycode", Convert.ToInt32(cmbConcern.SelectedValue));
+                    objBillreport.SetParameterValue("ParaFromDate", dpFromDate.Text);
+                    objBillreport.SetParameterValue("paraGroup", Convert.ToInt32(varGroupId));
+                    objBillreport.SetParameterValue("paraGSTId", Convert.ToInt32(cmbGSTPer.SelectedValue));
+                    objBillreport.SetParameterValue("ParaProductCode", Convert.ToInt32(varProductId));
+                    objBillreport.SetParameterValue("paraSubgroup", Convert.ToInt32(varSubgroupId));
+                    objBillreport.SetParameterValue("ParaToDate", dpToDate.Text);
+                    objBillreport.SetParameterValue("paraUserCode", Convert.ToInt32(varUserCode));
+                    objBillreport.SetParameterValue("paraFlag", Convert.ToInt32(cmbGST.SelectedValue));
+
+                    objValidation.CrySqlConnection(objBillreport);
+                    objValidation.CrySqlConnection(objBillreport);
+                    /* 0 - from view, 1- from telegram*/
+                    if (varFlag == 0)
+                    {
+                        RPTViewer.ReportSource = objBillreport;
+                        RPTViewer.Refresh();
+                        //Btn_Print.Enabled = true;
+                    }
+                    else
+                    {
+                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
+                        string varReportName = "HSN_Changes";
+                        string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
+                        if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
+                        objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
+                        objMainForm.udfnSendToTelegram(varfilePath);
+                        btnTelegram.Enabled = true;
+                        MessageBox.Show("Sent Successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    lblNoRecordsFound.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally
+            {
+                picLoader.Visible = false;
+                picLoader.SendToBack();
+                btnView.Enabled = true;
+                GC.Collect();
+            }
+        }
         private void REPORT_GRNSummary_KeyDown(object sender, KeyEventArgs e)
         {
             try
@@ -238,6 +371,13 @@ namespace ROMS
             {
                 dynamicLabelControl.PlaceholderLabel = tsLabelPlaceholder;
                 int currentMUCode = 80121;
+                string ReportTypeIDs = string.Join(",",
+               MainForm.objDtMenuDetailsUser?.AsEnumerable()
+                   .Where(r => r.Field<int?>("MU_ParentMenuCode") == currentMUCode)
+                   .Select(r => r.Field<int?>("MU_EQID"))
+                   .Where(q => q.HasValue)
+                   .Select(q => q.Value.ToString())
+                   ?? Enumerable.Empty<string>());
                 dynamicLabelControl.BindMenuHierarchy(currentMUCode);
                 dpFromDate.MinDate = MainForm.pbFYStartDate;
                 dpFromDate.MaxDate = MainForm.pbCurrentDate;
@@ -249,6 +389,7 @@ namespace ROMS
                 lblNoRecordsFound.BringToFront();
 
                 DataBind objDataBind = new DataBind();
+                objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0) AND MSTID<>0 OR MSTID IN (" + ReportTypeIDs + ") ORDER BY MST_OrderID ASC", "MST_DisplayText,MSTID,MST_ShortName", cmbReportType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("MR_Company", "COM_STSID in(1,2) and COMID !=-1 Order by COMID", "COM_ShortName,COMID", cmbConcern, "", "COM_ShortName", "COMID");
                 objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (122) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbDateType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("DEF_MASTER", "MST_TransactionID IN (0,123) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbGST, "", "MST_DisplayText", "MSTID");
@@ -1298,11 +1439,10 @@ namespace ROMS
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
                 {
                     DGV_FilterUser.Focus();
-
                 }
                 if (e.KeyCode == Keys.Enter && DGV_FilterUser.Visible == false)
                 {
-                    btnView.Focus();
+                    cmbReportType.Focus();
                 }
                 if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up || e.KeyCode == Keys.Enter)
                 {
@@ -1374,7 +1514,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnView.Focus();
+                        cmbReportType.Focus();
                     }
                 }
             }
@@ -1456,7 +1596,7 @@ namespace ROMS
             {
                 varUpDownKeyUser = 1;
                 udfnUser();
-                btnView.Focus();
+                cmbReportType.Focus();
             }
             catch (Exception ex)
             {
@@ -1526,7 +1666,7 @@ namespace ROMS
                     }
                     if (e.KeyCode == Keys.Enter)
                     {
-                        btnView.Focus();
+                        cmbReportType.Focus();
                     }
                 }
             }
@@ -1760,6 +1900,62 @@ namespace ROMS
         private void DGV_FilterUser_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+
+        private void cmbReportType_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                udfnGridNull((Control)sender);
+                cmbReportType.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportType_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if(e.KeyCode == Keys.Enter)
+                {
+                    btnView.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportType_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            try
+            {
+                e.Handled = true;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbReportType_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbReportType.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
         }
 
         private void txtUser_Leave(object sender, EventArgs e)
