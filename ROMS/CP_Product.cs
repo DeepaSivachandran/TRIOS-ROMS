@@ -94,7 +94,7 @@ namespace ROMS
         private ToolTip tpVerifier = new ToolTip();
         private ToolTip tpSalesPICode = new ToolTip();
         private List<string> imagePaths = new List<string>();
-        public int varGroupCode = 0, varSubgroupCode = 0, varUnitCode = 0, varbrandcode = 0, varGroupId = 0, varSubGroupId = 0, varHsnId = 0, varUnitid = 0, varcompanyid = 0, varBrandId = 0, varBatchCode = 0, varPURSLID = 0, varPURRKID = 0, varSALESLID = 0, varSALERKID = 0, pbCloneFlag = 0, varPurHSNID = 0, varSalesHSNID = 0, varPurEffectiveFromErr = 0, varSalesEffectiveFromErr = 0, varMarginType = 0;
+        public int varGroupCode = 0, varSubgroupCode = 0, varUnitCode = 0, varbrandcode = 0, varGroupId = 0, varSubGroupId = 0, varHsnId = 0, varUnitid = 0, varcompanyid = 0, varBrandId = 0, varBatchCode = 0, varPURSLID = 0, varPURRKID = 0, varSALESLID = 0, varSALERKID = 0, pbCloneFlag = 0, pbFreeCloneFlag = 0, varPurHSNID = 0, varSalesHSNID = 0, varPurEffectiveFromErr = 0, varSalesEffectiveFromErr = 0, varMarginType = 0;
         public string varSubGroupName = "", varGroupName = "", varPurchaseLocation = "", varSalesLocation = "", varPurchaseRack = "", varMasterType = "0", varSalesRack = "", varBrandName = "", varRackDescription = "", varEname = "", varGRNid = "0", varNewproid = "0", varPurHSNCode = "", varPurGST = "", varSalesHSNCode = "", varSalesGST = "", varSubgroupType = "";
         int varF5Flag = 0;
         int varStatusFlag = 0, varStatusID = 0, varParentEnable = 0;
@@ -1319,7 +1319,7 @@ namespace ROMS
                     {
                         varviewtype = 1;
                     }
-                    if (varproductcode != 0 && pbCloneFlag == 2)
+                    if (varproductcode != 0 && pbCloneFlag == 2) 
                     {
                         varviewtype = 1;
                     }
@@ -4085,6 +4085,21 @@ namespace ROMS
                 txtHSNCode.Enabled = false;
                 txtHSNCode.ReadOnly = true;
                 if (pbCloneFlag == 1)
+                {
+                    btnSave.Text = "Save as Draft";
+                    rbInActive.Checked = true;
+                    pnlStatus.Enabled = false;
+                    cbCompleted.Checked = false;
+                    cbCompleted.Enabled = true;
+                    pbFormStatus = 71;
+                    varStatusFlag = 0;
+                    txtTeller.Text = "";
+                    txtTeller.Enabled = false;
+                    txtTeller.ReadOnly = true;
+                    this.ActiveControl = txtPICode;
+                    varStatusID = 120;
+                }
+                if (pbFreeCloneFlag == 1)
                 {
                     btnSave.Text = "Save as Draft";
                     rbInActive.Checked = true;
@@ -11258,7 +11273,7 @@ namespace ROMS
                             pbSG_BillScheme = Convert.ToInt32(objDS.Tables[0].Rows[0]["SG_BillSchemeFlag"]);
                             pbSG_ProductScheme = Convert.ToInt32(objDS.Tables[0].Rows[0]["SG_ProScheme"]);
                             lvVerified1.Visible = false;
-                            if (pbCloneFlag == 0)
+                            if (pbCloneFlag == 0 && pbFreeCloneFlag==0)
                             {
                                 txtUpp.Text = Convert.ToString(objDS.Tables[0].Rows[0]["UPP"].ToString().Replace("''", "'"));
                                 txtRackMOQQty.Text = Convert.ToString(objDS.Tables[0].Rows[0]["RACK MOQ"].ToString().Replace("''", "'"));
@@ -11292,11 +11307,14 @@ namespace ROMS
                             cmbBatchNoGeneration.SelectedValue = objDS.Tables[0].Rows[0]["BARCODE GENERATION"].ToString();
                             cmbPeriod.SelectedValue = objDS.Tables[0].Rows[0]["SHELF LIFE TYPE"].ToString();
                             txtSelfLife.Text = Convert.ToString(objDS.Tables[0].Rows[0]["SHELFLIFE VALUE"].ToString().Replace("''", "'"));
-                            cmbGst.SelectedValue = Convert.ToInt32(objDS.Tables[0].Rows[0]["GSTID"]);
-                            varHsnId = Convert.ToInt32(objDS.Tables[0].Rows[0]["HSN"].ToString());
-                            lblHsnName.Text = objDS.Tables[0].Rows[0]["HSN"].ToString();
-                            txtHsnName.Text = Convert.ToString(objDS.Tables[0].Rows[0]["HSN_Name"].ToString().Replace("''", "'"));
-                            txtHSNCode.Text = Convert.ToString(objDS.Tables[0].Rows[0]["HSN_Code"].ToString().Replace("''", "'"));
+                            if (pbFreeCloneFlag == 0)
+                            {
+                                cmbGst.SelectedValue = Convert.ToInt32(objDS.Tables[0].Rows[0]["GSTID"]);
+                                varHsnId = Convert.ToInt32(objDS.Tables[0].Rows[0]["HSN"].ToString());
+                                lblHsnName.Text = objDS.Tables[0].Rows[0]["HSN"].ToString();
+                                txtHsnName.Text = Convert.ToString(objDS.Tables[0].Rows[0]["HSN_Name"].ToString().Replace("''", "'"));
+                                txtHSNCode.Text = Convert.ToString(objDS.Tables[0].Rows[0]["HSN_Code"].ToString().Replace("''", "'"));
+                            }
                             cmbNetQty.SelectedValue = objDS.Tables[0].Rows[0]["PR_QUTID"].ToString();
                             varStatusID = Convert.ToInt16(objDS.Tables[0].Rows[0]["STS"]);
                             txtProductUsage.Text = Convert.ToString(objDS.Tables[0].Rows[0]["PR_ProductUsage"]);
@@ -11442,60 +11460,64 @@ namespace ROMS
                             chkAutoUpdateCp.Checked = Convert.ToInt32(objDS.Tables[0].Rows[0]["AutoCP"].ToString()) == 1;
                             chkAutoUpdateMargin.Checked = Convert.ToInt32(objDS.Tables[0].Rows[0]["AutoMargin"].ToString()) == 1;
                         }
-                        if (objDS.Tables[1] != null)
+                        if (pbFreeCloneFlag == 0)
                         {
-                            if (objDS.Tables.Count > 1 && objDS.Tables[1].Rows.Count > 0)
+                            if (objDS.Tables[1] != null)
                             {
-                                grdPurHSN.Rows.Clear();
-                                grdSalesHSN.Rows.Clear();
-                                dtPurHSN.Rows.Clear();
-                                dtSalesHSN.Rows.Clear();
-                                dtProductHSN.Rows.Clear();
-                                DataTable dtHSN = objDS.Tables[1];
-                                foreach (DataRow dr in dtHSN.Rows)
+                                if (objDS.Tables.Count > 1 && objDS.Tables[1].Rows.Count > 0)
                                 {
-                                    int varHsnType = Convert.ToInt32(dr["PRHSN_Type"]);
-                                    string varHsnName = dr["HSN_Name"]?.ToString().Trim();
-                                    string varHsnCode = dr["HSN_Code"]?.ToString().Trim();
-                                    string varGstText = dr["GST_Text"]?.ToString().Trim();
-                                    string varEffectiveFrom = dr["PRHSN_EffectiveFrom"]?.ToString().Trim();
-                                    string varEffectiveTo = dr["PRHSN_EffectiveTo"]?.ToString().Trim();
-                                    int varHSNID = Convert.ToInt32(dr["PRHSN_HSNID"]);
-                                    int varAddFlag = Convert.ToInt32(dr["AddFlag"]);
-                                    int varEditFlag = Convert.ToInt32(dr["EditFlag"]);
-                                    string changedDate = DateTime.TryParse(dr["PRHSN_ChangedDate"]?.ToString(), out DateTime dt) ? dt.ToString("yyyy-MM-dd HH:mm:ss.fff") : string.Empty;
-                                    int userID = Convert.ToInt32(dr["PRHSN_MakerID"]);
-                                    // Add row to Purchase Grid (Type = 1)
-                                    if (varHsnType == 1)
+                                    grdPurHSN.Rows.Clear();
+                                    grdSalesHSN.Rows.Clear();
+                                    dtPurHSN.Rows.Clear();
+                                    dtSalesHSN.Rows.Clear();
+                                    dtProductHSN.Rows.Clear();
+                                    DataTable dtHSN = objDS.Tables[1];
+                                    foreach (DataRow dr in dtHSN.Rows)
                                     {
-                                        grdPurHSN.Rows.Add(varHsnName, varHsnCode, varGstText, varEffectiveFrom, varEffectiveTo, varHSNID, varAddFlag, varEditFlag, changedDate, userID);
-                                        dtPurHSN.Rows.Add(1, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate, userID);
+                                        int varHsnType = Convert.ToInt32(dr["PRHSN_Type"]);
+                                        string varHsnName = dr["HSN_Name"]?.ToString().Trim();
+                                        string varHsnCode = dr["HSN_Code"]?.ToString().Trim();
+                                        string varGstText = dr["GST_Text"]?.ToString().Trim();
+                                        string varEffectiveFrom = dr["PRHSN_EffectiveFrom"]?.ToString().Trim();
+                                        string varEffectiveTo = dr["PRHSN_EffectiveTo"]?.ToString().Trim();
+                                        int varHSNID = Convert.ToInt32(dr["PRHSN_HSNID"]);
+                                        int varAddFlag = Convert.ToInt32(dr["AddFlag"]);
+                                        int varEditFlag = Convert.ToInt32(dr["EditFlag"]);
+                                        string changedDate = DateTime.TryParse(dr["PRHSN_ChangedDate"]?.ToString(), out DateTime dt) ? dt.ToString("yyyy-MM-dd HH:mm:ss.fff") : string.Empty;
+                                        int userID = Convert.ToInt32(dr["PRHSN_MakerID"]);
+                                        // Add row to Purchase Grid (Type = 1)
+                                        if (varHsnType == 1)
+                                        {
+                                            grdPurHSN.Rows.Add(varHsnName, varHsnCode, varGstText, varEffectiveFrom, varEffectiveTo, varHSNID, varAddFlag, varEditFlag, changedDate, userID);
+                                            dtPurHSN.Rows.Add(1, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate, userID);
+                                        }
+                                        // Add row to Sales Grid (Type = 2)
+                                        else if (varHsnType == 2)
+                                        {
+                                            grdSalesHSN.Rows.Add(varHsnName, varHsnCode, varGstText, varEffectiveFrom, varEffectiveTo, varHSNID, varAddFlag, varEditFlag, changedDate, userID);
+                                            dtSalesHSN.Rows.Add(2, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate, userID);
+                                        }
+                                        dtProductHSN.Rows.Add(varHsnType, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate);
                                     }
-                                    // Add row to Sales Grid (Type = 2)
-                                    else if (varHsnType == 2)
-                                    {
-                                        grdSalesHSN.Rows.Add(varHsnName, varHsnCode, varGstText, varEffectiveFrom, varEffectiveTo, varHSNID, varAddFlag, varEditFlag, changedDate, userID);
-                                        dtSalesHSN.Rows.Add(2, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate, userID);
-                                    }
-                                    dtProductHSN.Rows.Add(varHsnType, varHSNID, varEffectiveFrom, varEffectiveTo, changedDate);
+                                    grdPurHSN.ClearSelection();
+                                    grdSalesHSN.ClearSelection();
+                                    grdPurHSN.Columns["clmPurGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                                    grdSalesHSN.Columns["clmSalesGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                                    //Reset flag and Hide Remove Icon For Purchase HSN
+                                    udfnUpdateRemovableFlags();
+                                    udfnPurHideRemove();
+                                    //Reset flag and Hide Remove Icon For Sales HSN
+                                    udfnUpdateSalesRemovableFlags();
+                                    udfnSalesHideRemove();
+                                    //udfnSetPurMinDate();
+                                    //udfnSetSalesMinDate();
                                 }
-                                grdPurHSN.ClearSelection();
-                                grdSalesHSN.ClearSelection();
-                                grdPurHSN.Columns["clmPurGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                                grdSalesHSN.Columns["clmSalesGST"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-                                //Reset flag and Hide Remove Icon For Purchase HSN
-                                udfnUpdateRemovableFlags();
-                                udfnPurHideRemove();
-                                //Reset flag and Hide Remove Icon For Sales HSN
-                                udfnUpdateSalesRemovableFlags();
-                                udfnSalesHideRemove();
-                                //udfnSetPurMinDate();
-                                //udfnSetSalesMinDate();
                             }
-                        }
-                        if (objDS.Tables[2].Rows.Count > 0)
-                        {
-                            udfnBindImages(objDS.Tables[2]);
+
+                            if (objDS.Tables[2].Rows.Count > 0)
+                            {
+                                udfnBindImages(objDS.Tables[2]);
+                            }
                         }
                     }
                 }

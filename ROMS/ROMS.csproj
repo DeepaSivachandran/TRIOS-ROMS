@@ -5418,6 +5418,7 @@
       <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
       <LastGenOutput>RPT_PUR_ProductWise_PurchaseConsolidated.cs</LastGenOutput>
     </Content>
+    <None Include="Resources\copy.png" />
     <Content Include="Resources\minimize_Form.png" />
     <None Include="Resources\Telegram.png" />
     <None Include="Resources\Telegram.jpg" />
