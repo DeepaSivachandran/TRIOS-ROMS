@@ -2096,9 +2096,16 @@ namespace ROMS
                                     }
                                 }
                             }
-                            if (chkCompleted.Checked==true)
+                            if (chkCompleted.Checked == true)
                             {
-                                if (Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value) == 81)
+                                int inwardstsid = 0, convertType = 0;
+                                convertType = Convert.ToInt32(grdInward.Rows[i].Cells["clmConvertType"].Value);
+                                if (Convert.ToString(grdInward.Rows[i].Cells["clmStatus"].Value) != "")
+                                {
+                                    inwardstsid = Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value);
+                                }
+
+                                if (inwardstsid == 81 && convertType == 1)
                                 {
                                     varStsErr++;
                                 }
