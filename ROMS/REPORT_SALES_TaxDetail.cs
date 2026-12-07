@@ -10,6 +10,7 @@ using System.Linq;
 using System.Windows.Forms;
 namespace ROMS
 {
+    // Source Merge Issue - So changes taken from another Branch and Placed Copy in the Local and Pasted with the current Branch (By Sathish on 07-12-2026)
     public partial class REPORT_SALES_TaxDetail : Form
     {
         MainForm objMainForm = new MainForm();
@@ -63,7 +64,7 @@ namespace ROMS
                     varUpDownKeyCustomer = 0;
                     DGV_Customer.DataSource = null;
                     DGV_Customer.Visible = false;
-                } 
+                }
             }
             catch (Exception ex)
             {
@@ -275,7 +276,6 @@ namespace ROMS
                 MR_Sales objMR_Sales = new MR_Sales();
                 objMR_Sales.paraViewType = varViewType; 
                 objMR_Sales.paraCustomerId = varCustomerId; 
-                objMR_Sales.paraCustomerName = txtCustomer.Text.Trim();
                 objMR_Sales.paraGSTType = Convert.ToInt16(cmbGSTType.SelectedValue); 
                 objMR_Sales.paraBillType = Convert.ToInt16(cmbBillType.SelectedValue); 
                 objMR_Sales.paraSalesType = Convert.ToInt16(cmbSalesType.SelectedValue); 
@@ -295,10 +295,30 @@ namespace ROMS
                     /////RPTViewer.RefreshReport();
                     CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
                     objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
-                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 626)
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 685)
                     {
                         objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Billwise_Consolidated.rpt");
-                    }  
+                    } 
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 686)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Billwise_Details.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 687)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Daywise_Details.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 688)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Monthwise_Details.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 689)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Customerwise_Summary.rpt");
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 690)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_SALES_Tax_Customerwise_Details.rpt");
+                    }
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName ?? "");
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName ?? ""); 
                     objBillreport.SetParameterValue("paraBillType", Convert.ToInt16(cmbBillType.SelectedValue));
@@ -313,10 +333,9 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraGSTTypeName",cmbGSTType.Text); 
                     objBillreport.SetParameterValue("paraBillTypeName", cmbBillType.Text); 
                     objBillreport.SetParameterValue("paraSalesTypeName", cmbSalesType.Text); 
-                    objBillreport.SetParameterValue("paraCusName", varCustomerName); 
-                    objBillreport.SetParameterValue("paraCustomerName",txtCustomer.Text.Trim()); 
+                    objBillreport.SetParameterValue("paraCustomerName",varCustomerName); 
                     objBillreport.SetParameterValue("paraDaysName", varDayName); 
-                    objBillreport.SetParameterValue("paraMonthName",varMonthName); 
+                    objBillreport.SetParameterValue("paraMonthName",varMonthName);
 
                     //Subreport GST Summary
                     string subReportName = objBillreport.Subreports[0].Name;
@@ -330,7 +349,6 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraFlag", 0, subReportName); 
                     objBillreport.SetParameterValue("paraDays", varDays, subReportName); 
                     objBillreport.SetParameterValue("paraMonths", varMonths, subReportName); 
-                    objBillreport.SetParameterValue("paraCustomerName", txtCustomer.Text.Trim(), subReportName);
 
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
@@ -941,7 +959,7 @@ namespace ROMS
                     DataSet objDs = new DataSet();
                     SPDataService objspservice = new SPDataService();
                     MR_Sales obj = new MR_Sales();
-                    obj.paraViewType = 7;
+                    obj.paraViewType = 6;
                     if (txtCustomer.Text.Length > 0)
                     {
                         obj.paraCUS_Name = txtCustomer.Text;
