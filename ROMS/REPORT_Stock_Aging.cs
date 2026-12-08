@@ -1043,7 +1043,7 @@ namespace ROMS
                     DataSet objDs = new DataSet();
                     if (txtGroup.Text.Length > 0)
                     {
-                        objDs = objspdservice.udfnGroupList(7, 0, Convert.ToInt32(lblSubGroupCode.Text), txtGroup.Text.Trim(), 0);
+                        objDs = objspdservice.udfnGroupList(7, 0, Convert.ToInt32(lblSubGroupCode.Text), txtGroup.Text.Trim(), 0, 0, 0);
                         objspdservice.CloseConnection();
                         if (objDs != null)
                         {

@@ -280,7 +280,7 @@ namespace ROMS
             {
                 DataSet objDsGroup = new DataSet();
                 SPDataService objDServ1 = new SPDataService();
-                objDsGroup = objDServ1.udfnGroupList(9, 0, 0, txtGroup.Text.Trim(), 0);
+                objDsGroup = objDServ1.udfnGroupList(9, 0, 0, txtGroup.Text.Trim(), 0, 0, 0);
                 objDServ1.CloseConnection();
                 if (objDsGroup != null)
                 {
@@ -824,7 +824,7 @@ namespace ROMS
                     DataSet objDs = new DataSet();
                     if (txtGroup.Text.Length > 0)
                     {
-                        objDs = objspdservice.udfnGroupList(7, 0, Convert.ToInt32(lblSubGroupCode.Text), txtGroup.Text.Trim(), 0);
+                        objDs = objspdservice.udfnGroupList(7, 0, Convert.ToInt32(lblSubGroupCode.Text), txtGroup.Text.Trim(), 0, 0, 0);
                         objspdservice.CloseConnection();
                         if (objDs != null)
                         {

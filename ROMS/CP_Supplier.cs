@@ -4088,7 +4088,7 @@ namespace ROMS
                         DataSet objDT = new DataSet();
                         SPDataService objdserv = new SPDataService();
                         int varViewType = 3;
-                        objDT = objdserv.udfnGroupList(varViewType, 0, 0, "", 0);
+                        objDT = objdserv.udfnGroupList(varViewType, 0, 0, "", 0, 0, 0);
                         objdserv.CloseConnection();
                         picLoader.Visible = false;
                         picLoader.SendToBack();
@@ -7524,7 +7524,7 @@ namespace ROMS
                 DataSet objDs = new DataSet();
                 if (txtMappingGroup.Text.Length > 0)
                 {
-                    objDs = objspdservice.udfnGroupList(7, 0, 0, txtMappingGroup.Text, 0);
+                    objDs = objspdservice.udfnGroupList(7, 0, 0, txtMappingGroup.Text, 0, 0, 0);
                     objspdservice.CloseConnection();
                     if (objDs != null)
                     {
@@ -12828,7 +12828,7 @@ namespace ROMS
                 DataSet objDs = new DataSet();
                 if (txtPurGroup.Text.Length > 0)
                 {
-                    objDs = objspdservice.udfnGroupList(7, 0, 0, txtPurGroup.Text, 0);
+                    objDs = objspdservice.udfnGroupList(7, 0, 0, txtPurGroup.Text, 0, 0, 0);
                     objspdservice.CloseConnection();
                     if (objDs != null)
                     {

@@ -313,6 +313,7 @@ using System.Windows.Forms;
         public static PO_Details objPO_Details;
         public static PUR_RemainingProductList objPUR_RemainingProductList;
         public static REPORT_PUR_ReturnDC objREPORT_PUR_ReturnDC;
+        public static REPORT_PUR_Unitwise objREPORT_PUR_Unitwise;
         public static REPORT_INV_Count objREPORT_INV_Count;
         public static PAY_SupplierPaymentList objPAY_SupplierPaymentList;
         public static PAY_SupplierPayment objPAY_SupplierPayment;
@@ -5428,6 +5429,13 @@ using System.Windows.Forms;
                 objError = new DataError();
                 objError.WriteFile(ex);
             }
+        }
+
+        private void tsmUnitwisePurchase_Click(object sender, EventArgs e)
+        {
+
+            OpenReportForm(ref MainForm.objREPORT_PUR_Unitwise, "REPORT_PUR_Unitwise", 80319);
+            PbCurrentForm = "7.2.2";
         }
 
         private void tsmLock_Click(object sender, EventArgs e)

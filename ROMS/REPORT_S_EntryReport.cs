@@ -258,7 +258,7 @@ namespace ROMS
                 DGV_FilterGroup.DataSource = null;
                 SPDataService objspdservice = new SPDataService();
                 DataSet objDs = new DataSet();
-                objDs = objspdservice.udfnGroupList(13, 0, 0, txtGroup.Text, 0);
+                objDs = objspdservice.udfnGroupList(13, 0, 0, txtGroup.Text, 0, 0, 0);
                 objspdservice.CloseConnection();
                 if (objDs != null)
                 {

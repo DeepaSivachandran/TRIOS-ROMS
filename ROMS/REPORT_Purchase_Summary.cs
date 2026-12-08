@@ -1,5 +1,6 @@
 ﻿using ROMS.Model;
 using System;
+using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
@@ -20,6 +21,7 @@ namespace ROMS
         CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
         public int varUpDownKey = 0;
         private ToolTip tpReportType = new ToolTip();
+        private List<ComboItem> months;
         public REPORT_Purchase_Summary()
         {
             InitializeComponent(); 
@@ -49,86 +51,12 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
-        public void udfnList(int varFlag)
-        {
-            try
-            {
-                string varSupplierId = "0";
-                if (txtSupplier.Text == "")
-                {
-                    lblSupplierCode.Text = "0";
-                    lblschedleCode.Text = "0";
-                }
-                else
-                {
-                    string[] values = new string[0];
-                    MR_Supplier objMR_Supplier = new MR_Supplier();
-                    objMR_Supplier.ViewType = 31;
-                    objMR_Supplier.paraSupplierScheduleid = Convert.ToInt32(lblschedleCode.Text);
-                    objMR_Supplier.paraSupplierName = txtSupplier.Text.Trim();
-                    DataSet objDsSupplierId = new DataSet();
-                    SPDataService objDserv = new SPDataService();
-                    objDsSupplierId = objDserv.udfnSupplierList(objMR_Supplier);
-                    objDserv.CloseConnection();
-                    if (objDsSupplierId != null)
-                    {
-                        if (objDsSupplierId.Tables.Count > 0)
-                        {
-                            if (objDsSupplierId.Tables[0].Rows.Count > 0)
-                            {
-                                varSupplierId = Convert.ToString(objDsSupplierId.Tables[0].Rows[0][0]);
-                                values = Convert.ToString(varSupplierId).Split(',');
-                            }
-                        }
-                    }
-                    if (values[0] == "-1")
-                    {
-                        lblSupplierCode.Text = "0";
-                        lblschedleCode.Text = "0";
-                    }
-                    else
-                    {
-                        lblSupplierCode.Text = values[0];
-                        lblschedleCode.Text = values[1];
-                        txtSupplier.BackColor = Color.White;
-                    }
-                }
-                LV_Supplier.Visible = false;
-                if (Convert.ToInt32(cmbReportType.SelectedValue) == -1)
-                {
-                    epReportError.SetError(cmbReportType, "Please select report type.");
-                    cmbReportType.BackColor = System.Drawing.ColorTranslator.FromHtml("#fabdbd");
-                    tpReportType.ShowAlways = true;
-                    tpReportType.Show("Please select report type.", cmbReportType, 5000);
-                    cmbReportType.Focus();
-                    return;
-                }
-                udfnPurchaseSummary(varFlag);
-            }
-            catch (Exception ex)
-            {
-                objError = new DataError();
-                objError.WriteFile(ex);
-            }
-        }
-        private void BtnListPrint_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                udfnList(0);
-            }
-            catch (Exception ex)
-            {
-                objError = new DataError();
-                objError.WriteFile(ex);
-            }
-        }
         public void udfnPurchaseSummary(int varFlag)
         {
             try
             {
-                string varSupplierName = "", varConcern="--All--"; int varInvType = 2; int varViewType = 0; 
-                if (txtSupplier.Text.Trim()=="")
+                string varSupplierName = "", varConcern = "--All--"; int varInvType = 2; int varViewType = 0;
+                if (txtSupplier.Text.Trim() == "")
                 {
                     varSupplierName = "-All-";
                     lblSupplierCode.Text = "0";
@@ -138,7 +66,7 @@ namespace ROMS
                 {
                     varSupplierName = txtSupplier.Text;
                 }
-                if(Convert.ToInt32(cmbInvType.SelectedValue) ==258)
+                if (Convert.ToInt32(cmbInvType.SelectedValue) == 258)
                 {
                     varInvType = 1;
                 }
@@ -147,7 +75,7 @@ namespace ROMS
                     varInvType = 0;
                 }
 
-                if(Convert.ToInt16(cmbReportType.SelectedValue)== 567) //Supplierwise summary
+                if (Convert.ToInt16(cmbReportType.SelectedValue) == 567) //Supplierwise summary
                 {
                     varViewType = 19;
                 }
@@ -246,7 +174,7 @@ namespace ROMS
                     }
                     else
                     {
-                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt"); 
+                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
                         string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
                         if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
                         objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
@@ -271,6 +199,206 @@ namespace ROMS
                 picLoader.SendToBack();
                 btnView.Enabled = true;
                 GC.Collect();
+            }
+        }
+        public void udfnBillCountReport(int varFlag)
+        {
+            try
+            {
+                string varMonthIds = "", varMonthName = "";
+                var selIds = cmbMultiMonths.CheckedIds;
+                var selItems = months.Where(m => selIds.Contains(m.Id)).ToList();
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == 755)
+                {
+                    lblMonths.Text = string.Join(", ", selItems.Select(x => x.Text));
+                }
+                else
+                {
+                    lblMonths.Text = "";
+                }
+                varMonthName = lblMonths.Text;
+                varMonthIds = string.Join(", ", selItems.Select(x => x.Id));
+                if (varMonthIds.Trim() == "")
+                {
+                    varMonthIds = "0";
+                    varMonthName = "-All-";
+                }
+                epReportError.Clear();
+                int varViewType = 36;
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == 755)
+                {
+                    varViewType = 37;
+                }
+                int varSupplierId = 0;
+                if (txtSupplier.Text.Trim() != "")
+                {
+                    varSupplierId = Convert.ToInt32(lblSupplierCode.Text);
+                }
+                btnView.Enabled = false;
+                lblNoRecordsFound.Visible = false;
+                picLoader.Visible = true;
+                RPTViewer.Visible = false;
+                picLoader.BringToFront();
+                Application.DoEvents();
+                int varPrint = 0;
+                DataSet objDs = new DataSet();
+                SPDataService objdserv = new SPDataService();
+                objDs = objdserv.udfnPurHsnReport("TRNG_Purchase_Reports_36", varViewType, Convert.ToInt32(cmbSupplierType.SelectedValue), "", 0, dpFromDate.Text, dpToDate.Text, 0, 0, 0, 0, 0, Convert.ToInt32(cmbConcern.SelectedValue), varSupplierId, 0, 0, 0, 0, 0, 0, "", varMonthIds, 0, 0, 0, 0, 0, 0, "", 0, "0", "0", varMonthIds);
+                if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
+                string varReportName = "";
+                if (varPrint == 1)
+                {
+                    string varSupplierName = "-All-";
+                    if(txtSupplier.Text.Trim() != "")
+                    {
+                        varSupplierName = txtSupplier.Text;
+                    }
+                    RPTViewer.Visible = true;
+                    RPTViewer.BringToFront();
+                    RPTViewer.ReuseParameterValuesOnRefresh = true;
+                    /////RPTViewer.RefreshReport();
+                    CrystalDecisions.CrystalReports.Engine.ReportDocument objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+                    objBillreport = new CrystalDecisions.CrystalReports.Engine.ReportDocument();
+                    if (Convert.ToInt32(cmbReportType.SelectedValue) == 754)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_Purchase_Summary_BillCount_Supplierwise.rpt");
+                        varReportName = "PUR_Supplierwise_BillCount";
+                        objBillreport.SetParameterValue("paraFromDate", dpFromDate.Text);
+                        objBillreport.SetParameterValue("paraToDate", dpToDate.Text);
+                    }
+                    else if (Convert.ToInt32(cmbReportType.SelectedValue) == 755)
+                    {
+                        objBillreport.Load(Application.StartupPath + "\\Reports\\RPT_Purchase_Summary_BillCount_Monthwise.rpt");
+                        varReportName = "PUR_Monthwise_BillCount";
+                        objBillreport.SetParameterValue("paraMonthName", varMonthName);
+                        objBillreport.SetParameterValue("paraMonthIds", varMonthIds);
+                    }
+                    objBillreport.SetParameterValue("paraCompanyId", Convert.ToInt32(cmbConcern.SelectedValue));
+                    objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
+                    objBillreport.SetParameterValue("paraSupplierType", Convert.ToInt32(cmbSupplierType.SelectedValue));
+                    objBillreport.SetParameterValue("paraSupplierTypeName", Convert.ToString(cmbSupplierType.Text));
+                    objBillreport.SetParameterValue("paraSupplierID", varSupplierId);
+                    objBillreport.SetParameterValue("paraSupplierName", varSupplierName);
+
+                    objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
+                    objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
+                    objValidation.CrySqlConnection(objBillreport);
+                    /* 0 - from view, 1- from telegram*/
+                    if (varFlag == 0)
+                    {
+                        RPTViewer.ReportSource = objBillreport;
+                        RPTViewer.Refresh();
+                        //Btn_Print.Enabled = true;
+                    }
+                    else
+                    {
+                        MainForm.varcurrentdate = DateTime.Now.ToString("dd-MM-yyyy HH-mm tt");
+                        string varfilePath = MainForm.pbTelegramPath + "\\" + varReportName + "-" + MainForm.varcurrentdate + ".pdf";
+                        if (File.Exists(varfilePath)) { File.Delete(varfilePath); }
+                        objBillreport.ExportToDisk(CrystalDecisions.Shared.ExportFormatType.PortableDocFormat, varfilePath);
+                        objMainForm.udfnSendToTelegram(varfilePath);
+                        btnTelegram.Enabled = true;
+                        MessageBox.Show("Sent Successfully!", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                else
+                {
+                    lblNoRecordsFound.Visible = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally
+            {
+                picLoader.Visible = false;
+                picLoader.SendToBack();
+                btnView.Enabled = true;
+                btnView.Focus();
+                GC.Collect();
+            }
+        }
+        private void BtnListPrint_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                udfnList(0);
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnList(int varFlag)
+        {
+            try
+            {
+                string varSupplierId = "0";
+                if (txtSupplier.Text == "")
+                {
+                    lblSupplierCode.Text = "0";
+                    lblschedleCode.Text = "0";
+                }
+                else
+                {
+                    string[] values = new string[0];
+                    MR_Supplier objMR_Supplier = new MR_Supplier();
+                    objMR_Supplier.ViewType = 31;
+                    objMR_Supplier.paraSupplierScheduleid = Convert.ToInt32(lblschedleCode.Text);
+                    objMR_Supplier.paraSupplierName = txtSupplier.Text.Trim();
+                    DataSet objDsSupplierId = new DataSet();
+                    SPDataService objDserv = new SPDataService();
+                    objDsSupplierId = objDserv.udfnSupplierList(objMR_Supplier);
+                    objDserv.CloseConnection();
+                    if (objDsSupplierId != null)
+                    {
+                        if (objDsSupplierId.Tables.Count > 0)
+                        {
+                            if (objDsSupplierId.Tables[0].Rows.Count > 0)
+                            {
+                                varSupplierId = Convert.ToString(objDsSupplierId.Tables[0].Rows[0][0]);
+                                values = Convert.ToString(varSupplierId).Split(',');
+                            }
+                        }
+                    }
+                    if (values[0] == "-1")
+                    {
+                        lblSupplierCode.Text = "0";
+                        lblschedleCode.Text = "0";
+                    }
+                    else
+                    {
+                        lblSupplierCode.Text = values[0];
+                        lblschedleCode.Text = values[1];
+                        txtSupplier.BackColor = Color.White;
+                    }
+                }
+                LV_Supplier.Visible = false;
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == -1)
+                {
+                    epReportError.SetError(cmbReportType, "Please select report type.");
+                    cmbReportType.BackColor = System.Drawing.ColorTranslator.FromHtml("#fabdbd");
+                    tpReportType.ShowAlways = true;
+                    tpReportType.Show("Please select report type.", cmbReportType, 5000);
+                    cmbReportType.Focus();
+                    return;
+                }
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == 567 || Convert.ToInt32(cmbReportType.SelectedValue) == 568)
+                {
+                    udfnPurchaseSummary(varFlag);
+                }
+                else if (Convert.ToInt32(cmbReportType.SelectedValue) == 754 || Convert.ToInt32(cmbReportType.SelectedValue) == 755)
+                {
+                    udfnBillCountReport(varFlag);
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
             }
         }
         private void TxtSupplier_Enter(object sender, EventArgs e)
@@ -703,6 +831,7 @@ namespace ROMS
                   .Select(q => q.Value.ToString())
                   ?? Enumerable.Empty<string>());
                 dynamicLabelControl.BindMenuHierarchy(currentMUCode);
+                udfnLoadMonths();
                 DataBind objDataBind = new DataBind();
                 objDataBind.BindComboBoxListSelected("MR_Company", "COM_STSID in(1,2) and COMID !=-1 Order by COMID", "COM_ShortName,COMID", cmbConcern, "", "COM_ShortName", "COMID");
                 objDataBind.BindComboBoxListSelected("DEF_Master", "MST_TransactionID IN (0,11) AND MSTID<>-1", "MST_DisplayText,MSTID", cmbSupplierType, "", "MST_DisplayText", "MSTID");
@@ -728,6 +857,39 @@ namespace ROMS
                     var result = UserAccessHelper.LoadUserAccess(currentMUCode);
                     privilege = result.PrivilegeCode;
                     btnTelegram.Visible = privilege.Contains("7");
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnLoadMonths()
+        {
+            try
+            {
+                lblMonths.Text = "";
+                MR_Master objMR_Master = new MR_Master();
+                objMR_Master.ViewType = 29;
+                SPDataService objspdservice = new SPDataService();
+                DataSet objDs = new DataSet();
+                objDs = objspdservice.udfnMaster(objMR_Master);
+                objspdservice.CloseConnection();
+                if (objDs != null)
+                {
+                    if (objDs != null && objDs.Tables.Count > 0 && objDs.Tables[0].Rows.Count > 0)
+                    {
+                        months = objDs.Tables[0].AsEnumerable()
+                            .Select(r => new ComboItem
+                            {
+                                Id = r.Field<int>("MONID"),
+                                Text = r.Field<string>("MonthName")
+                            })
+                            .ToList();
+                        cmbMultiMonths.LoadItems(months, "Select Month");
+                    }
+
                 }
             }
             catch (Exception ex)
@@ -1056,6 +1218,12 @@ namespace ROMS
             {
                 cmbConcern.SelectedValue = 0;
                 cmbFormat.SelectedValue = 359;
+                lblMonths.Text = "";
+                cmbMultiMonths.Enabled = false;
+                if (Convert.ToInt16(cmbReportType.SelectedValue) != 567) //Supplierwise summary
+                {
+                    cmbConcern.Enabled = true;
+                }
                 if (Convert.ToInt16(cmbReportType.SelectedValue) == 567) //Supplierwise summary
                 {
                     cmbConcern.Enabled = false;
@@ -1065,6 +1233,10 @@ namespace ROMS
                 {
                     cmbConcern.Enabled = true;
                     cmbFormat.Enabled = false;
+                }
+                if (Convert.ToInt32(cmbReportType.SelectedValue) == 755)
+                {
+                    cmbMultiMonths.Enabled = true;
                 }
             }
             catch (Exception ex)
@@ -1148,7 +1320,14 @@ namespace ROMS
             {
                 if(e.KeyCode == Keys.Enter)
                 {
-                    btnView.Focus();
+                    if(cmbMultiMonths.Enabled==true)
+                    {
+                        cmbMultiMonths.Focus();
+                    }
+                    else
+                    {
+                        btnView.Focus();
+                    }
                 }
             }
             catch (Exception ex)
@@ -1176,6 +1355,108 @@ namespace ROMS
             try
             {
                 cmbStatus.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbConcern_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbConcern.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbConcern_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    dpFromDate.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbConcern_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            try
+            {
+                e.Handled = true;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbConcern_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbConcern.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbMultiMonths_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbMultiMonths.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbMultiMonths_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    btnView.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void cmbMultiMonths_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
+        }
+
+        private void cmbMultiMonths_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbMultiMonths.BackColor = Color.White;
             }
             catch (Exception ex)
             {
