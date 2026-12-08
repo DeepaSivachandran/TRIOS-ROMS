@@ -290,7 +290,15 @@ namespace ROMS
                 }
                 else { varSubgroupName = txtSubGroup.Text.Trim(); }
                 lblSubGroupCode.Text = Convert.ToString(varId_SubGroup);
-
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -307,6 +315,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -332,6 +342,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraStatusName", Convert.ToString(cmbStatus.Text));
                     objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
@@ -447,6 +459,15 @@ namespace ROMS
                 else { varSubgroupName = txtSubGroup.Text.Trim(); }
                 lblSubGroupCode.Text = Convert.ToString(varId_SubGroup);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
 
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
@@ -464,6 +485,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
 
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
@@ -490,6 +513,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraStatusName", Convert.ToString(cmbStatus.Text));
                     objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
@@ -603,6 +628,15 @@ namespace ROMS
                 else { varSubgroupName = txtSubGroup.Text.Trim(); }
                 lblSubGroupCode.Text = Convert.ToString(varId_SubGroup);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -619,6 +653,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -644,6 +680,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraStatusName", Convert.ToString(cmbStatus.Text));
                     objBillreport.SetParameterValue("paraConcernName", Convert.ToString(cmbConcern.Text));
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
@@ -760,6 +798,15 @@ namespace ROMS
                 else { varGroupName = txtGroup.Text.Trim(); }
                 lblGroupCode.Text = Convert.ToString(varId_Group);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -776,6 +823,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -803,6 +852,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
@@ -916,6 +967,15 @@ namespace ROMS
                 else { varGroupName = txtGroup.Text.Trim(); }
                 lblGroupCode.Text = Convert.ToString(varId_Group);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -932,6 +992,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -959,6 +1021,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraPICode", Convert.ToString(txtSearchByPICode.Text));
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
 
                     objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
@@ -1073,6 +1137,15 @@ namespace ROMS
                 else { varGroupName = txtGroup.Text.Trim(); }
                 lblGroupCode.Text = Convert.ToString(varId_Group);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -1089,6 +1162,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -1120,6 +1195,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
                     if (varFlag == 0)
@@ -1229,6 +1306,15 @@ namespace ROMS
                 else { varGroupName = txtGroup.Text.Trim(); }
                 lblGroupCode.Text = Convert.ToString(varId_Group);
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -1245,6 +1331,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -1276,6 +1364,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
                     if (varFlag == 0)
@@ -1319,6 +1409,11 @@ namespace ROMS
         {
             try
             {
+                int varProductCode = 0;
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
                 RPTViewer.Visible = false;
@@ -1331,6 +1426,7 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -1350,8 +1446,7 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraProductCategory", Convert.ToInt32(cmbCategory.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
-                    objBillreport.SetParameterValue("paraUserID", MainForm.pbUserID);
-                    objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objBillreport.SetParameterValue("paraHostName", MainForm.pbHostName);
                     objBillreport.SetParameterValue("paraUserName", MainForm.pbUserName);
                     objValidation.CrySqlConnection(objBillreport);
@@ -1465,6 +1560,15 @@ namespace ROMS
                 if (Convert.ToString(txtLocation.Text.Trim()) != "")
                 { locationname = txtLocation.Text; }
 
+                int varBrandId = 0, varProductCode = 0;
+                if (txtBrand.Text.Trim() != "")
+                {
+                    varBrandId = Convert.ToInt32(lblBrandCode.Text);
+                }
+                if (txtProductName.Text.Trim() != "")
+                {
+                    varProductCode = Convert.ToInt32(lblProductcode.Text);
+                }
 
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
@@ -1482,6 +1586,8 @@ namespace ROMS
                 objMR_Product.paraProductCategory = Convert.ToInt32(cmbCategory.SelectedValue);
                 objMR_Product.paraLocationType = Convert.ToInt32(cmbLocationType.SelectedValue);
                 objMR_Product.paraLocationId = Convert.ToInt32(lblLocationId.Text);
+                objMR_Product.paraBrandID = varBrandId;
+                objMR_Product.ParaProductCode = varProductCode;
                 DataSet objDs = new DataSet();
                 SPDataService objspservice = new SPDataService();
                 objDs = objspservice.udfnproductmasterlist(objMR_Product);
@@ -1514,6 +1620,8 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraLocationType", Convert.ToInt32(cmbLocationType.SelectedValue));
                     objBillreport.SetParameterValue("paraLocationName", locationname);
                     objBillreport.SetParameterValue("paraLocationId", Convert.ToInt32(lblLocationId.Text));
+                    objBillreport.SetParameterValue("paraBrandID", Convert.ToString(varBrandId));
+                    objBillreport.SetParameterValue("paraProductCode", Convert.ToString(varProductCode));
                     objValidation.CrySqlConnection(objBillreport);
                     /* 0 - from view, 1- from telegram*/
                     if (varFlag == 0)
@@ -1553,7 +1661,6 @@ namespace ROMS
                 GC.Collect();
             }
         }
-
         public void udfnProductUsage(int varFlag)
         {
             try
@@ -1678,34 +1785,7 @@ namespace ROMS
             try
             {
                 BeginInvoke(new Action(() => cmbReportType.Select(int.MaxValue, 0)));
-                if (cmbReportType.SelectedIndex == 1)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 2)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 3)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 4)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 5)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 6)
-                {
-                    udfnClear();
-                }
-                if (cmbReportType.SelectedIndex == 7)
-                {
-                    udfnClear();
-                }
+                udfnClear();
                 if (cmbReportType.SelectedItem is DataRowView drv)
                 {
                     if (drv.Row.Table.Columns.Contains("MST_ShortName") &&
@@ -1732,6 +1812,10 @@ namespace ROMS
         {
             txtGroup.Text = "";
             txtSubGroup.Text = "";
+            txtBrand.Text = "";
+            txtSearchByPICode.Text = "";
+            txtProductName.Text = "";
+            txtLocation.Text = "";
             cmbStatus.SelectedValue = 0;
             cmbConcern.SelectedValue = 0;
         }
