@@ -151,6 +151,8 @@
             this.clmEntrytypeProID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmStickerFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmPurAppErrCount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clmPEAConvertFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.clmParentID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmStatus = new System.Windows.Forms.DataGridViewComboBoxColumn();
             this.clmStickerPrint = new System.Windows.Forms.DataGridViewImageColumn();
             this.clmRemove = new System.Windows.Forms.DataGridViewImageColumn();
@@ -342,6 +344,8 @@
             this.clmEntrytypeProID,
             this.clmStickerFlag,
             this.clmPurAppErrCount,
+            this.clmPEAConvertFlag,
+            this.clmParentID,
             this.clmStatus,
             this.clmStickerPrint,
             this.clmRemove});
@@ -1354,6 +1358,18 @@
             this.clmPurAppErrCount.Name = "clmPurAppErrCount";
             this.clmPurAppErrCount.ReadOnly = true;
             // 
+            // clmPEAConvertFlag
+            // 
+            this.clmPEAConvertFlag.HeaderText = "PEAConvertFlag";
+            this.clmPEAConvertFlag.Name = "clmPEAConvertFlag";
+            this.clmPEAConvertFlag.ReadOnly = true;
+            // 
+            // clmParentID
+            // 
+            this.clmParentID.HeaderText = "ParentID";
+            this.clmParentID.Name = "clmParentID";
+            this.clmParentID.ReadOnly = true;
+            // 
             // clmStatus
             // 
             this.clmStatus.DataPropertyName = "Status";
@@ -1521,6 +1537,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn clmEntrytypeProID;
         private System.Windows.Forms.DataGridViewTextBoxColumn clmStickerFlag;
         private System.Windows.Forms.DataGridViewTextBoxColumn clmPurAppErrCount;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clmPEAConvertFlag;
+        private System.Windows.Forms.DataGridViewTextBoxColumn clmParentID;
         private System.Windows.Forms.DataGridViewComboBoxColumn clmStatus;
         private System.Windows.Forms.DataGridViewImageColumn clmStickerPrint;
         private System.Windows.Forms.DataGridViewImageColumn clmRemove;

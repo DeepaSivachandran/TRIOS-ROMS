@@ -1582,6 +1582,9 @@ namespace ROMS
                 grdItemList.Columns["clmClone"].Visible = privilege.Contains("11");
                 DGV_SearchGrid.Columns["clmClone"].Visible = privilege.Contains("11");
 
+                DGV_SearchGrid.Columns["clmFreeClone"].Visible = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 64 && sp.EditAccess.Split(',').Contains("9"));
+                grdItemList.Columns["clmFreeClone"].Visible = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 64 && sp.EditAccess.Split(',').Contains("9"));
+
                 if (Convert.ToInt32(MainForm.pbUserRoleId) != 1)
                 {
                     varListTypeView = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 47 && sp.EditAccess.Split(',').Contains("9"));

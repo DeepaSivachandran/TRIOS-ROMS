@@ -4113,6 +4113,9 @@ namespace ROMS
                     txtTeller.ReadOnly = true;
                     this.ActiveControl = txtPICode;
                     varStatusID = 120;
+                    cmbProductCategory.SelectedValue = 15;
+                    cmbProductCategory.Enabled = false;
+                    varproductcode = 0;
                 }
                 //if (btnSave.Text != "Update")
                 //{
@@ -8132,7 +8135,7 @@ namespace ROMS
                     cmbChildUnit.SelectedValue = -1;
                     cmbChildUnit.Enabled = false;
                 }
-                if (btnSave.Text != "Update" && pbCloneFlag != 1)// clone product no need to clear details added by Sathish on 23-08-2025
+                if (btnSave.Text != "Update" && pbCloneFlag != 1 && pbFreeCloneFlag!=1)// clone product no need to clear details added by Sathish on 23-08-2025
                 {
                     txtProductName.Text = "";
                     lblParentcode.Text = "0";

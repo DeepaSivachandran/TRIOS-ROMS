@@ -839,7 +839,9 @@ namespace ROMS
                     dpPurchaseApprovalVocDate.MinDate = DateTime.ParseExact(Convert.ToString(dpVoucherDate.Text), "dd/MM/yyyy", CultureInfo.InvariantCulture);
                     dpPurchaseApprovalVocDate.MaxDate = MainForm.pbCurrentDate;
                 }
-                udfnUserAccess();
+                udfnUserAccess(); 
+                udfnConvertButtonVisibility();
+                udfnConvertButtonVisibility2tab();
             }
             catch (Exception ex)
             {
@@ -1056,7 +1058,8 @@ namespace ROMS
                                     Convert.ToInt32(objDs.Tables[1].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["PURPR_EntryApprovalSTSID"]), 
                                     Convert.ToInt32(objDs.Tables[1].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[1].Rows[i]["ProCategoryID"]), 
                                     Convert.ToInt32(objDs.Tables[1].Rows[i]["PEA_ConvertFlag"]), Convert.ToString(objDs.Tables[1].Rows[i]["Condition ID"]), 
-                                    Convert.ToString(objDs.Tables[1].Rows[i]["ErrMarkFlag"]));
+                                    Convert.ToString(objDs.Tables[1].Rows[i]["ErrMarkFlag"]), Convert.ToString(objDs.Tables[1].Rows[i]["ParentConvertFlag"]),
+                                    Convert.ToString(objDs.Tables[1].Rows[i]["PURPR_Parent_PURPRID"]));
 
                                     dtRefresh.Rows.Add(Convert.ToInt16(objDs.Tables[1].Rows[i]["PRID"]), Convert.ToInt16(objDs.Tables[1].Rows[i]["PURPR_HSNID"]) );
 
@@ -1066,7 +1069,7 @@ namespace ROMS
                                     DataGridViewBindingCompleteEventArgs args2 = new DataGridViewBindingCompleteEventArgs(ListChangedType.Reset);
                                     GrdSupplierList_DataBindingComplete(grdSupplierList, args2);
 
-                                    if (Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmPEAConvertFlag"].Value) == 0)
+                                    if (Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmPEAConvertFlag"].Value) == 0 || Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmProParentFlag"].Value) != 0)
                                     {
                                         ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
                                     }
@@ -3504,7 +3507,7 @@ namespace ROMS
                             0,0,0,0,0,0, Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["Error"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_EntryApprovalSTSID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["GRNAPR_Reason"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPR_Parent_PURPRID"]),0,
                             Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"]), Convert.ToInt16(objDs.Tables[0].Rows[i]["Converted ProductID"]),
                             Convert.ToInt16(objDs.Tables[0].Rows[i]["PEA_ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ErrMarkFlag"]),
-                            Convert.ToString(objDs.Tables[0].Rows[i]["CategoryId"]));
+                            Convert.ToString(objDs.Tables[0].Rows[i]["CategoryId"]),Convert.ToString(objDs.Tables[0].Rows[i]["ParentConvertFlag"]));
                             if (Convert.ToString(objDs.Tables[0].Rows[i]["INVQTY"]) != "")
                             {
                                 if (varInvQty == 0)
@@ -3526,7 +3529,7 @@ namespace ROMS
                                 grdPurchaseList.Rows[i].Cells["clmDiscPer"].Style.BackColor = Color.LightGray;
                                 grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.BackColor = Color.LightGray;
                             }
-                            if(Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"])==1)
+                            if(Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"])==1 || Convert.ToString(objDs.Tables[0].Rows[i]["ParentConvertFlag"])=="1")
                             {
                                 grdPurchaseList.Rows[i].ReadOnly = false; 
                                 grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.BackColor = Color.PaleGreen; 
@@ -5242,13 +5245,18 @@ namespace ROMS
                             int varDecimal = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["UT_Decimal"].Value);
                             varZero = 0 + objValidation.udfnDecimal(Convert.ToString(varZero), varDecimal);
                             varConvertProductFlag = "0";
-                            varConvertProductFlag = Convert.ToString(grdPurchaseList.Rows[i].Cells["clmConvertedProID"].Value);
+                            varConvertProductFlag = Convert.ToString(grdPurchaseList.Rows[i].Cells["clmConvertedProID"].Value); 
                             pbConditionIDs = Convert.ToString(grdPurchaseList.Rows[i].Cells["clmGRNProType"].Value);
                             var idSet = new HashSet<string>(pbConditionIDs.Split(',').Select(id => id.Trim()));
                             decimal varQty = 0, varFreeQuantity = 0, varRecqty = 0, varDiffQty = 0, varInvqty = 0, varFlag = 0, varDCQty = 0, varerrFlag = 0;
-                            int varProductType = 0, varConvertProductID = 0;
+                            int varProductType = 0, varConvertProductID = 0,PEAConvertFlag=0;
                             decimal varPurchaseRate = 0, varDiscAmt = 0; decimal varPOqty = 0, varCosting = 0, varDiscountValue = 0;
                             decimal varSGSTPer = 0, varCGSTPer = 0, varIGSTPer = 0, varSGSTAmt = 0, varCGSTAmt = 0, varIGSTAmt = 0;
+                            int varProductUpdateFlag = 0;
+
+                            if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmConvertedProFlag"].Value) != "")
+                            { PEAConvertFlag = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmConvertedProFlag"].Value); }
+
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value) != "")
                             { varRecqty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value); }
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmFreeqty"].Value) != "")
@@ -5303,8 +5311,8 @@ namespace ROMS
                                     if (varInvqty == 0 || Convert.ToString(varInvqty) == varZero)
                                     {
                                         varcount++; varcount1++;
-                                        grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.BackColor = Color.LightPink;
-                                        grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.ForeColor = Color.Black;
+                                        //grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.BackColor = Color.LightPink;
+                                        //grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.ForeColor = Color.Black;
                                     } 
                                     if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value) != "")
                                     {
@@ -5354,7 +5362,22 @@ namespace ROMS
                                 //    grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.ForeColor = Color.Black;
                                 //} 
 
-                            if (varcount == 0)
+                            if(PEAConvertFlag!=0)
+                            {
+                                if(varRecqty==0)
+                                {
+                                    varcount++;
+                                    grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.BackColor = Color.LightPink;
+                                    grdPurchaseList.Rows[i].Cells["clmRecqty"].Style.ForeColor = Color.Black;
+                                }
+                            }
+                            
+                            if(Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmConvertedProFlag"].Value)==1 || Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmParent"].Value) == 1)
+                            {
+                                varProductUpdateFlag = 1;
+                            }
+
+                            if (varcount == 0 && varProductUpdateFlag==1)
                             {
                                 objPurchaseentryDetails.Rows.Add(pbPurchaseno, Convert.ToInt32(grdPurchaseList.Rows[i].Cells["proid"].Value),
                                 Convert.ToInt32(grdPurchaseList.Rows[i].Cells["hsnid"].Value), Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value),
@@ -5437,6 +5460,7 @@ namespace ROMS
                                 }
                             }
                         }
+                        
                     }
                 }
             }
@@ -5448,7 +5472,6 @@ namespace ROMS
             return objPurchaseentryDetails;
         }
          
-
         private void btnConvert_Click(object sender, EventArgs e)
         {
             try
@@ -5462,16 +5485,33 @@ namespace ROMS
                 (objPurchaseentry, objPurchaseProdValidation) = udfnobjPurchaseprod();
                 objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products = objPurchaseentry;
                 objPurchaseentryDetails = udfnobjPurchaseprodDetailsConvertProduct();
-                objTRN_PurchaseEntryApproval.Purchase_Products_Details = objPurchaseentryDetails;
+                if (pbConvertSaveFlag == 2)
+                {
+                    objTRN_PurchaseEntryApproval.Purchase_Products_Details = objPurchaseentryDetails;
+                }
+                if (varQuantityErr != 0 || varcount!=0)
+                {
+                    //Against dc receivedquantity+freeqty+diffqty and inward quantity not equal
+                    SPDataService objDServ = new SPDataService();
+                    //string varMessage = objDServ.udfnGetMessages(112);
+                    string varMessage = objDServ.udfnGetMessages(113);
+                    objDServ.CloseConnection();
+                    MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 SPDataService objspdservice = new SPDataService();
                 result = objspdservice.udfnSetPurchaseEntryApproval(objTRN_PurchaseEntryApproval);
                 objspdservice.CloseConnection();
                 string[] varvalue = result.Split('~');
                 if (varvalue[0] == "3")
                 {
+                    grdSupplierList.Rows.Clear();
+                    grdPODetails.Rows.Clear();
+                    grdReurnDC.Rows.Clear();
                     udfnEditLoad();
                     udfnPurchaseEntryTabLoad();
                     tbDetails.SelectedIndex = 1;
+                    pbConvertSaveFlag = 2;
                 }
             }
             catch (Exception ex)
@@ -7755,6 +7795,7 @@ namespace ROMS
                                     grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"].ReadOnly = false ; 
                                     udfnConvertProductDetails(sender, e);
                                     udfnConvertButtonVisibility();
+                                    pbConvertSaveFlag = 1;
                                 }
                             }
                             catch (Exception ex)
@@ -7765,6 +7806,36 @@ namespace ROMS
                             break;
                     }
                 } 
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        public void udfnConvertButtonVisibility2tab()
+        {
+            try
+            {
+                int varParentCount = grdPurchaseList.Rows
+                .Cast<DataGridViewRow>()
+                .Count(row =>
+                    !row.IsNewRow && 
+                    int.TryParse(Convert.ToString(row.Cells["clmConvertedProFlag"].Value)?.Trim(), out int convertedFlag) &&
+                    convertedFlag != 0 && 
+                    decimal.TryParse(Convert.ToString(row.Cells["clmRecqty"].Value)?.Trim(), out decimal recQty) &&
+                    recQty == 0
+                );
+                if (varParentCount != 0)
+                {
+                    btnConvert.Enabled = true;
+                    btnApprove.Enabled = false;
+                }
+                else
+                {
+                    btnConvert.Enabled = false;
+                    btnApprove.Enabled = true;
+                }
             }
             catch (Exception ex)
             {
@@ -7785,15 +7856,15 @@ namespace ROMS
                 out int parentId
                 ) && parentId != 0
                 );
-                if(varParentCount==0)
+                if(varParentCount!=0)
                 {
-                    btnConvert.Visible = false;
-                    btnApprove.Enabled = true;
+                    btnConvert.Enabled = true;
+                    btnApprove.Enabled = false;
                 }
                 else
                 {
-                    btnConvert.Visible = true;
-                    btnApprove.Enabled = false;
+                    btnConvert.Enabled = false;
+                    btnApprove.Enabled = true;
                 }
             }
             catch (Exception ex)
@@ -8818,6 +8889,7 @@ namespace ROMS
                 {
                     string[] varShelflifevalue = Convert.ToString(grdSupplierList.Rows[i].Cells["clmshelfper"].Value).Split(' ');
                     int varReason = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmReaon"].Value);
+                    int varParentPurid = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmParentPurid"].Value);
                     int varApprovedStatus = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value);
                     if (varShelflifevalue[0] != "")
                     {
@@ -8842,7 +8914,7 @@ namespace ROMS
                         }
                     }
                     //if((Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value)==1 && (varReason==0)) || (Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value) == 1 && (varReason ==230 || varReason==234)) /*&& varApprovedStatus!=0*/)  
-                    if ((Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value) == 1 && (varReason == 0)) || (Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value) == 1 && (varReason == 230 || varReason == 234)) /*&& Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmApprovalStatus"].Value) != 0*/)
+                    if ( (Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value) == 1  && (varReason == 0)) || (Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmError"].Value) == 1 && (varReason == 230 || varReason == 234)) /*&& Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmApprovalStatus"].Value) != 0*/)
                     {
                         grdSupplierList.Rows[i].DefaultCellStyle.BackColor = Color.LightPink;
                         grdSupplierList.Rows[i].DefaultCellStyle.ForeColor = Color.Black;
@@ -8853,7 +8925,7 @@ namespace ROMS
                         Check.ReadOnly = true;
                         varCheckButtonFlag++;
                     }
-                    if(varApprovedStatus==63)
+                    if(varApprovedStatus==63 || varParentPurid != 0)
                     {
                         DataGridViewTextBoxCell Check = new DataGridViewTextBoxCell();
                         Check.Value = "";

@@ -111,7 +111,18 @@ namespace ROMS
                         grdInward.Rows[row.Index].Cells["clmStatus"] = new DataGridViewTextBoxCell();
                         grdInward.Rows[row.Index].Cells["clmStatus"].Value = "";
                         grdInward.Rows[row.Index].Cells["clmStatus"].ReadOnly = true;
-                    } 
+                    }
+                    if (Convert.ToString(grdInward.Rows[row.Index].Cells["clmPEAConvertFlag"].Value) == "1")
+                    {
+                        grdInward.Rows[row.Index].Cells[0].Value = null;
+                        grdInward.Rows[row.Index].Cells[0] = new DataGridViewTextBoxCell();
+                        grdInward.Rows[row.Index].Cells[0].Value = "";
+                        grdInward.Rows[row.Index].Cells[0].ReadOnly = true;
+
+                        grdInward.Rows[row.Index].Cells["clmStatus"] = new DataGridViewTextBoxCell();
+                        grdInward.Rows[row.Index].Cells["clmStatus"].Value = "";
+                        grdInward.Rows[row.Index].Cells["clmStatus"].ReadOnly = true;
+                    }
                     if (Convert.ToString(grdInward.Rows[row.Index].Cells["clmRMFlag"].Value) == "1")
                     {
                         grdInward.Rows[row.Index].Cells["clmExpiryDate"].ReadOnly = true;
@@ -706,6 +717,8 @@ namespace ROMS
                             break;
                         case "clmCheck":
                             int varSNo = Convert.ToInt32(grdInward.CurrentRow.Cells["clmSno"].Value);
+                            int varid = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value);
+                            bool chkValue = Convert.ToBoolean(grdInward.CurrentRow.Cells["clmCheck"].Value);
                             if (Convert.ToString(grdInward.Rows[e.RowIndex].Cells["clmSno"].Value)!="")
                             {
                                 for (int i = 0; i < dtInwardPurchase.Rows.Count; i++)
@@ -725,6 +738,31 @@ namespace ROMS
                                         }
                                     }
                                 }
+                                List<int> varChildIDs = grdInward.Rows.Cast<DataGridViewRow>().Where(row => !row.IsNewRow && int.TryParse(Convert.ToString(row.Cells["clmParentID"].Value)?.Trim(), out int parentID) && parentID == varid) .Select(row => int.TryParse(Convert.ToString(row.Cells["clmID"].Value)?.Trim(), out int childID) ? childID : 0)
+                                    .Where(id => id != 0) .Distinct() .ToList();
+                                if (varChildIDs.Count != 0)
+                                {
+                                    var varRowsToupdateChild = dtInwardPurchase.AsEnumerable().Where(r => varChildIDs.Contains(r.Field<int>("IDS"))).ToList();
+
+                                    foreach (var row in varRowsToupdateChild)
+                                    {
+                                        row.SetField("Column1", chkValue);
+                                    }
+
+                                    foreach (DataGridViewRow row in grdInward.Rows)
+                                    {
+                                        if (row.IsNewRow)
+                                            continue;
+
+                                        if (int.TryParse(Convert.ToString(row.Cells["clmID"].Value)?.Trim(), out int childID)
+                                            && varChildIDs.Contains(childID))
+                                        {
+                                            row.Cells["clmCheck"].Value = chkValue;
+                                            row.Cells["clmCheck"].Style.ForeColor = Color.White;
+                                        }
+                                    }
+                                }
+
                             }
                             break;
                         case "clmStickerPrint":
@@ -3038,7 +3076,8 @@ namespace ROMS
                     }
                     if(grdInward.CurrentCell.OwningColumn.Name == "clmStatus")
                     {
-                        int varStatus = 0;
+                        int varStatus = 0, varid=0;
+                        varid = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value);
                         if(Convert.ToString(grdInward.CurrentRow.Cells["clmStatus"].Value)!="")
                         {
                             varStatus = Convert.ToInt32(grdInward.CurrentRow.Cells["clmStatus"].Value);
@@ -3051,12 +3090,32 @@ namespace ROMS
                         }
                         else { varSnovalue= Convert.ToInt32(grdInward.CurrentRow.Cells["clmEntrytypeProID"].Value); }
 
-                            var varRowsToUpdate = dtInwardPurchase.AsEnumerable().Where(r => r.Field<int>("GIPPR_SNO") == Convert.ToInt32(varSnovalue));
+                            var varRowsToUpdate = dtInwardPurchase.AsEnumerable().Where(r => r.Field<int>("GIPPR_SNO") == Convert.ToInt32(varSnovalue)); 
                         if (grdInward.CurrentCell.OwningColumn.Name == "clmStatus")
                         {
                             foreach (var row in varRowsToUpdate)
                             { row.SetField("GIPPR_INVSTSID", varStatus); }
                         }
+
+                        List<int> varChildIDs = grdInward.Rows  .Cast<DataGridViewRow>() .Where(row => !row.IsNewRow &&
+                        int.TryParse(Convert.ToString(row.Cells["clmParentID"].Value)?.Trim(), out int parentID)
+                        && parentID == varid)
+                        .Select(row =>
+                        int.TryParse(Convert.ToString(row.Cells["clmID"].Value)?.Trim(), out int childID)
+                        ? childID : 0)
+                        .Where(id => id != 0)
+                        .Distinct()
+                        .ToList();
+                        if (varChildIDs.Count != 0)
+                        {
+                            var varRowsToupdateChild = dtInwardPurchase.AsEnumerable() .Where(r => varChildIDs.Contains(r.Field<int>("IDS"))) .ToList();
+
+                            foreach (var row in varRowsToupdateChild)
+                            {
+                                row.SetField("GIPPR_INVSTSID", varStatus);
+                            }
+                        }
+
                     }
                     if (varEditFlag == 1)
                     {
@@ -3161,18 +3220,18 @@ namespace ROMS
                     if (e.ColumnIndex == grdInward.Columns["clmStatus"].Index && e.RowIndex >= 0)
                     {
                         int errflag = 0, Id = 0, RIndex = 0, stsid = 0;
-                        errflag = Convert.ToInt32(grdInward.CurrentRow.Cells["clmPurAppErrCount"].Value);
+                        errflag = Convert.ToInt32(grdInward.CurrentRow.Cells["clmPurAppErrCount"].Value); //There is a difference in invoice value and inward value
                         Id = Convert.ToInt32(grdInward.CurrentRow.Cells["clmID"].Value);
                         RIndex = Convert.ToInt32(grdInward.CurrentRow.Index);
 
-                        if (errflag != 0)
-                        {
-                            DialogResult dialogResult = MessageBox.Show("There is a changes in the product value.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-                            if (dialogResult == DialogResult.Yes)
-                            {
-                                udfnUpdatetheValue(Id, RIndex);
-                            }
-                        }
+                        //if (errflag != 0)
+                        //{
+                        //    DialogResult dialogResult = MessageBox.Show("There is a changes in the product value.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                        //    if (dialogResult == DialogResult.Yes)
+                        //    {
+                        //        udfnUpdatetheValue(Id, RIndex);
+                        //    }
+                        //}
                     }
                 }
             }
@@ -3427,16 +3486,18 @@ namespace ROMS
                                                Convert.ToString(objDs.Tables[0].Rows[i]["Disable"]), Convert.ToString(objDs.Tables[0].Rows[i]["UnReadable"]),
                                                Convert.ToString(objDs.Tables[0].Rows[i]["S.No."]), Convert.ToString(objDs.Tables[0].Rows[i]["Stock Qty"]), 0, Convert.ToString(objDs.Tables[0].Rows[i]["RM Flag"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["actuallife"]),
                                                Convert.ToDecimal(objDs.Tables[0].Rows[i]["Per"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeValue"]), Convert.ToString(objDs.Tables[0].Rows[i]["SheflifeStatus"]), Convert.ToString(objDs.Tables[0].Rows[i]["ShelflifeType"]), Convert.ToString(objDs.Tables[0].Rows[i]["Reason"]),
-                                               Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ProErrFlag"]));
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["Full Reason"]), Convert.ToString(objDs.Tables[0].Rows[i]["FinalQty"]), Convert.ToString(objDs.Tables[0].Rows[i]["EntryTypeProID"]), Convert.ToString(objDs.Tables[0].Rows[i]["StickerFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ProErrFlag"]),
+                                               Convert.ToString(objDs.Tables[0].Rows[i]["PEAConvertedFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ParentId"])
+                                               );
                                     udfnStatus();
                                     if(varEditFlag==0)
                                     {
                                         grdInward.Rows[i].Cells["clmStatus"].Value = Convert.ToInt32(objDs.Tables[0].Rows[i]["PR_STSID"]);
-                                        if(Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 63)
-                                        {
-                                            grdInward.Rows[i].Cells["clmStatus"].Value = 82;
-                                        }
-                                        else { grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true; }
+                                        //if(Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 63)
+                                        //{
+                                        //    grdInward.Rows[i].Cells["clmStatus"].Value = 82;
+                                        //}
+                                        //else { grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true; }
                                     }
                                     else
                                     {
@@ -3501,6 +3562,16 @@ namespace ROMS
                                             //((DataGridViewCheckBoxCell)grdInward.Rows[i].Cells["clmCheck"]).Value = new System.Drawing.Bitmap(1, 1);
                                             grdInward.Rows[i].DefaultCellStyle.BackColor = Color.LightPink;
                                         }
+                                        if (Convert.ToString(grdInward.Rows[i].Cells["clmPEAConvertFlag"].Value) == "1") //Pro converted from Purchase entry approval
+                                        {
+                                            ((DataGridViewImageCell)grdInward.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1); 
+                                            grdInward.Rows[i].Cells["clmCheck"].ReadOnly = true;
+                                            grdInward.Rows[i].Cells["clmCheck"].Value = null;
+                                            grdInward.Rows[i].Cells["clmCheck"] = new DataGridViewTextBoxCell();
+                                            grdInward.Rows[i].Cells["clmCheck"].Value = "";
+                                            grdInward.Rows[i].Cells["clmCheck"].ReadOnly = true; 
+                                        }
+
                                         DataGridView dataGridView1 = grdInward;
                                         DataGridViewCell cell1 = dataGridView1.Rows[i].Cells["clmMRP"];
                                         DataGridView dataGridView5 = grdInward;
@@ -3525,59 +3596,56 @@ namespace ROMS
                                         }
                                         //Expiry Date
                                         DataGridView dataGridView2 = grdInward;
-                                        DataGridViewCell cell2 = dataGridView2.Rows[i].Cells["clmExpiryDate"];
-                                        DataGridView dataGridView4 = grdInward;
-                                        DataGridViewCell cell4 = dataGridView1.Rows[i].Cells["clmInvoiceExpiryDate"];
+                                        DataGridViewCell cellProExpiry = dataGridView2.Rows[i].Cells["clmExpiryDate"]; 
+                                        DataGridViewCell cellInvExpiry = dataGridView2.Rows[i].Cells["clmInvoiceExpiryDate"]; 
+                                        //Batch No 
+                                        DataGridViewCell cellProBatchNo = dataGridView2.Rows[i].Cells["clmBatchNo"];
+                                        DataGridViewCell cellInvBatchNo = dataGridView2.Rows[i].Cells["clmInvoiceBatchNo"];
                                         if (Convert.ToString(grdInward.Rows[i].Cells["clmShelfStatus"].Value) == "1")
                                         {
                                             //cell2.Style.BackColor = Color.PaleGreen;
                                             //cell2.Style.ForeColor = Color.Black;
-                                            cell2.ReadOnly = false;
+                                            cellProExpiry.ReadOnly = false;
                                             //cell4.Style.BackColor = Color.PaleGreen;
                                             //cell4.Style.ForeColor = Color.Black;
-                                            cell4.ReadOnly = false;
+                                            cellInvExpiry.ReadOnly = false;
                                         }
                                         else
                                         {
-                                            cell2.Style.BackColor = Color.LightGray;
-                                            cell2.Style.ForeColor = Color.Black;
-                                            cell2.ReadOnly = true;
-                                            cell4.Style.BackColor = Color.LightGray;
-                                            cell4.Style.ForeColor = Color.Black;
-                                            cell4.ReadOnly = true;
+                                            cellProExpiry.Style.BackColor = Color.LightGray;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = true;
+                                            cellInvExpiry.Style.BackColor = Color.LightGray;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = true;
                                         }
                                         if (Convert.ToString(grdInward.Rows[i].Cells["clmRMFlag"].Value) == "1")
                                         {
-                                            cell2.Style.BackColor = Color.LightGray;
-                                            cell2.Style.ForeColor = Color.Black;
-                                            cell2.ReadOnly = true;
-                                            cell4.Style.BackColor = Color.LightGray;
-                                            cell4.Style.ForeColor = Color.Black;
-                                            cell4.ReadOnly = true;
+                                            cellProExpiry.Style.BackColor = Color.LightGray;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = true;
+                                            cellInvExpiry.Style.BackColor = Color.LightGray;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = true;
                                         }
 
-                                        //Batch No
-                                        DataGridView dataGridView3 = grdInward;
-                                        DataGridViewCell cell3 = dataGridView3.Rows[i].Cells["clmBatchNo"];
-                                        DataGridView dataGridView6 = grdInward;
-                                        DataGridViewCell cell6 = dataGridView3.Rows[i].Cells["clmInvoiceBatchNo"];
                                         if (Convert.ToString(grdInward.Rows[i].Cells["clmBatchNoStatus"].Value) == "72" && Convert.ToString(grdInward.Rows[i].Cells["clmBatchNoGeneration"].Value) == "75")
                                         {
                                             //cell3.Style.BackColor = Color.PaleGreen;
                                             //cell3.Style.ForeColor = Color.Black;
-                                            cell3.ReadOnly = false;
+                                            cellProBatchNo.ReadOnly = false;
                                             //cell6.Style.BackColor = Color.PaleGreen;
                                             //cell6.Style.ForeColor = Color.Black;
-                                            cell6.ReadOnly = false;
+                                            cellInvBatchNo.ReadOnly = false;
                                         }
                                         else
                                         {
-                                            cell3.Style.BackColor = Color.LightGray;
-                                            cell3.Style.ForeColor = Color.Black;
-                                            cell3.ReadOnly = true;
-                                            cell6.Style.BackColor = Color.LightGray;
-                                            cell6.Style.ForeColor = Color.Black;
-                                            cell6.ReadOnly = true;
+                                            cellProBatchNo.Style.BackColor = Color.LightGray;
+                                            cellProBatchNo.Style.ForeColor = Color.Black;
+                                            cellProBatchNo.ReadOnly = true;
+                                            cellInvBatchNo.Style.BackColor = Color.LightGray;
+                                            cellInvBatchNo.Style.ForeColor = Color.Black;
+                                            cellInvBatchNo.ReadOnly = true;
                                         }
                                         if (Convert.ToString(grdInward.Rows[i].Cells["clmConvertType"].Value) == "1")
                                         {
@@ -3593,6 +3661,24 @@ namespace ROMS
                                             grdInward.Columns["clmBatchNo"].ReadOnly = true;
                                             grdInward.Columns["clmInvoiceBatchNo"].DefaultCellStyle.BackColor = Color.LightGray;
                                             grdInward.Columns["clmInvoiceBatchNo"].ReadOnly = true;
+                                        }
+                                        if (Convert.ToString(grdInward.Rows[i].Cells["clmShelfStatus"].Value) == "1")
+                                        {
+                                            cellProExpiry.Style.BackColor = Color.PaleGreen;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = false;
+                                            cellInvExpiry.Style.BackColor = Color.PaleGreen;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = false;
+                                        }
+                                        else
+                                        {
+                                            cellProExpiry.Style.BackColor = Color.LightGray;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = true;
+                                            cellInvExpiry.Style.BackColor = Color.LightGray;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = true;
                                         }
                                     }
                                 }

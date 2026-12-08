@@ -8017,11 +8017,11 @@ namespace ROMS
                             if (categoryID == 15)
                             {
                                 grdPurchaseList.Rows[i].Cells["clmFreeqty"].ReadOnly = true;
-                                grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].ReadOnly = true;
+                                //grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].ReadOnly = true;
                                 grdPurchaseList.Rows[i].Cells["clmDiscAmt"].ReadOnly = true;
                                 grdPurchaseList.Rows[i].Cells["clmDiscPer"].ReadOnly = true; 
                                 grdPurchaseList.Rows[i].Cells["clmFreeqty"].Style.BackColor = Color.LightGray;
-                                grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.LightGray;
+                                //grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.LightGray;
                                 grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.BackColor = Color.LightGray;
                                 grdPurchaseList.Rows[i].Cells["clmDiscPer"].Style.BackColor = Color.LightGray;
 
