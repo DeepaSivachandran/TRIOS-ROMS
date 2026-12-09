@@ -4466,12 +4466,12 @@ using System.Windows.Forms;
                     DEF_IdleLogin obj = new DEF_IdleLogin();
                     obj.ShowDialog();
                 }
-                if (e.KeyCode == Keys.F10) //PM Stock
-                {
-                    MainForm.objCP_Product_Popup = new CP_Product_Popup();
-                    MainForm.objCP_Product_Popup.MdiParent = this.ParentForm;
-                    MainForm.objCP_Product_Popup.ShowDialog();
-                }
+                //if (e.KeyCode == Keys.F10) //PM Stock
+                //{
+                //    MainForm.objCP_Product_Popup = new CP_Product_Popup();
+                //    MainForm.objCP_Product_Popup.MdiParent = this.ParentForm;
+                //    MainForm.objCP_Product_Popup.ShowDialog();
+                //}
                 if (e.KeyCode == Keys.F9) //Supplier products
                 {
                     MainForm.objCP_Product_Supplier = new CP_Product_Supplier();
@@ -5128,9 +5128,9 @@ using System.Windows.Forms;
         }
          private void tsmF10_Click(object sender, EventArgs e)
         {
-            MainForm.objCP_Product_Popup = new CP_Product_Popup();
-            MainForm.objCP_Product_Popup.MdiParent = this.ParentForm;
-            MainForm.objCP_Product_Popup.ShowDialog();
+            //MainForm.objCP_Product_Popup = new CP_Product_Popup();
+            //MainForm.objCP_Product_Popup.MdiParent = this.ParentForm;
+            //MainForm.objCP_Product_Popup.ShowDialog();
         }
          private void tsmPurchaseReturnDCReport_Click(object sender, EventArgs e)
         {
