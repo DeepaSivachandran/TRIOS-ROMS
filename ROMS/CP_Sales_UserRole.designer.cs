@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle97 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle98 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle99 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tsBrandList = new System.Windows.Forms.ToolStrip();
             this.tspHeader = new System.Windows.Forms.ToolStripLabel();
             this.pnlCompany = new System.Windows.Forms.Panel();
@@ -39,6 +39,13 @@
             this.pnlStatus = new System.Windows.Forms.Panel();
             this.rbInactive = new System.Windows.Forms.RadioButton();
             this.rbActive = new System.Windows.Forms.RadioButton();
+            this.grpRestrictedPICodes = new System.Windows.Forms.GroupBox();
+            this.flpRestrictedPICodes = new System.Windows.Forms.FlowLayoutPanel();
+            this.lblEnterPICodePrefix = new System.Windows.Forms.Label();
+            this.txtPICodePrefix = new System.Windows.Forms.TextBox();
+            this.btnAddPICode = new System.Windows.Forms.Button();
+            this.lblRestrictedPICodeCount = new System.Windows.Forms.Label();
+            this.lblRestrictedPICodeInfo = new System.Windows.Forms.Label();
             this.btnSave = new System.Windows.Forms.Button();
             this.btnClose = new System.Windows.Forms.Button();
             this.txtSalesUserRole = new System.Windows.Forms.TextBox();
@@ -54,11 +61,6 @@
             this.grpSalesUserPermission = new System.Windows.Forms.TabPage();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.grdUserPermission = new System.Windows.Forms.DataGridView();
-            this.epCompany = new System.Windows.Forms.ErrorProvider(this.components);
-            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewImageColumn3 = new System.Windows.Forms.DataGridViewImageColumn();
-            this.dataGridViewImageColumn4 = new System.Windows.Forms.DataGridViewImageColumn();
             this.clmMenuname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmViewchk = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.clmCreatechk = new System.Windows.Forms.DataGridViewCheckBoxColumn();
@@ -74,9 +76,15 @@
             this.clmsplflag = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmClonechk = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.Action = new System.Windows.Forms.DataGridViewImageColumn();
+            this.epCompany = new System.Windows.Forms.ErrorProvider(this.components);
+            this.dataGridViewImageColumn1 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewImageColumn2 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewImageColumn3 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.dataGridViewImageColumn4 = new System.Windows.Forms.DataGridViewImageColumn();
             this.tsBrandList.SuspendLayout();
             this.pnlCompany.SuspendLayout();
             this.pnlStatus.SuspendLayout();
+            this.grpRestrictedPICodes.SuspendLayout();
             this.tbFirst.SuspendLayout();
             this.tabPage1.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -117,6 +125,7 @@
             this.pnlCompany.BackColor = System.Drawing.Color.White;
             this.pnlCompany.Controls.Add(this.label2);
             this.pnlCompany.Controls.Add(this.pnlStatus);
+            this.pnlCompany.Controls.Add(this.grpRestrictedPICodes);
             this.pnlCompany.Controls.Add(this.btnSave);
             this.pnlCompany.Controls.Add(this.btnClose);
             this.pnlCompany.Controls.Add(this.txtSalesUserRole);
@@ -170,6 +179,89 @@
             this.rbActive.TabStop = true;
             this.rbActive.Text = "Active";
             this.rbActive.UseVisualStyleBackColor = true;
+            // 
+            // grpRestrictedPICodes
+            // 
+            this.grpRestrictedPICodes.Controls.Add(this.flpRestrictedPICodes);
+            this.grpRestrictedPICodes.Controls.Add(this.lblEnterPICodePrefix);
+            this.grpRestrictedPICodes.Controls.Add(this.txtPICodePrefix);
+            this.grpRestrictedPICodes.Controls.Add(this.btnAddPICode);
+            this.grpRestrictedPICodes.Controls.Add(this.lblRestrictedPICodeCount);
+            this.grpRestrictedPICodes.Controls.Add(this.lblRestrictedPICodeInfo);
+            this.grpRestrictedPICodes.Font = new System.Drawing.Font("Oswald Regular", 9.75F);
+            this.grpRestrictedPICodes.Location = new System.Drawing.Point(520, 0);
+            this.grpRestrictedPICodes.Name = "grpRestrictedPICodes";
+            this.grpRestrictedPICodes.Size = new System.Drawing.Size(822, 74);
+            this.grpRestrictedPICodes.TabIndex = 20;
+            this.grpRestrictedPICodes.TabStop = false;
+            this.grpRestrictedPICodes.Text = "Restricted PI Code Prefixes";
+            // 
+            // flpRestrictedPICodes
+            // 
+            this.flpRestrictedPICodes.AutoScroll = true;
+            this.flpRestrictedPICodes.BackColor = System.Drawing.Color.White;
+            this.flpRestrictedPICodes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.flpRestrictedPICodes.Location = new System.Drawing.Point(189, 32);
+            this.flpRestrictedPICodes.Name = "flpRestrictedPICodes";
+            this.flpRestrictedPICodes.Size = new System.Drawing.Size(503, 36);
+            this.flpRestrictedPICodes.TabIndex = 0;
+            // 
+            // lblEnterPICodePrefix
+            // 
+            this.lblEnterPICodePrefix.AutoSize = true;
+            this.lblEnterPICodePrefix.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
+            this.lblEnterPICodePrefix.Location = new System.Drawing.Point(6, 40);
+            this.lblEnterPICodePrefix.Name = "lblEnterPICodePrefix";
+            this.lblEnterPICodePrefix.Size = new System.Drawing.Size(75, 20);
+            this.lblEnterPICodePrefix.TabIndex = 1;
+            this.lblEnterPICodePrefix.Text = "Enter Prefix:";
+            // 
+            // txtPICodePrefix
+            // 
+            this.txtPICodePrefix.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
+            this.txtPICodePrefix.Location = new System.Drawing.Point(87, 38);
+            this.txtPICodePrefix.MaxLength = 5;
+            this.txtPICodePrefix.Name = "txtPICodePrefix";
+            this.txtPICodePrefix.Size = new System.Drawing.Size(56, 25);
+            this.txtPICodePrefix.TabIndex = 2;
+            this.txtPICodePrefix.Enter += new System.EventHandler(this.txtPICodePrefix_Enter);
+            this.txtPICodePrefix.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtPICodePrefix_KeyDown);
+            this.txtPICodePrefix.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtPICodePrefix_KeyPress);
+            this.txtPICodePrefix.Leave += new System.EventHandler(this.txtPICodePrefix_Leave);
+            // 
+            // btnAddPICode
+            // 
+            this.btnAddPICode.Font = new System.Drawing.Font("Oswald Regular", 9F);
+            this.btnAddPICode.Image = global::ROMS.Properties.Resources.add;
+            this.btnAddPICode.Location = new System.Drawing.Point(149, 37);
+            this.btnAddPICode.Name = "btnAddPICode";
+            this.btnAddPICode.Size = new System.Drawing.Size(34, 27);
+            this.btnAddPICode.TabIndex = 3;
+            this.btnAddPICode.UseVisualStyleBackColor = true;
+            this.btnAddPICode.Click += new System.EventHandler(this.btnAddPICode_Click);
+            this.btnAddPICode.Enter += new System.EventHandler(this.btnAddPICode_Enter);
+            this.btnAddPICode.Leave += new System.EventHandler(this.btnAddPICode_Leave);
+            // 
+            // lblRestrictedPICodeCount
+            // 
+            this.lblRestrictedPICodeCount.AutoSize = true;
+            this.lblRestrictedPICodeCount.Location = new System.Drawing.Point(698, 42);
+            this.lblRestrictedPICodeCount.Name = "lblRestrictedPICodeCount";
+            this.lblRestrictedPICodeCount.Size = new System.Drawing.Size(108, 17);
+            this.lblRestrictedPICodeCount.TabIndex = 4;
+            this.lblRestrictedPICodeCount.Text = "Restricted Prefixes: 0";
+            // 
+            // lblRestrictedPICodeInfo
+            // 
+            this.lblRestrictedPICodeInfo.AutoEllipsis = true;
+            this.lblRestrictedPICodeInfo.Font = new System.Drawing.Font("Oswald Regular", 7.5F);
+            this.lblRestrictedPICodeInfo.ForeColor = System.Drawing.Color.DimGray;
+            this.lblRestrictedPICodeInfo.Location = new System.Drawing.Point(189, 14);
+            this.lblRestrictedPICodeInfo.Name = "lblRestrictedPICodeInfo";
+            this.lblRestrictedPICodeInfo.Size = new System.Drawing.Size(360, 15);
+            this.lblRestrictedPICodeInfo.TabIndex = 5;
+            this.lblRestrictedPICodeInfo.Text = "Products starting with the configured prefixes will not appear in the PI Code aut" +
+    "ocomplete for this role.";
             // 
             // btnSave
             // 
@@ -335,14 +427,14 @@
             this.grdUserPermission.AllowUserToResizeRows = false;
             this.grdUserPermission.BackgroundColor = System.Drawing.Color.White;
             this.grdUserPermission.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.Raised;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.SlateGray;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.SlateGray;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.grdUserPermission.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle97.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle97.BackColor = System.Drawing.Color.SlateGray;
+            dataGridViewCellStyle97.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
+            dataGridViewCellStyle97.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle97.SelectionBackColor = System.Drawing.Color.SlateGray;
+            dataGridViewCellStyle97.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle97.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.grdUserPermission.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle97;
             this.grdUserPermission.ColumnHeadersHeight = 30;
             this.grdUserPermission.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.grdUserPermission.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
@@ -361,23 +453,23 @@
             this.clmsplflag,
             this.clmClonechk,
             this.Action});
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.grdUserPermission.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle98.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle98.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle98.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
+            dataGridViewCellStyle98.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle98.SelectionBackColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle98.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle98.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.grdUserPermission.DefaultCellStyle = dataGridViewCellStyle98;
             this.grdUserPermission.EnableHeadersVisualStyles = false;
             this.grdUserPermission.GridColor = System.Drawing.Color.White;
             this.grdUserPermission.Location = new System.Drawing.Point(6, 20);
             this.grdUserPermission.Name = "grdUserPermission";
             this.grdUserPermission.RowHeadersVisible = false;
             this.grdUserPermission.RowHeadersWidth = 51;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.Desktop;
-            this.grdUserPermission.RowsDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle99.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle99.SelectionForeColor = System.Drawing.SystemColors.Desktop;
+            this.grdUserPermission.RowsDefaultCellStyle = dataGridViewCellStyle99;
             this.grdUserPermission.RowTemplate.Height = 25;
             this.grdUserPermission.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.grdUserPermission.ShowRowErrors = false;
@@ -390,46 +482,6 @@
             this.grdUserPermission.CurrentCellDirtyStateChanged += new System.EventHandler(this.grdUserPermission_CurrentCellDirtyStateChanged);
             this.grdUserPermission.DataBindingComplete += new System.Windows.Forms.DataGridViewBindingCompleteEventHandler(this.grdUserPermission_DataBindingComplete);
             this.grdUserPermission.DefaultValuesNeeded += new System.Windows.Forms.DataGridViewRowEventHandler(this.grdUserPermission_DefaultValuesNeeded);
-            // 
-            // epCompany
-            // 
-            this.epCompany.ContainerControl = this;
-            // 
-            // dataGridViewImageColumn1
-            // 
-            this.dataGridViewImageColumn1.HeaderText = "Edit";
-            this.dataGridViewImageColumn1.Image = global::ROMS.Properties.Resources.Edit;
-            this.dataGridViewImageColumn1.MinimumWidth = 6;
-            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
-            this.dataGridViewImageColumn1.ReadOnly = true;
-            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewImageColumn1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
-            this.dataGridViewImageColumn1.Width = 120;
-            // 
-            // dataGridViewImageColumn2
-            // 
-            this.dataGridViewImageColumn2.HeaderText = "Remove";
-            this.dataGridViewImageColumn2.Image = global::ROMS.Properties.Resources.remove;
-            this.dataGridViewImageColumn2.MinimumWidth = 6;
-            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
-            this.dataGridViewImageColumn2.Width = 80;
-            // 
-            // dataGridViewImageColumn3
-            // 
-            this.dataGridViewImageColumn3.HeaderText = "Edit";
-            this.dataGridViewImageColumn3.Image = global::ROMS.Properties.Resources.Edit;
-            this.dataGridViewImageColumn3.MinimumWidth = 6;
-            this.dataGridViewImageColumn3.Name = "dataGridViewImageColumn3";
-            this.dataGridViewImageColumn3.Width = 125;
-            // 
-            // dataGridViewImageColumn4
-            // 
-            this.dataGridViewImageColumn4.HeaderText = "Remove";
-            this.dataGridViewImageColumn4.Image = global::ROMS.Properties.Resources.exclude;
-            this.dataGridViewImageColumn4.MinimumWidth = 6;
-            this.dataGridViewImageColumn4.Name = "dataGridViewImageColumn4";
-            this.dataGridViewImageColumn4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridViewImageColumn4.Width = 125;
             // 
             // clmMenuname
             // 
@@ -546,6 +598,46 @@
             this.Action.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.Action.Width = 120;
             // 
+            // epCompany
+            // 
+            this.epCompany.ContainerControl = this;
+            // 
+            // dataGridViewImageColumn1
+            // 
+            this.dataGridViewImageColumn1.HeaderText = "Edit";
+            this.dataGridViewImageColumn1.Image = global::ROMS.Properties.Resources.Edit;
+            this.dataGridViewImageColumn1.MinimumWidth = 6;
+            this.dataGridViewImageColumn1.Name = "dataGridViewImageColumn1";
+            this.dataGridViewImageColumn1.ReadOnly = true;
+            this.dataGridViewImageColumn1.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewImageColumn1.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.dataGridViewImageColumn1.Width = 120;
+            // 
+            // dataGridViewImageColumn2
+            // 
+            this.dataGridViewImageColumn2.HeaderText = "Remove";
+            this.dataGridViewImageColumn2.Image = global::ROMS.Properties.Resources.remove;
+            this.dataGridViewImageColumn2.MinimumWidth = 6;
+            this.dataGridViewImageColumn2.Name = "dataGridViewImageColumn2";
+            this.dataGridViewImageColumn2.Width = 80;
+            // 
+            // dataGridViewImageColumn3
+            // 
+            this.dataGridViewImageColumn3.HeaderText = "Edit";
+            this.dataGridViewImageColumn3.Image = global::ROMS.Properties.Resources.Edit;
+            this.dataGridViewImageColumn3.MinimumWidth = 6;
+            this.dataGridViewImageColumn3.Name = "dataGridViewImageColumn3";
+            this.dataGridViewImageColumn3.Width = 125;
+            // 
+            // dataGridViewImageColumn4
+            // 
+            this.dataGridViewImageColumn4.HeaderText = "Remove";
+            this.dataGridViewImageColumn4.Image = global::ROMS.Properties.Resources.exclude;
+            this.dataGridViewImageColumn4.MinimumWidth = 6;
+            this.dataGridViewImageColumn4.Name = "dataGridViewImageColumn4";
+            this.dataGridViewImageColumn4.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.dataGridViewImageColumn4.Width = 125;
+            // 
             // CP_Sales_UserRole
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 19F);
@@ -569,6 +661,8 @@
             this.pnlCompany.PerformLayout();
             this.pnlStatus.ResumeLayout(false);
             this.pnlStatus.PerformLayout();
+            this.grpRestrictedPICodes.ResumeLayout(false);
+            this.grpRestrictedPICodes.PerformLayout();
             this.tbFirst.ResumeLayout(false);
             this.tabPage1.ResumeLayout(false);
             this.groupBox3.ResumeLayout(false);
@@ -608,6 +702,13 @@
         private System.Windows.Forms.Panel pnlStatus;
         private System.Windows.Forms.RadioButton rbInactive;
         private System.Windows.Forms.RadioButton rbActive;
+        private System.Windows.Forms.GroupBox grpRestrictedPICodes;
+        private System.Windows.Forms.FlowLayoutPanel flpRestrictedPICodes;
+        private System.Windows.Forms.Label lblEnterPICodePrefix;
+        private System.Windows.Forms.TextBox txtPICodePrefix;
+        private System.Windows.Forms.Button btnAddPICode;
+        private System.Windows.Forms.Label lblRestrictedPICodeCount;
+        private System.Windows.Forms.Label lblRestrictedPICodeInfo;
         private System.Windows.Forms.GroupBox groupBox2;
         public System.Windows.Forms.DataGridView grdUserPermission;
         private System.Windows.Forms.GroupBox groupBox3;

@@ -22,6 +22,8 @@ namespace ROMS
         public static int varCloseFlag = 0, varflag = 0, varstatusidContact = 1;
         public int varstatus = 0, varUserRoleID = 0, varChangesFlag = 0,varCLone=0;
 
+        private readonly List<string> SelectedPICodePrefixes = new List<string>();
+        private const int PICodePrefixLength = 5;
 
         DataTable objDtMainMenu = new DataTable();
         DataTable objDtSubMenu = new DataTable();
@@ -362,7 +364,9 @@ namespace ROMS
 
                 DataTable saveobjDtSplPermission = objDtSplPermission.DefaultView.ToTable(false, "SLMUP_SLMU_Code", "ViewAccess", "EditAccess", "SLMUP_CODE" );
 
-                varResult = objspservice.udfnSalesUserRole(varType, Convert.ToInt32(varUserRoleID), (txtSalesUserRole.Text).Trim(), varstatus, varoriginator, MainForm.pbUserID, 0, objDtSalesUserMenuDetails, objdtUserRole_Menu_Access, saveobjDtSplPermission);
+                string paraRestrictedPICodes = string.Join(",", SelectedPICodePrefixes);
+
+                varResult = objspservice.udfnSalesUserRole(varType, Convert.ToInt32(varUserRoleID), (txtSalesUserRole.Text).Trim(), varstatus, varoriginator, MainForm.pbUserID, 0, objDtSalesUserMenuDetails, objdtUserRole_Menu_Access, saveobjDtSplPermission, paraRestrictedPICodes);
                 objspservice.CloseConnection();
                 string[] varvalue = varResult.Split('~');
                 if (varvalue[0] == "3")
@@ -1543,7 +1547,28 @@ namespace ROMS
                                     rbInactive.Checked = true;
                                 }
                             }
+                            if (objDs.Tables[1].Rows.Count != 0)
+                            {
+                                string restrictedPICodes = "";
+                                if (objDs.Tables[1].Columns.Contains("SUR_Restricted_PICodes") && objDs.Tables[1].Rows[0]["SUR_Restricted_PICodes"] != DBNull.Value)
+                                {
+                                    restrictedPICodes = Convert.ToString(objDs.Tables[1].Rows[0]["SUR_Restricted_PICodes"]);
+                                }
+                                LoadRestrictedPICodes(restrictedPICodes);
+                            }
+                            else
+                            {
+                                ClearRestrictedPICodes();
+                            }
                         }
+                        else
+                        {
+                            ClearRestrictedPICodes();
+                        }
+                    }
+                    else
+                    {
+                        ClearRestrictedPICodes();
                     }
 
                     if (varCLone == 1) 
@@ -1608,6 +1633,259 @@ namespace ROMS
                         }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtPICodePrefix_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                txtPICodePrefix.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtPICodePrefix_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                txtPICodePrefix.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void btnAddPICode_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                btnAddPICode.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void btnAddPICode_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                btnAddPICode.BackColor = Color.Transparent;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtPICodePrefix_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            try
+            {
+                if (e.KeyChar == ',')
+                {
+                    e.Handled = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void btnAddPICode_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string prefix = (txtPICodePrefix.Text ?? string.Empty).Trim().ToUpper();
+
+                if (string.IsNullOrWhiteSpace(prefix))
+                {
+                    MessageBox.Show("Please enter a PI Code prefix.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPICodePrefix.Focus();
+                    return;
+                }
+
+                if (prefix.Length > PICodePrefixLength)
+                {
+                    MessageBox.Show("Please enter a character PI Code prefix.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPICodePrefix.Focus();
+                    return;
+                }
+
+                if (SelectedPICodePrefixes.Contains(prefix))
+                {
+                    MessageBox.Show("Prefix already added.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtPICodePrefix.Clear();
+                    txtPICodePrefix.Focus();
+                    return;
+                }
+
+                SelectedPICodePrefixes.Add(prefix);
+                AddPrefixChip(prefix);
+                UpdatePrefixCount();
+                txtPICodePrefix.Clear();
+                txtPICodePrefix.Focus();
+                varChangesFlag = 1;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void txtPICodePrefix_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    btnAddPICode_Click(sender, e);
+                    e.Handled = true;
+                    e.SuppressKeyPress = true;
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void AddPrefixChip(string prefix)
+        {
+            try
+            {
+                Panel chip = new Panel();
+                chip.Name = "pnlPICode_" + prefix;
+                chip.Tag = prefix;
+                chip.Height = 24;
+                chip.AutoSize = true;
+                chip.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+                chip.BorderStyle = BorderStyle.FixedSingle;
+                chip.BackColor = Color.WhiteSmoke;
+                chip.Margin = new Padding(2);
+                chip.Padding = new Padding(0);
+
+                Label lbl = new Label();
+                lbl.AutoSize = true;
+                lbl.Text = prefix;
+                lbl.Font = new Font("Oswald Regular", 9F, FontStyle.Regular);
+                lbl.Location = new Point(3, 2);
+                lbl.Margin = new Padding(0);
+
+                Button btnRemove = new Button();
+                btnRemove.Text = "x";
+                btnRemove.Tag = prefix;
+                btnRemove.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
+                btnRemove.Size = new Size(20, 20);
+                btnRemove.Location = new Point(lbl.PreferredWidth + 8, 1);
+                btnRemove.Margin = new Padding(0);
+                btnRemove.Padding = new Padding(0);
+                btnRemove.FlatStyle = FlatStyle.Flat;
+                btnRemove.FlatAppearance.BorderSize = 0;
+                btnRemove.BackColor = Color.Red;
+                btnRemove.ForeColor = Color.White;
+                btnRemove.Cursor = Cursors.Hand;
+                btnRemove.Click += BtnRemovePICode_Click;
+
+                chip.Controls.Add(lbl);
+                chip.Controls.Add(btnRemove);
+                chip.MinimumSize = new Size(lbl.PreferredWidth + 34, 22);
+
+                flpRestrictedPICodes.Controls.Add(chip);
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void BtnRemovePICode_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Button btn = sender as Button;
+                if (btn == null || btn.Tag == null) return;
+
+                string prefix = Convert.ToString(btn.Tag).Trim().ToUpper();
+                SelectedPICodePrefixes.Remove(prefix);
+
+                Panel chipToRemove = null;
+                foreach (Control ctrl in flpRestrictedPICodes.Controls)
+                {
+                    Panel pnl = ctrl as Panel;
+                    if (pnl != null && string.Equals(Convert.ToString(pnl.Tag), prefix, StringComparison.OrdinalIgnoreCase))
+                    {
+                        chipToRemove = pnl;
+                        break;
+                    }
+                }
+
+                if (chipToRemove != null)
+                {
+                    flpRestrictedPICodes.Controls.Remove(chipToRemove);
+                    chipToRemove.Dispose();
+                }
+
+                UpdatePrefixCount();
+                varChangesFlag = 1;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void UpdatePrefixCount()
+        {
+            lblRestrictedPICodeCount.Text = "Restricted Prefixes: " + SelectedPICodePrefixes.Count.ToString();
+        }
+
+        private void ClearRestrictedPICodes()
+        {
+            SelectedPICodePrefixes.Clear();
+            flpRestrictedPICodes.Controls.Clear();
+            UpdatePrefixCount();
+        }
+
+        private void LoadRestrictedPICodes(string value)
+        {
+            try
+            {
+                ClearRestrictedPICodes();
+                if (string.IsNullOrWhiteSpace(value)) return;
+
+                string[] parts = value.Split(new char[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                foreach (string part in parts)
+                {
+                    string prefix = (part ?? string.Empty).Trim().ToUpper();
+                    if (prefix.Length > 0 && prefix.Length <= 5 && !SelectedPICodePrefixes.Contains(prefix))
+                    {
+                        SelectedPICodePrefixes.Add(prefix);
+                        AddPrefixChip(prefix);
+                    }
+                }
+                UpdatePrefixCount();
             }
             catch (Exception ex)
             {

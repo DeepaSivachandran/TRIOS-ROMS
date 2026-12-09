@@ -6458,7 +6458,7 @@ namespace ROMS
         }
 
         //Created By:- sivanathan Created On: 04/02/2026
-        public string udfnSalesUserRole(int paraviewType, int paraSalesUserRoleID, string paraNameoftheSalesUser, int paraStatusId, string paraOriginator, string paraUserID, int paraDeleteFlag, DataTable paraUserRoleDetails, DataTable paraUserRole_Menu_Access, DataTable paraUserRole_Menu_SPL_Access)
+        public string udfnSalesUserRole(int paraviewType, int paraSalesUserRoleID, string paraNameoftheSalesUser, int paraStatusId, string paraOriginator, string paraUserID, int paraDeleteFlag, DataTable paraUserRoleDetails, DataTable paraUserRole_Menu_Access, DataTable paraUserRole_Menu_SPL_Access, string paraRestrictedPICodes = null)
         {
             string varResult = "";
             try
@@ -6475,9 +6475,10 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraOriginator", paraOriginator);
                 varSqlCommand.Parameters.AddWithValue("@paraDeleteFlag", paraDeleteFlag);
                 varSqlCommand.Parameters.AddWithValue("@paraHostName", MainForm.pbHostName);
-                varSqlCommand.Parameters.AddWithValue("@paraUserRoleDetails", paraUserRoleDetails);
-                varSqlCommand.Parameters.AddWithValue("@paraUserRole_Menu_Access", paraUserRole_Menu_Access);
-                varSqlCommand.Parameters.AddWithValue("@paraUserRole_Menu_SPL_Access", paraUserRole_Menu_SPL_Access);
+                varSqlCommand.Parameters.AddWithValue("@paraUserRoleDetails", (object)paraUserRoleDetails ?? DBNull.Value);
+                varSqlCommand.Parameters.AddWithValue("@paraUserRole_Menu_Access", (object)paraUserRole_Menu_Access ?? DBNull.Value);
+                varSqlCommand.Parameters.AddWithValue("@paraUserRole_Menu_SPL_Access", (object)paraUserRole_Menu_SPL_Access ?? DBNull.Value);
+                varSqlCommand.Parameters.AddWithValue("@paraRestrictedPICodes", string.IsNullOrWhiteSpace(paraRestrictedPICodes) ? (object)DBNull.Value : paraRestrictedPICodes);
 
 
 
