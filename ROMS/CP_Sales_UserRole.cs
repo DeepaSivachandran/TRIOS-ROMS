@@ -1769,48 +1769,94 @@ namespace ROMS
             }
         }
 
+
         private void AddPrefixChip(string prefix)
         {
             try
             {
+                Font chipFont = new Font("Segoe UI", 8.5F, FontStyle.Bold);
+                Size textSize = TextRenderer.MeasureText(prefix, chipFont, new Size(int.MaxValue, int.MaxValue), TextFormatFlags.NoPadding);
+
+                int chipHeight = 26;
+                int btnSize = 16;
+                int chipWidth = 7 + textSize.Width + 3 + btnSize + 4;
+
                 Panel chip = new Panel();
                 chip.Name = "pnlPICode_" + prefix;
                 chip.Tag = prefix;
-                chip.Height = 24;
-                chip.AutoSize = true;
-                chip.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-                chip.BorderStyle = BorderStyle.FixedSingle;
-                chip.BackColor = Color.WhiteSmoke;
+                chip.AutoSize = false;
+                chip.Size = new Size(chipWidth, chipHeight);
+                chip.BackColor = Color.FromArgb(239, 246, 255);
                 chip.Margin = new Padding(2);
-                chip.Padding = new Padding(0);
+
+                chip.Paint += (s, e) =>
+                {
+                    using (Pen pen = new Pen(Color.FromArgb(191, 219, 254)))
+                    {
+                        e.Graphics.DrawRectangle(pen, 0, 0, chip.Width - 1, chip.Height - 1);
+                    }
+                };
 
                 Label lbl = new Label();
-                lbl.AutoSize = true;
+                lbl.AutoSize = false;
                 lbl.Text = prefix;
-                lbl.Font = new Font("Oswald Regular", 9F, FontStyle.Regular);
-                lbl.Location = new Point(3, 2);
-                lbl.Margin = new Padding(0);
+                lbl.Font = chipFont;
+                lbl.ForeColor = Color.FromArgb(37, 99, 170);
+                lbl.BackColor = Color.Transparent;
+                lbl.TextAlign = ContentAlignment.MiddleLeft;
+                lbl.Size = new Size(textSize.Width + 2, chipHeight);
+                lbl.Location = new Point(7, 0);
 
                 Button btnRemove = new Button();
-                btnRemove.Text = "x";
+                btnRemove.Text = "";
                 btnRemove.Tag = prefix;
-                btnRemove.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
-                btnRemove.Size = new Size(20, 20);
-                btnRemove.Location = new Point(lbl.PreferredWidth + 8, 1);
-                btnRemove.Margin = new Padding(0);
-                btnRemove.Padding = new Padding(0);
+                btnRemove.Size = new Size(btnSize, btnSize);
+                btnRemove.Location = new Point(chipWidth - btnSize - 4, (chipHeight - btnSize) / 2);
                 btnRemove.FlatStyle = FlatStyle.Flat;
                 btnRemove.FlatAppearance.BorderSize = 0;
-                btnRemove.BackColor = Color.Red;
-                btnRemove.ForeColor = Color.White;
+                btnRemove.FlatAppearance.MouseOverBackColor = Color.Transparent;
+                btnRemove.FlatAppearance.MouseDownBackColor = Color.Transparent;
+                btnRemove.BackColor = Color.Transparent;
+                btnRemove.Padding = new Padding(0);
+                btnRemove.Margin = new Padding(0);
+                btnRemove.UseVisualStyleBackColor = false;
+                btnRemove.TabStop = false;
                 btnRemove.Cursor = Cursors.Hand;
+
+                bool hot = false;
+                btnRemove.MouseEnter += (s, e) => { hot = true; btnRemove.Invalidate(); };
+                btnRemove.MouseLeave += (s, e) => { hot = false; btnRemove.Invalidate(); };
+
+                btnRemove.Paint += (s, e) =>
+                {
+                    Graphics g = e.Graphics;
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+
+                    if (hot)
+                    {
+                        using (SolidBrush b = new SolidBrush(Color.FromArgb(254, 202, 202)))
+                        {
+                            g.FillEllipse(b, 0, 0, btnSize - 1, btnSize - 1);
+                        }
+                    }
+
+                    using (Pen p = new Pen(Color.FromArgb(220, 38, 38), 1.6F))
+                    {
+                        p.StartCap = System.Drawing.Drawing2D.LineCap.Round;
+                        p.EndCap = System.Drawing.Drawing2D.LineCap.Round;
+                        float m = 5F;
+                        g.DrawLine(p, m, m, btnSize - m - 1, btnSize - m - 1);
+                        g.DrawLine(p, btnSize - m - 1, m, m, btnSize - m - 1);
+                    }
+                };
+
                 btnRemove.Click += BtnRemovePICode_Click;
 
                 chip.Controls.Add(lbl);
                 chip.Controls.Add(btnRemove);
-                chip.MinimumSize = new Size(lbl.PreferredWidth + 34, 22);
 
                 flpRestrictedPICodes.Controls.Add(chip);
+                flpRestrictedPICodes.Controls.SetChildIndex(chip, 0);
             }
             catch (Exception ex)
             {
@@ -1818,6 +1864,7 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
+
 
         private void BtnRemovePICode_Click(object sender, EventArgs e)
         {
