@@ -8256,7 +8256,7 @@ namespace ROMS
                                     varMRP = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clminvMRP"].Value);
                                 }
 
-                                if (varMRP < varPurchaseRate)
+                                if (varMRP > 0 && varMRP < varPurchaseRate)
                                 {
                                     pbvarRateErr = 1;
                                 }
