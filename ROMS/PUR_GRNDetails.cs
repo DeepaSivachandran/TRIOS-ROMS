@@ -3897,7 +3897,7 @@ namespace ROMS
                     e.Control.KeyPress -= udfnHandleKeyPress;
                     e.Control.KeyPress += udfnHandleKeyPress;
                 }
-                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmMismatchQty" ||  grdGrnlist.CurrentCell.OwningColumn.Name == "clmmrp" )
+                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmMismatchQty" ||  grdGrnlist.CurrentCell.OwningColumn.Name == "clmmrp" || grdGrnlist.CurrentCell.OwningColumn.Name == "clmsno")
                 {
                     e.Control.KeyPress += new KeyPressEventHandler(allowonlynumber);
                     return;
@@ -3913,7 +3913,7 @@ namespace ROMS
         {
             try
             {
-                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmMismatchQty" ||  grdGrnlist.CurrentCell.OwningColumn.Name == "clmmrp"  )
+                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmMismatchQty" ||  grdGrnlist.CurrentCell.OwningColumn.Name == "clmmrp"   )
                 {
                     if (!(char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar) || e.KeyChar == '.'))
                     {
@@ -3921,6 +3921,13 @@ namespace ROMS
                     }
                     //only allow one decimal point
                     if ((e.KeyChar == '.') && ((sender as TextBox).Text.IndexOf('.') > -1))
+                    {
+                        e.Handled = true;
+                    }
+                }
+                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmsno")
+                {
+                    if (!(char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar) || e.KeyChar == '.'))
                     {
                         e.Handled = true;
                     }
@@ -4581,20 +4588,20 @@ namespace ROMS
                         grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Value = "0";
                     }
                 }
-                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmExcessQty")
-                {
-                    if (Convert.ToString(grdGrnlist.CurrentRow.Cells["clmExcessQty"].Value) != "" && Convert.ToString(grdGrnlist.CurrentRow.Cells["clmExcessQty"].Value) != "0")
-                    {
-                        int varDecimal = Convert.ToInt32(grdGrnlist.CurrentRow.Cells["clmUTDecimal"].Value);
+                //if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmExcessQty")
+                //{
+                //    if (Convert.ToString(grdGrnlist.CurrentRow.Cells["clmExcessQty"].Value) != "" && Convert.ToString(grdGrnlist.CurrentRow.Cells["clmExcessQty"].Value) != "0")
+                //    {
+                //        int varDecimal = Convert.ToInt32(grdGrnlist.CurrentRow.Cells["clmUTDecimal"].Value);
 
-                        string ExcessQty = objValidation.udfnDecimal(Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value), varDecimal);
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value = ExcessQty;
-                    }
-                    else
-                    {
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value = "0";
-                    }
-                }
+                //        string ExcessQty = objValidation.udfnDecimal(Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value), varDecimal);
+                //        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value = ExcessQty;
+                //    }
+                //    else
+                //    {
+                //        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value = "0";
+                //    }
+                //}
                     //udfnGridaddvalue( sender,value);
                 
                 /*
@@ -4668,51 +4675,52 @@ namespace ROMS
                         }
                         else
                         {
-                            if (Convert.ToString(grdGrnlist.Rows[rowIndex].Cells["clmQtyType"].Value) != "226")
-                            {
-                                MessageBox.Show("Please enter expirydate.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                grdGrnlist.Rows[rowIndex].Cells["clmexpirydate"].Style.BackColor = Color.LightPink;
-                            }
-                            else
-                            {
-                                if(varExpiryDate=="")
-                                { grdGrnlist.Rows[rowIndex].Cells["clmexpirydate"].Style.BackColor = Color.PaleGreen; }
-                            }
+                            //if (Convert.ToString(grdGrnlist.Rows[rowIndex].Cells["clmQtyType"].Value) != "226")
+                            //{
+                            //    MessageBox.Show("Please enter expirydate.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            //    grdGrnlist.Rows[rowIndex].Cells["clmexpirydate"].Style.BackColor = Color.LightPink;
+                            //}
+                            //else
+                            //{
+                            //    if(varExpiryDate=="")
+                            //    { grdGrnlist.Rows[rowIndex].Cells["clmexpirydate"].Style.BackColor = Color.PaleGreen; }
+                            //}
                         }
                     }
                 }
 
-                string QtyType = Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value);
-                if (Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value) == "")
-                {
-                    QtyType = "0";
-                }
+                string QtyType = "0";
+                //string QtyType = Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value);
+                //if (Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value) == "")
+                //{
+                //    QtyType = "0";
+                //}
                 if (varOrderType == 53 && QtyType == "0")
                 {
-                    if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Value) == 0)
-                    {
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].ReadOnly = false;
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Style.BackColor = Color.PaleGreen;
-                    }
-                    else
-                    {
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].ReadOnly = true;
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Style.BackColor = Color.LightGray;
-                    }
+                    //if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Value) == 0)
+                    //{
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].ReadOnly = false;
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Style.BackColor = Color.PaleGreen;
+                    //}
+                    //else
+                    //{
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].ReadOnly = true;
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Style.BackColor = Color.LightGray;
+                    //}
 
 
-                    if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value) == 0)
-                    {
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].ReadOnly = false;
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Style.BackColor = Color.PaleGreen;
-                    }
-                    else
-                    {
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].ReadOnly = true;
-                        grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Style.BackColor = Color.LightGray;
-                    }
+                    //if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmExcessQty"].Value) == 0)
+                    //{
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].ReadOnly = false;
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Style.BackColor = Color.PaleGreen;
+                    //}
+                    //else
+                    //{
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].ReadOnly = true;
+                    //    grdGrnlist.Rows[e.RowIndex].Cells["clmMismatchQty"].Style.BackColor = Color.LightGray;
+                    //}
                 }
-                if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmmrp"].Value) == 0 && Convert.ToInt32(grdGrnlist.Rows[e.RowIndex].Cells["clmMRPflag"].Value) == 1 && Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value) != "226")
+                if (Convert.ToDecimal(grdGrnlist.Rows[e.RowIndex].Cells["clmmrp"].Value) == 0 && Convert.ToInt32(grdGrnlist.Rows[e.RowIndex].Cells["clmMRPflag"].Value) == 1  )
                 {
                     grdGrnlist.Rows[e.RowIndex].Cells["clmmrp"].Style.BackColor = Color.LightPink;
                 }
@@ -4738,45 +4746,94 @@ namespace ROMS
                     if (PR_Shelflife == 1)
                     {
                         varInvoiceExpiryDate = Convert.ToString(grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Value);
-                        if (Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value) != "226")
-                        {
-                            if (grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Value != null && Convert.ToString(grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Value) != "0")
-                            {
-                                DataSet objDSer = new DataSet();
-                                MR_Master objMR_Master = new MR_Master();
-                                objMR_Master.ViewType = 8;
-                                objMR_Master.paraDate = varInvoiceExpiryDate;
-                                SPDataService objdServ = new SPDataService();
-                                objDSer = objdServ.udfnMaster(objMR_Master);
-                                objdServ.CloseConnection();
-                                if (objDSer != null)
-                                {
-                                    if (objDSer.Tables[0].Rows.Count > 0)
-                                    {
-                                        Date = Convert.ToInt32(objDSer.Tables[0].Rows[0]["Date"].ToString());
-                                        if (Date == 0)
-                                        {
-                                            MessageBox.Show("Invalid date!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                            grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.LightPink;
-                                        }
-                                        else
-                                        {
-                                            if (varErrorFormat != 5)
-                                            {
-                                                grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.PaleGreen;
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                            else
-                            {
-                                MessageBox.Show("Please enter expirydate.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.LightPink;
-                            }
-                        }
+                        //if (Convert.ToString(grdGrnlist.Rows[e.RowIndex].Cells["clmQtyType"].Value) != "226")
+                        //{
+                        //    if (grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Value != null && Convert.ToString(grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Value) != "0")
+                        //    {
+                        //        DataSet objDSer = new DataSet();
+                        //        MR_Master objMR_Master = new MR_Master();
+                        //        objMR_Master.ViewType = 8;
+                        //        objMR_Master.paraDate = varInvoiceExpiryDate;
+                        //        SPDataService objdServ = new SPDataService();
+                        //        objDSer = objdServ.udfnMaster(objMR_Master);
+                        //        objdServ.CloseConnection();
+                        //        if (objDSer != null)
+                        //        {
+                        //            if (objDSer.Tables[0].Rows.Count > 0)
+                        //            {
+                        //                Date = Convert.ToInt32(objDSer.Tables[0].Rows[0]["Date"].ToString());
+                        //                if (Date == 0)
+                        //                {
+                        //                    MessageBox.Show("Invalid date!", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        //                    grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.LightPink;
+                        //                }
+                        //                else
+                        //                {
+                        //                    if (varErrorFormat != 5)
+                        //                    {
+                        //                        grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.PaleGreen;
+                        //                    }
+                        //                }
+                        //            }
+                        //        }
+                        //    }
+                        //    else
+                        //    {
+                        //        MessageBox.Show("Please enter expirydate.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        //        grdGrnlist.Rows[rowIndex].Cells["clmInvoiceExpiry"].Style.BackColor = Color.LightPink;
+                        //    }
+                        //}
                     }
                 }
+                if (grdGrnlist.CurrentCell.OwningColumn.Name == "clmsno")
+                { 
+
+                    if (e.RowIndex < 0 || grdGrnlist.Columns[e.ColumnIndex].Name != "clmsno")
+                        return;
+
+                    DataGridViewRow selectedRow = grdGrnlist.Rows[e.RowIndex];
+
+                    if (!int.TryParse(Convert.ToString(selectedRow.Cells["clmsno"].Value),
+                        out int newSno))
+                        return;
+
+                    // Do not allow 0 or negative values
+                    if (newSno <= 0)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
+                    }
+
+                    int totalRows = grdGrnlist.Rows.Cast<DataGridViewRow>()
+                        .Count(r => !r.IsNewRow);
+
+                    // Do not allow S.No. greater than total rows
+                    if (newSno > totalRows)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
+                    }
+
+                    int oldIndex = e.RowIndex;
+                    int newIndex = newSno - 1;
+
+                    if (oldIndex == newIndex)
+                        return;
+
+                    grdGrnlist.Rows.Remove(selectedRow);
+                    grdGrnlist.Rows.Insert(newIndex, selectedRow);
+
+                    // Regenerate S.No.
+                    for (int i = 0; i < grdGrnlist.Rows.Count; i++)
+                    {
+                        if (!grdGrnlist.Rows[i].IsNewRow)
+                            grdGrnlist.Rows[i].Cells["clmsno"].Value = i + 1;
+                    }
+
+                    grdGrnlist.ClearSelection();
+                    grdGrnlist.Rows[newIndex].Selected = true;
+                }
+
             }
             catch (Exception ex)
             {
@@ -4905,7 +4962,7 @@ namespace ROMS
                                 DataGridViewCell cell1 = dataGridView.Rows[rowIndex].Cells["clmexpirydate"];
                                 DataGridViewCell cell2 = dataGridView.Rows[rowIndex].Cells["clmBatchno"];
                                 DataGridViewCell cell3 = dataGridView.Rows[rowIndex].Cells["clmMismatchQty"];
-                                DataGridViewCell cell4 = dataGridView.Rows[rowIndex].Cells["clmExcessQty"];
+                               // DataGridViewCell cell4 = dataGridView.Rows[rowIndex].Cells["clmExcessQty"];
                                 //cell.Style.BackColor = Color.PaleGreen;
                                 //cell.Style.ForeColor = Color.Black;// Set the background color to the default background color
                                 //cell1.Style.BackColor = Color.PaleGreen;
@@ -5085,7 +5142,7 @@ namespace ROMS
                             DataGridViewCell cell1 = dataGridView.Rows[rowIndex].Cells["clmInvoiceExpiry"];
                             DataGridViewCell cell2 = dataGridView.Rows[rowIndex].Cells["clmBatchno"];
                             DataGridViewCell cell3 = dataGridView.Rows[rowIndex].Cells["clmMismatchQty"];
-                            DataGridViewCell cell4 = dataGridView.Rows[rowIndex].Cells["clmExcessQty"];
+                            //DataGridViewCell cell4 = dataGridView.Rows[rowIndex].Cells["clmExcessQty"];
                             // Set the background color to the default background color
                             //cell1.Style.BackColor = Color.PaleGreen;
                             //cell1.Style.ForeColor = Color.Black;

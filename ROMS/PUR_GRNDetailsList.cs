@@ -27,11 +27,14 @@ namespace ROMS
         public string[] varGRNCheckedId;
         public int MenuCode = 0;
         string privilege = "";
+        public string varGRNReprintId = "";
         List<(int MUP_Code, string EditAccess)> SpecialPermissions = new List<(int, string)>();
         public PUR_GRNDetailsList()
         {
             InitializeComponent();
             windowControl.Initialize(tsGRNEntryList, this);
+            grdGRNList.DataError += Grid_DataError;
+            DGV_SearchGrid.DataError += Grid_DataError;
         }
 
         private void TsbNew_Click(object sender, EventArgs e)
@@ -344,6 +347,7 @@ namespace ROMS
                             grdGRNList.Columns["Inv No."].Width = 100;
                             grdGRNList.Columns["Inv Amt"].Width = 120;
                             grdGRNList.Columns["Created By"].Width = 200;
+                            grdGRNList.Columns["Updated By"].Width = 200;
                             grdGRNList.Columns["Frieght Charges"].Width = 120;
                             grdGRNList.Columns["Unloading Charges"].Width = 120;
                             grdGRNList.Columns["Order Type"].Width = 100;
@@ -1164,21 +1168,55 @@ namespace ROMS
                     DGV_SearchGrid.FirstDisplayedScrollingRowIndex = 0;
                     if (e.ColumnIndex > -1 && e.RowIndex > -1 && DGV_SearchGrid.Columns[e.ColumnIndex] is DataGridViewCheckBoxColumn)
                     {
-                        if (e.Value == null || !(bool)e.Value)
+                        bool isChecked = false;
+                        if (e.Value is bool)
+                        {
+                            isChecked = (bool)e.Value;
+                        }
+                        else if (e.Value is CheckState)
+                        {
+                            isChecked = ((CheckState)e.Value) == CheckState.Checked;
+                        }
+                        else if (e.Value != null && e.Value != DBNull.Value)
+                        {
+                            bool parsedValue;
+                            if (bool.TryParse(Convert.ToString(e.Value), out parsedValue))
+                            {
+                                isChecked = parsedValue;
+                            }
+                        }
+                        if (!isChecked)
                         {
                             e.PaintBackground(e.CellBounds, false);
                             e.Handled = true;
                         }
                     }
-                    if (DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex].ValueType.Name != "Boolean" )
+                    DataGridViewCell currentCell = DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex];
+                    bool currentIsBoolean = currentCell is DataGridViewCheckBoxCell
+                        || DGV_SearchGrid.Columns[e.ColumnIndex] is DataGridViewCheckBoxColumn
+                        || (currentCell.ValueType != null && currentCell.ValueType.Name == "Boolean");
+                    if (!currentIsBoolean)
                     {
-                        if (e.ColumnIndex == 2)
+                        if (e.ColumnIndex == 2 && DGV_SearchGrid.Columns.Count > 4)
                         {
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].Value = null;
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4] = new DataGridViewTextBoxCell();
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].Value = "";
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].ReadOnly = true;
-
+                            DataGridViewCell cell4 = DGV_SearchGrid.Rows[e.RowIndex].Cells[4];
+                            bool cell4IsBoolean = cell4 is DataGridViewCheckBoxCell
+                                || DGV_SearchGrid.Columns[4] is DataGridViewCheckBoxColumn
+                                || (cell4.ValueType != null && cell4.ValueType.Name == "Boolean");
+                            if (cell4IsBoolean)
+                            {
+                                if (cell4.Value is string || cell4.Value == DBNull.Value)
+                                {
+                                    cell4.Value = null;
+                                }
+                            }
+                            else
+                            {
+                                cell4.Value = null;
+                                DGV_SearchGrid.Rows[e.RowIndex].Cells[4] = new DataGridViewTextBoxCell();
+                                DGV_SearchGrid.Rows[e.RowIndex].Cells[4].Value = "";
+                                DGV_SearchGrid.Rows[e.RowIndex].Cells[4].ReadOnly = true;
+                            }
                         }
                     }
 
@@ -1235,9 +1273,21 @@ namespace ROMS
                     DGV_SearchGrid.Columns[1].DefaultCellStyle.NullValue = null;
                     DGV_SearchGrid.Columns[2].DefaultCellStyle.NullValue = null;
                     DGV_SearchGrid.Columns[3].DefaultCellStyle.NullValue = null;
-                    for (int i = 5; i < visibleColumns.Count; i++)
+                    for (int i = 4; i < visibleColumns.Count; i++)
                     {
-                        DGV_SearchGrid.Rows[rowIndex].Cells[i].Value = "";
+                        DataGridViewCell cell = DGV_SearchGrid.Rows[rowIndex].Cells[i];
+                        if (DGV_SearchGrid.Columns[i] is DataGridViewCheckBoxColumn || cell is DataGridViewCheckBoxCell || (cell.ValueType != null && cell.ValueType.Name == "Boolean"))
+                        {
+                            cell.Value = null;
+                        }
+                        else if (DGV_SearchGrid.Columns[i] is DataGridViewImageColumn || cell is DataGridViewImageCell || (cell.ValueType != null && cell.ValueType.Name == "Image"))
+                        {
+                            cell.Value = new Bitmap(1, 1);
+                        }
+                        else
+                        {
+                            cell.Value = "";
+                        }
                     }
                     DGV_SearchGrid.Columns["S.No."].ReadOnly = true;
                     DGV_SearchGrid.Columns[0].ReadOnly = true;
@@ -1245,11 +1295,24 @@ namespace ROMS
                     //DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
                     
                     DGV_SearchGrid.Columns[2].ReadOnly = false;
-                    DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
+                    if (DGV_SearchGrid.Columns[2] is DataGridViewImageColumn)
+                    {
+                        DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
+                    }
                     DGV_SearchGrid.Columns[3].ReadOnly = false;
-                    DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
+                    if (DGV_SearchGrid.Columns[3] is DataGridViewImageColumn)
+                    {
+                        DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
+                    }
                     DGV_SearchGrid.Columns[4].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
+                    if (DGV_SearchGrid.Columns[4] is DataGridViewImageColumn)
+                    {
+                        DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
+                    }
+                    else if (DGV_SearchGrid.Columns[4] is DataGridViewCheckBoxColumn)
+                    {
+                        DGV_SearchGrid.Rows[0].Cells[4].Value = null;
+                    }
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = new DataGridViewCheckBoxCell();
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = "";
                 }
@@ -1282,34 +1345,63 @@ namespace ROMS
                     for (int i = 0; i < visibleColumns.Count; i++)
                     {
                         //dgv2.Rows[rowIndex].Cells[i].Value = ""; 
-                        if (dgv2.Rows[rowIndex].Cells[i].ValueType.Name == "Image")
+                        DataGridViewCell headingCell = dgv2.Rows[rowIndex].Cells[i];
+                        string headingTypeName = headingCell.ValueType == null ? "" : headingCell.ValueType.Name;
+                        if (dgv2.Columns[i] is DataGridViewImageColumn || headingCell is DataGridViewImageCell || headingTypeName == "Image")
                         {
                             //dgv2.Rows[rowIndex].Visible = false;
                             BlnSearchImageYN = true;
                             ColIndex = i;
                             //dgv2.Columns[i].DisplayIndex = dgv2.ColumnCount - 1;
-                            dgv2.Rows[rowIndex].Cells[i].Value = new Bitmap(1, 1);
-                            ((DataGridViewImageColumn)dgv2.Columns[i]).DefaultCellStyle.NullValue = null;
+                            headingCell.Value = new Bitmap(1, 1);
+                            if (dgv2.Columns[i] is DataGridViewImageColumn)
+                            {
+                                ((DataGridViewImageColumn)dgv2.Columns[i]).DefaultCellStyle.NullValue = null;
+                            }
                         }
-                        else if (dgv2.Rows[rowIndex].Cells[i].ValueType.Name == "Boolean")
+                        else if (dgv2.Columns[i] is DataGridViewCheckBoxColumn || headingCell is DataGridViewCheckBoxCell || headingTypeName == "Boolean")
                         {
                             BlnSearchImageYN = true;
-                            dgv2.Rows[rowIndex].Cells[i].Value = false;
+                            headingCell.Value = false;
                         }
                         else
                         {
-                            dgv2.Rows[rowIndex].Cells[i].Value = "";
+                            headingCell.Value = "";
                         }
                     }
 
                     //DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
                   
-                    DGV_SearchGrid.Columns[2].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
-                    DGV_SearchGrid.Columns[3].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
-                    DGV_SearchGrid.Columns[4].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
+                    if (DGV_SearchGrid.Columns.Count > 4)
+                    {
+                        DGV_SearchGrid.Columns[2].ReadOnly = true;
+                        if (DGV_SearchGrid.Columns[2] is DataGridViewImageColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
+                        }
+                        else if (DGV_SearchGrid.Columns[2] is DataGridViewCheckBoxColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[2].Value = false;
+                        }
+                        DGV_SearchGrid.Columns[3].ReadOnly = true;
+                        if (DGV_SearchGrid.Columns[3] is DataGridViewImageColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
+                        }
+                        else if (DGV_SearchGrid.Columns[3] is DataGridViewCheckBoxColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[3].Value = false;
+                        }
+                        DGV_SearchGrid.Columns[4].ReadOnly = true;
+                        if (DGV_SearchGrid.Columns[4] is DataGridViewImageColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
+                        }
+                        else if (DGV_SearchGrid.Columns[4] is DataGridViewImageColumn)
+                        {
+                            DGV_SearchGrid.Rows[0].Cells[4].Value = false;
+                        }
+                    }
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = new DataGridViewTextBoxCell();
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = "";
                     //DGV_SearchGrid.Columns["S.No."].ReadOnly = true;
@@ -1422,11 +1514,19 @@ namespace ROMS
                         DGV_SearchGrid.Rows.Add();
                         for (int i = 0; i < visibleColumns.Count; i++)
                         {
-                            if (DGV_SearchGrid.Rows[rowIndex].Cells[i].ValueType.Name == "Image")
+                            DataGridViewCell cell = DGV_SearchGrid.Rows[rowIndex].Cells[i];
+                            if (DGV_SearchGrid.Columns[i] is DataGridViewImageColumn || cell is DataGridViewImageCell || (cell.ValueType != null && cell.ValueType.Name == "Image"))
                             {
-                                DGV_SearchGrid.Rows[rowIndex].Cells[i].Value = new Bitmap(1, 1);
+                                cell.Value = new Bitmap(1, 1);
                             }
-                            else { DGV_SearchGrid.Rows[rowIndex].Cells[i].Value = ""; }
+                            else if (DGV_SearchGrid.Columns[i] is DataGridViewCheckBoxColumn || cell is DataGridViewCheckBoxCell || (cell.ValueType != null && cell.ValueType.Name == "Boolean"))
+                            {
+                                cell.Value = false;
+                            }
+                            else
+                            {
+                                cell.Value = "";
+                            }
                         }
                     }
                 }
@@ -1790,7 +1890,7 @@ namespace ROMS
                     if (Convert.ToString(grdGRNList.Rows[i].Cells["GRN_STSID"].Value) == "17" || Convert.ToString(grdGRNList.Rows[i].Cells["GRN_STSID"].Value) == "44" || Convert.ToString(grdGRNList.Rows[i].Cells["Completed"].Value) == "1")
                     {
                         DataGridViewTextBoxCell Check = new DataGridViewTextBoxCell();
-                        Check.Value = "";
+                        Check.Value = null;
                         grdGRNList.Rows[i].Cells["clmCheck"] = Check;
                         Check.ReadOnly = true;
                         //Check.Style.BackColor = Color.LightGray;
@@ -1844,11 +1944,19 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
-
+        private void Grid_DataError(object sender, DataGridViewDataErrorEventArgs e)
+        {
+            var g = (DataGridView)sender;
+            // put a breakpoint here to see which grid and column is failing
+            System.Diagnostics.Debug.WriteLine(
+                $"{g.Name} col={g.Columns[e.ColumnIndex].Name} row={e.RowIndex}: {e.Exception?.Message}");
+            e.ThrowException = false;
+        }
         private void BtnPrint_Click(object sender, EventArgs e)
         {
             try
             {
+                varGRNReprintId = "";
                 btnPrint.Enabled = false;
                 lblNoRecordsFound.Visible = false;
                 picLoader.Visible = true;
@@ -1874,9 +1982,17 @@ namespace ROMS
                 {
                     varstsid = 0;
                 }
+
+                varGRNReprintId = string.Join(",", grdGRNList.Rows
+                .Cast<DataGridViewRow>()
+                .Where(row => !row.IsNewRow &&
+                Convert.ToBoolean(row.Cells["clmGRNReprint"].Value ?? false))
+                .Select(row => Convert.ToString(row.Cells["GRNID"].Value))
+                .Where(id => !string.IsNullOrEmpty(id)));
+
                 DataSet objDs = new DataSet();
                 SPDataService objdserv = new SPDataService();
-                objDs = objdserv.udfnGrnListLoad(10, Convert.ToInt32(lblSupplierCode.Text), Convert.ToInt32(lblschedleCode.Text), Convert.ToInt32(cmbConcern.SelectedValue), 0, dpFromDate.Text, dpToDate.Text, 0, Convert.ToInt32(cmbstatus.SelectedValue), Convert.ToInt32(cmbOrdertype.SelectedValue), "", "", 0, 0, "0", "","", 0, 0, 0, 0);
+                objDs = objdserv.udfnGrnListLoad(10, Convert.ToInt32(lblSupplierCode.Text), Convert.ToInt32(lblschedleCode.Text), Convert.ToInt32(cmbConcern.SelectedValue), 0, dpFromDate.Text, dpToDate.Text, 0, Convert.ToInt32(cmbstatus.SelectedValue), Convert.ToInt32(cmbOrdertype.SelectedValue), "", "", 0, 0, varGRNReprintId, "","", 0, 0, 0, 0);
                 objdserv.CloseConnection();
                 if (objDs != null) { if (objDs.Tables.Count > 0) { if (objDs.Tables[0].Rows.Count > 0) { varPrint = 1; } } }
                 if (varPrint == 1)
@@ -1899,6 +2015,7 @@ namespace ROMS
                     objBillreport.SetParameterValue("paraSupplierName", Convert.ToString(varSupplier));
                     objBillreport.SetParameterValue("paraOrderTypeName", Convert.ToString(cmbOrdertype.Text));
                     objBillreport.SetParameterValue("paraCompanyName", Convert.ToString(cmbConcern.Text));
+                    objBillreport.SetParameterValue("paraGRNIds", varGRNReprintId);
                     objBillreport.SetParameterValue("paraOrdertype", varOrdertType);
                     objBillreport.SetParameterValue("paraStatus", varstsid);
                     objBillreport.SetParameterValue("paraIPAddress", MainForm.pbIpAddress);

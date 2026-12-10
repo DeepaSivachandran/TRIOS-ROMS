@@ -4007,7 +4007,7 @@ namespace ROMS
         {
             try
             {
-                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmMRP" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmGrnMrp")
+                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmMRP" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmGrnMrp" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
                 {
                     e.Control.KeyPress += new KeyPressEventHandler(allowonlynumber);
                     return;
@@ -4084,6 +4084,13 @@ namespace ROMS
                             {
                                 e.Handled = true;
                             }
+                        }
+                    }
+                    if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
+                    {
+                        if (!(char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar) || e.KeyChar == '.'))
+                        {
+                            e.Handled = true;
                         }
                     }
                 }
@@ -6365,7 +6372,55 @@ namespace ROMS
                     if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmPicode")
                     {
                         udfnConvertProductDetails(sender, e);
+                    }  
+                }
+                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
+                {
+
+                    if (e.RowIndex < 0 || grdSupplierList.Columns[e.ColumnIndex].Name != "clmsno")
+                        return;
+
+                    DataGridViewRow selectedRow = grdSupplierList.Rows[e.RowIndex];
+
+                    if (!int.TryParse(Convert.ToString(selectedRow.Cells["clmsno"].Value),
+                        out int newSno))
+                        return;
+
+                    // Do not allow 0 or negative values
+                    if (newSno <= 0)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
                     }
+
+                    int totalRows = grdSupplierList.Rows.Cast<DataGridViewRow>()
+                        .Count(r => !r.IsNewRow);
+
+                    // Do not allow S.No. greater than total rows
+                    if (newSno > totalRows)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
+                    }
+
+                    int oldIndex = e.RowIndex;
+                    int newIndex = newSno - 1;
+
+                    if (oldIndex == newIndex)
+                        return;
+
+                    grdSupplierList.Rows.Remove(selectedRow);
+                    grdSupplierList.Rows.Insert(newIndex, selectedRow);
+
+                    // Regenerate S.No.
+                    for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+                    {
+                        if (!grdSupplierList.Rows[i].IsNewRow)
+                            grdSupplierList.Rows[i].Cells["clmsno"].Value = i + 1;
+                    }
+
+                    grdSupplierList.ClearSelection();
+                    grdSupplierList.Rows[newIndex].Selected = true;
                 }
             }
             catch (Exception ex)
@@ -8411,6 +8466,7 @@ namespace ROMS
                 objPurchaseentry.Columns.Add("PURPR_MismatchQty", typeof(decimal));
                 objPurchaseentry.Columns.Add("PURPR_InwardDate", typeof(string));
                 objPurchaseentry.Columns.Add("PURPR_ReturnType", typeof(int));
+                objPurchaseentry.Columns.Add("PURPR_SNo", typeof(int));
 
                 objPurchaseProdValidation.TableName = "TRN_Products";
                 objPurchaseProdValidation.Columns.Add("GRNPR_SNO", typeof(int));
@@ -8700,7 +8756,7 @@ namespace ROMS
                                 Convert.ToInt32(grdSupplierList.Rows[i].Cells["UTID"].Value), varGrnMRP, varMRP, Convert.ToString(varTempExpiryDate)
                                 , InvBatchno,slid,rkid, HSNid, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ProShelflife, varShelfPer , 0, POno, BatchEnable, batchGeneration , Shelflifevalue,shelflifeFlag, Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmTransId"].Value)
                                 , varTotQty,varGRNQty  , varDCQty, varPURPRID, varProductId,0, 0, 0, 0, 0, 0, 0,MRPFlag, RMFlag, varConvertProduct, varProMRP,
-                                Convert.ToString(varProductExpiryDate),  ProBatchNo, varCondition,  varMismatchQty, varInwardDate, varReasonID); 
+                                Convert.ToString(varProductExpiryDate),  ProBatchNo, varCondition,  varMismatchQty, varInwardDate, varReasonID, sno); 
 
                                 objPurchaseProdValidation.Rows.Add(sno, Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmProid"].Value), varMismatchQty, varCondition, varProMRP, Convert.ToString(varProductExpiryDate), slid, rkid, varMRP, Convert.ToString(varTempExpiryDate), varReasonID, ProBatchNo, InvBatchno);
                             }
