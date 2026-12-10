@@ -816,6 +816,7 @@ namespace ROMS
                                 grdInwardList.Columns["Purchase Status"].Visible = false;
                                 grdInwardList.Columns["Overall Full Status"].Visible = false;
                                 grdInwardList.Columns["Goods Inward Full Status"].Visible = false;
+                                grdInwardList.Columns["StickerFlag"].Visible = false;
                             }
                             else
                             {

@@ -1,4 +1,5 @@
-﻿using ROMS.Model;
+﻿using Newtonsoft.Json.Linq;
+using ROMS.Model;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -1062,6 +1063,7 @@ namespace ROMS
                                     Convert.ToString(objDs.Tables[1].Rows[i]["PURPR_Parent_PURPRID"]));
 
                                     dtRefresh.Rows.Add(Convert.ToInt16(objDs.Tables[1].Rows[i]["PRID"]), Convert.ToInt16(objDs.Tables[1].Rows[i]["PURPR_HSNID"]) );
+                                    grdSupplierList.Rows[i].Cells["clmRemove"].Value = new System.Drawing.Bitmap(1, 1);
 
                                     grdSupplierList.Columns["clmProTname"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
                                     //grdSupplierList.Columns["clmAddPro"].Visible = false;
@@ -5498,6 +5500,7 @@ namespace ROMS
                     objDServ.CloseConnection();
                     MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
+                    pbConvertSaveFlag = 0;
                 }
                 SPDataService objspdservice = new SPDataService();
                 result = objspdservice.udfnSetPurchaseEntryApproval(objTRN_PurchaseEntryApproval);
@@ -5505,6 +5508,7 @@ namespace ROMS
                 string[] varvalue = result.Split('~');
                 if (varvalue[0] == "3")
                 {
+                    MessageBox.Show(varvalue[1], "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     grdSupplierList.Rows.Clear();
                     grdPODetails.Rows.Clear();
                     grdReurnDC.Rows.Clear();
@@ -7835,6 +7839,8 @@ namespace ROMS
                 {
                     btnConvert.Enabled = false;
                     btnApprove.Enabled = true;
+                    grdPurchaseList.Columns["clmRecqty"].ReadOnly = true;
+                    grdPurchaseList.Columns["clmRecqty"].DefaultCellStyle.BackColor = Color.LightGray;
                 }
             }
             catch (Exception ex)
@@ -7991,6 +7997,8 @@ namespace ROMS
                     if (varShelflifeFlag == "0")
                     {
                         cellShelfLife.Value = "";
+                        cellExpiryDate.Value = "";
+                        cellProExpiryDate.Value = "";
                         cellExpiryDate.Style.BackColor = Color.LightGray;
                         cellExpiryDate.ReadOnly = true;
                         cellProExpiryDate.Style.BackColor = Color.LightGray;

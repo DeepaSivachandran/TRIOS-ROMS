@@ -4632,6 +4632,7 @@
             this.clmProCategoryID.HeaderText = "Pro Category ID";
             this.clmProCategoryID.Name = "clmProCategoryID";
             this.clmProCategoryID.ReadOnly = true;
+            this.clmProCategoryID.Visible = false;
             // 
             // CP_Purchase
             // 

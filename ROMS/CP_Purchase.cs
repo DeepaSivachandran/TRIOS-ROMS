@@ -5878,7 +5878,7 @@ namespace ROMS
                                         cell.Style.ForeColor = Color.Black;
                                     }
                                 }
-                                if (Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmConditionID"].Value) == "281" || Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmReasonID"].Value) == "284")
+                                if (Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmConditionID"].Value) == "281" || Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmReasonID"].Value) == "284" || varPrInvFlag == "1")
                                 {
                                     DataGridViewCell cellInvBatch = dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmBatchno"];
                                     DataGridViewCell cellProBatch = dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmProductBatchNo"];

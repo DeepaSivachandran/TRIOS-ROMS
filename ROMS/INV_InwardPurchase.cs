@@ -114,10 +114,10 @@ namespace ROMS
                     }
                     if (Convert.ToString(grdInward.Rows[row.Index].Cells["clmPEAConvertFlag"].Value) == "1")
                     {
-                        grdInward.Rows[row.Index].Cells[0].Value = null;
-                        grdInward.Rows[row.Index].Cells[0] = new DataGridViewTextBoxCell();
-                        grdInward.Rows[row.Index].Cells[0].Value = "";
-                        grdInward.Rows[row.Index].Cells[0].ReadOnly = true;
+                        //grdInward.Rows[row.Index].Cells[0].Value = null;
+                        //grdInward.Rows[row.Index].Cells[0] = new DataGridViewTextBoxCell();
+                        //grdInward.Rows[row.Index].Cells[0].Value = "";
+                        //grdInward.Rows[row.Index].Cells[0].ReadOnly = true;
 
                         grdInward.Rows[row.Index].Cells["clmStatus"] = new DataGridViewTextBoxCell();
                         grdInward.Rows[row.Index].Cells["clmStatus"].Value = "";
@@ -417,6 +417,7 @@ namespace ROMS
                     {
                         grdInward.Rows[i].Cells["clmCheck"].Value = true;
                         dtInwardPurchase.Rows[i]["Column1"] = true;
+                        grdInward.Rows[i].Cells["clmCheck"].Style.ForeColor = Color.White;
                     }
                 }
             }
@@ -436,7 +437,8 @@ namespace ROMS
                     if (Convert.ToString(grdInward.Rows[i].Cells["clmConvertType"].Value) == "1")
                     {
                         grdInward.Rows[i].Cells["clmCheck"].Value = false;
-                        dtInwardPurchase.Rows[i]["Column1"] = false;
+                        dtInwardPurchase.Rows[i]["Column1"] = false; 
+                        grdInward.Rows[i].Cells["clmCheck"].Style.ForeColor = Color.White;
                     }
                 }
             }
@@ -3513,10 +3515,44 @@ namespace ROMS
                                         if(Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value) == 82)
                                         {
                                             grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true;
+                                            grdInward.Rows[i].Cells["clmReceivedQty"].ReadOnly = true;
+                                            grdInward.Rows[i].Cells["clmShopQty"].ReadOnly = true;
+                                            grdInward.Rows[i].Cells["clmShopQty"].Style.BackColor = Color.LightGray;
+                                            grdInward.Rows[i].Cells["clmReceivedQty"].Style.BackColor = Color.LightGray;
+                                            ((DataGridViewImageCell)grdInward.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
                                         }
-                                        if (Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 62)
+                                        //if (Convert.ToInt32(objDs.Tables[0].Rows[i]["PurAppStsID"]) == 62)
+                                        //{
+                                        //    grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true; 
+                                            
+                                        //}
+                                        if (Convert.ToString(grdInward.Rows[i].Cells["clmConvertType"].Value) == "0")
                                         {
-                                            grdInward.Rows[i].Cells["clmStatus"].ReadOnly = true;
+                                            ((DataGridViewImageCell)grdInward.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
+                                        }
+                                        DataGridView dataGridView2 = grdInward;
+                                        DataGridViewCell cellProExpiry = dataGridView2.Rows[i].Cells["clmExpiryDate"];
+                                        DataGridViewCell cellInvExpiry = dataGridView2.Rows[i].Cells["clmInvoiceExpiryDate"];
+                                        //Batch No 
+                                        DataGridViewCell cellProBatchNo = dataGridView2.Rows[i].Cells["clmBatchNo"];
+                                        DataGridViewCell cellInvBatchNo = dataGridView2.Rows[i].Cells["clmInvoiceBatchNo"];
+                                        if (Convert.ToString(grdInward.Rows[i].Cells["clmShelfStatus"].Value) == "1"  && Convert.ToInt32(grdInward.Rows[i].Cells["clmStatus"].Value) != 82)
+                                        {
+                                            cellProExpiry.Style.BackColor = Color.PaleGreen;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = false;
+                                            cellInvExpiry.Style.BackColor = Color.PaleGreen;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = false;
+                                        }
+                                        else
+                                        {
+                                            cellProExpiry.Style.BackColor = Color.LightGray;
+                                            cellProExpiry.Style.ForeColor = Color.Black;
+                                            cellProExpiry.ReadOnly = true;
+                                            cellInvExpiry.Style.BackColor = Color.LightGray;
+                                            cellInvExpiry.Style.ForeColor = Color.Black;
+                                            cellInvExpiry.ReadOnly = true;
                                         }
 
                                     }
@@ -3674,6 +3710,7 @@ namespace ROMS
                                             } 
                                         }
                                     }
+                                    
                                 }
                                 grdInward.Columns["clmMRP"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                                 grdInward.Columns["clmQty"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -3686,7 +3723,8 @@ namespace ROMS
                                     grdInward.Columns["clmReason"].Visible = false;
                                     grdInward.Columns["clmPendingQty"].Visible = false;
                                     //grdInward.Columns["clmQty"].Visible = false;
-                                    grdInward.Columns["clmConvert"].Visible = false;
+                                    //grdInward.Columns["clmConvert"].Visible = false;
+
                                     grdInward.Columns["clmRemove"].Visible = false;
                                     //grdInward.Columns["clmStatus"].Visible = false;
                                     if (objDs.Tables[4].Rows.Count != 0)
@@ -3980,10 +4018,10 @@ namespace ROMS
                     grdInward.Columns["clmMRP"].ReadOnly = true;
                     grdInward.Columns["clmInvoiceMRP"].DefaultCellStyle.BackColor = Color.LightGray;
                     grdInward.Columns["clmInvoiceMRP"].ReadOnly = true;
-                    grdInward.Columns["clmExpiryDate"].DefaultCellStyle.BackColor = Color.LightGray;
-                    grdInward.Columns["clmExpiryDate"].ReadOnly = true;
-                    grdInward.Columns["clmInvoiceExpiryDate"].DefaultCellStyle.BackColor = Color.LightGray;
-                    grdInward.Columns["clmInvoiceExpiryDate"].ReadOnly = true;
+                    //grdInward.Columns["clmExpiryDate"].DefaultCellStyle.BackColor = Color.LightGray;
+                    //grdInward.Columns["clmExpiryDate"].ReadOnly = true;
+                    //grdInward.Columns["clmInvoiceExpiryDate"].DefaultCellStyle.BackColor = Color.LightGray;
+                    //grdInward.Columns["clmInvoiceExpiryDate"].ReadOnly = true;
                     grdInward.Columns["clmBatchNo"].DefaultCellStyle.BackColor = Color.LightGray;
                     grdInward.Columns["clmBatchNo"].ReadOnly = true;
                     grdInward.Columns["clmInvoiceBatchNo"].DefaultCellStyle.BackColor = Color.LightGray;

@@ -1357,18 +1357,21 @@
             this.clmPurAppErrCount.HeaderText = "PurAppErrCount";
             this.clmPurAppErrCount.Name = "clmPurAppErrCount";
             this.clmPurAppErrCount.ReadOnly = true;
+            this.clmPurAppErrCount.Visible = false;
             // 
             // clmPEAConvertFlag
             // 
             this.clmPEAConvertFlag.HeaderText = "PEAConvertFlag";
             this.clmPEAConvertFlag.Name = "clmPEAConvertFlag";
             this.clmPEAConvertFlag.ReadOnly = true;
+            this.clmPEAConvertFlag.Visible = false;
             // 
             // clmParentID
             // 
             this.clmParentID.HeaderText = "ParentID";
             this.clmParentID.Name = "clmParentID";
             this.clmParentID.ReadOnly = true;
+            this.clmParentID.Visible = false;
             // 
             // clmStatus
             // 

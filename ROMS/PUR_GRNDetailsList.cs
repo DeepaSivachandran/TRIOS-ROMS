@@ -1146,10 +1146,10 @@ namespace ROMS
             {
                 if (lblNoRecordsFound.Visible == false)
                 {
-                    
+
                     if (e.RowIndex < 0 || e.ColumnIndex < 0)        /*If a header cell*/
                         return;
-                    if (!(e.ColumnIndex == 0))   /*If not our desired columns*/ //return;
+                    if (!(e.ColumnIndex == 0) || e.ColumnIndex == 1)   /*If not our desired columns*/ //return;
                         if (Convert.ToString(e.Value) == "" || e.Value == DBNull.Value)  /*If value is null*/
                         {
                             e.Paint(e.CellBounds, DataGridViewPaintParts.All
@@ -1170,21 +1170,25 @@ namespace ROMS
                             e.Handled = true;
                         }
                     }
-                    if (DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex].ValueType.Name != "Boolean" )
+                    if (DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex].ValueType.Name != "Boolean")
                     {
-                        if (e.ColumnIndex == 1)
+                        if (e.ColumnIndex == 2)
                         {
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[3].Value = null;
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[3] = new DataGridViewTextBoxCell();
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[3].Value = "";
-                            DGV_SearchGrid.Rows[e.RowIndex].Cells[3].ReadOnly = true;
+                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].Value = null;
+                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4] = new DataGridViewTextBoxCell();
+                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].Value = "";
+                            DGV_SearchGrid.Rows[e.RowIndex].Cells[4].ReadOnly = true;
 
                         }
                     }
 
                 }
             }
-            catch (Exception ex) { objError = new DataError(); objError.WriteFile(ex); }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
         }
         private void DGV_SearchGrid_ColumnWidthChanged(object sender, DataGridViewColumnEventArgs e)
         {
@@ -1233,19 +1237,21 @@ namespace ROMS
                     DGV_SearchGrid.Columns[1].DefaultCellStyle.NullValue = null;
                     DGV_SearchGrid.Columns[2].DefaultCellStyle.NullValue = null;
                     DGV_SearchGrid.Columns[3].DefaultCellStyle.NullValue = null;
-                    for (int i = 4; i < visibleColumns.Count; i++)
+                    for (int i = 5; i < visibleColumns.Count; i++)
                     {
                         DGV_SearchGrid.Rows[rowIndex].Cells[i].Value = "";
                     }
                     DGV_SearchGrid.Columns["S.No."].ReadOnly = true;
                     DGV_SearchGrid.Columns[0].ReadOnly = true;
-                    //DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
                     DGV_SearchGrid.Columns[1].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[1].Value = new Bitmap(1, 1);
+                    //DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
+                    
                     DGV_SearchGrid.Columns[2].ReadOnly = false;
                     DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
                     DGV_SearchGrid.Columns[3].ReadOnly = false;
                     DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
+                    DGV_SearchGrid.Columns[4].ReadOnly = true;
+                    DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = new DataGridViewCheckBoxCell();
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = "";
                 }
@@ -1299,12 +1305,13 @@ namespace ROMS
                     }
 
                     //DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
-                    DGV_SearchGrid.Columns[1].ReadOnly = true;
-                    DGV_SearchGrid.Rows[0].Cells[1].Value = new Bitmap(1, 1);
+                  
                     DGV_SearchGrid.Columns[2].ReadOnly = true;
                     DGV_SearchGrid.Rows[0].Cells[2].Value = new Bitmap(1, 1);
                     DGV_SearchGrid.Columns[3].ReadOnly = true;
                     DGV_SearchGrid.Rows[0].Cells[3].Value = new Bitmap(1, 1);
+                    DGV_SearchGrid.Columns[4].ReadOnly = true;
+                    DGV_SearchGrid.Rows[0].Cells[4].Value = new Bitmap(1, 1);
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = new DataGridViewTextBoxCell();
                     //DGV_SearchGrid.Rows[0].Cells[2].Value = "";
                     //DGV_SearchGrid.Columns["S.No."].ReadOnly = true;
@@ -1320,7 +1327,7 @@ namespace ROMS
             {
                 if (lblNoRecordsFound.Visible == false)
                 {
-                    int i = e.ColumnIndex + 2;
+                    int i = e.ColumnIndex + 3;
                     if (e.ColumnIndex == 0)
                     {
                         i = e.ColumnIndex;
@@ -1413,7 +1420,7 @@ namespace ROMS
                     int I = DGV_SearchGrid.Rows.Count - 1;
                     if (I == 0)
                     {
-                        int rowIndex = 1;
+                        int rowIndex = 2;
                         DGV_SearchGrid.Rows.Add();
                         for (int i = 0; i < visibleColumns.Count; i++)
                         {
