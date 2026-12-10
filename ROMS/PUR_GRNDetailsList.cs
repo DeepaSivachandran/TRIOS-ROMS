@@ -1146,7 +1146,7 @@ namespace ROMS
             {
                 if (lblNoRecordsFound.Visible == false)
                 {
-
+                    
                     if (e.RowIndex < 0 || e.ColumnIndex < 0)        /*If a header cell*/
                         return;
                     if (!(e.ColumnIndex == 0) || e.ColumnIndex == 1)   /*If not our desired columns*/ //return;
@@ -1170,7 +1170,7 @@ namespace ROMS
                             e.Handled = true;
                         }
                     }
-                    if (DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex].ValueType.Name != "Boolean")
+                    if (DGV_SearchGrid.Rows[e.RowIndex].Cells[e.ColumnIndex].ValueType.Name != "Boolean" )
                     {
                         if (e.ColumnIndex == 2)
                         {
@@ -1184,11 +1184,9 @@ namespace ROMS
 
                 }
             }
-            catch (Exception ex)
-            {
-                objError = new DataError();
-                objError.WriteFile(ex);
-            }
+            catch (Exception ex) 
+            { objError = new DataError(); 
+                objError.WriteFile(ex); }
         }
         private void DGV_SearchGrid_ColumnWidthChanged(object sender, DataGridViewColumnEventArgs e)
         {
