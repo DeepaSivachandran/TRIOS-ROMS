@@ -124,7 +124,7 @@ namespace ROMS
                 }
                 if (Convert.ToInt32(cmbRateType.SelectedValue)!=0)
                 {
-                    varRateTypeName = Convert.ToString(cmbRateType.SelectedValue);
+                    varRateTypeName = Convert.ToString(cmbRateType.Text);
                 }
                 btnListPrint.Enabled = false;
                 lblConcern.Focus();
