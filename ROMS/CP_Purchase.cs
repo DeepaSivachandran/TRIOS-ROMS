@@ -92,22 +92,22 @@ namespace ROMS
             _recoveryTimer.Interval = 5000; // Every 5 seconds
             _recoveryTimer.Tick += RecoveryTimer_Tick;
 
-            this.Shown += PurchaseEntryForm_Shown;
+            //this.Shown += PurchaseEntryForm_Shown;
         }
         private void CmbType_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
             {
-                string json = PurchaseRecoveryStore.Load(_recoveryKey); 
-                var snapshot =
-                            JsonConvert.DeserializeObject<PurchaseRecoverySnapshot>(
-                                json);
+                //string json = PurchaseRecoveryStore.Load(_recoveryKey); 
+                //var snapshot =
+                //            JsonConvert.DeserializeObject<PurchaseRecoverySnapshot>(
+                //                json);
                  
                 errPurchaseentry.Clear();
                 DGV_FilterProduct.Visible = false;
                 txtProductName.Text = ""; 
                 udfnrowclear();
-                if (pbPurchaseno == "0" && snapshot == null)
+                if (pbPurchaseno == "0")
                 {
                     grdSupplierList.Enabled = true;
                     btnViewDataView.Visible = true;
@@ -2176,7 +2176,7 @@ namespace ROMS
                                     {
                                         ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
                                     }
-                                    if (PbApprovalStsid == 70) // approval incomplete then allow to edit allow error column
+                                    if (PbApprovalStsid == 70) // approval incomplete then allow to edit  error column
                                     {
                                         if (Convert.ToInt16(objDs.Tables[1].Rows[i]["BatchNoErr"]) == 1)
                                         {
@@ -4008,7 +4008,7 @@ namespace ROMS
         {
             try
             {
-                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmMRP" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmGrnMrp")
+                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmMRP" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmGrnMrp" || grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
                 {
                     e.Control.KeyPress += new KeyPressEventHandler(allowonlynumber);
                     return;
@@ -4085,6 +4085,13 @@ namespace ROMS
                             {
                                 e.Handled = true;
                             }
+                        }
+                    }
+                    if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
+                    {
+                        if (!(char.IsDigit(e.KeyChar) || char.IsControl(e.KeyChar) || e.KeyChar == '.'))
+                        {
+                            e.Handled = true;
                         }
                     }
                 }
@@ -5879,7 +5886,7 @@ namespace ROMS
                                         cell.Style.ForeColor = Color.Black;
                                     }
                                 }
-                                if (Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmConditionID"].Value) == "281" || Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmReasonID"].Value) == "284")
+                                if (Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmConditionID"].Value) == "281" || Convert.ToString(dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmReasonID"].Value) == "284" || varPrInvFlag == "1")
                                 {
                                     DataGridViewCell cellInvBatch = dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmBatchno"];
                                     DataGridViewCell cellProBatch = dataGridView.Rows[dataGridView.Rows.Count - 1].Cells["clmProductBatchNo"];
@@ -6366,7 +6373,55 @@ namespace ROMS
                     if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmPicode")
                     {
                         udfnConvertProductDetails(sender, e);
+                    }  
+                }
+                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
+                {
+
+                    if (e.RowIndex < 0 || grdSupplierList.Columns[e.ColumnIndex].Name != "clmsno")
+                        return;
+
+                    DataGridViewRow selectedRow = grdSupplierList.Rows[e.RowIndex];
+
+                    if (!int.TryParse(Convert.ToString(selectedRow.Cells["clmsno"].Value),
+                        out int newSno))
+                        return;
+
+                    // Do not allow 0 or negative values
+                    if (newSno <= 0)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
                     }
+
+                    int totalRows = grdSupplierList.Rows.Cast<DataGridViewRow>()
+                        .Count(r => !r.IsNewRow);
+
+                    // Do not allow S.No. greater than total rows
+                    if (newSno > totalRows)
+                    {
+                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
+                        return;
+                    }
+
+                    int oldIndex = e.RowIndex;
+                    int newIndex = newSno - 1;
+
+                    if (oldIndex == newIndex)
+                        return;
+
+                    grdSupplierList.Rows.Remove(selectedRow);
+                    grdSupplierList.Rows.Insert(newIndex, selectedRow);
+
+                    // Regenerate S.No.
+                    for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+                    {
+                        if (!grdSupplierList.Rows[i].IsNewRow)
+                            grdSupplierList.Rows[i].Cells["clmsno"].Value = i + 1;
+                    }
+
+                    grdSupplierList.ClearSelection();
+                    grdSupplierList.Rows[newIndex].Selected = true;
                 }
             }
             catch (Exception ex)
@@ -7748,8 +7803,7 @@ namespace ROMS
                                         if (varTabFlag == 1)
                                         {
                                             tbDetails.SelectedIndex = 1;
-                                        }
-
+                                        } 
                                     }
                                     else if (varConvertFlag == 1)
                                     {
@@ -7876,7 +7930,7 @@ namespace ROMS
                             Convert.ToString(objDs.Tables[0].Rows[i]["PURPR_SLID"]), Convert.ToString(objDs.Tables[0].Rows[i]["PURPR_RKID"]), Convert.ToInt32(objDs.Tables[0].Rows[i]["PURPRID"]), Convert.ToString(objDs.Tables[0].Rows[i]["MST_DisplayText"]),
                             Convert.ToString(objDs.Tables[0].Rows[i]["DC Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Inv Flag"]),
                             Convert.ToString(objDs.Tables[0].Rows[i]["Costing"]), Convert.ToString(objDs.Tables[0].Rows[i]["GRN ProType"]),
-                            Convert.ToString(objDs.Tables[0].Rows[i]["ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["Remaining Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Converted ProductID"]));
+                            Convert.ToString(objDs.Tables[0].Rows[i]["ConvertFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["Remaining Qty"]), Convert.ToString(objDs.Tables[0].Rows[i]["Converted ProductID"]),Convert.ToInt16(objDs.Tables[0].Rows[i]["CategoryId"]));
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmGRNProType"].Value) == "202")// purchase against dc --for first time load dc quantity in billed qty
                             {
                                 if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmInvQty"].Value) == "0" || Convert.ToString(grdPurchaseList.Rows[i].Cells["clmInvQty"].Value) == "")
@@ -8018,10 +8072,29 @@ namespace ROMS
                                 grdPurchaseList.Rows[i].Cells["clmInvQty"].Style.BackColor = Color.PaleGreen;
                                 grdPurchaseList.Rows[i].Cells["clmDiscPer"].Style.BackColor = Color.PaleGreen;
                                 grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.BackColor = Color.PaleGreen;
-                            } 
+                            }
+                            int categoryID = 0;
+                            categoryID = Convert.ToInt16(objDs.Tables[0].Rows[i]["CategoryId"]);
+                            if (categoryID == 15)
+                            {
+                                grdPurchaseList.Rows[i].Cells["clmFreeqty"].ReadOnly = true;
+                                //grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].ReadOnly = true;
+                                grdPurchaseList.Rows[i].Cells["clmDiscAmt"].ReadOnly = true;
+                                grdPurchaseList.Rows[i].Cells["clmDiscPer"].ReadOnly = true; 
+                                grdPurchaseList.Rows[i].Cells["clmFreeqty"].Style.BackColor = Color.LightGray;
+                                //grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.LightGray;
+                                grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Style.BackColor = Color.LightGray;
+                                grdPurchaseList.Rows[i].Cells["clmDiscPer"].Style.BackColor = Color.LightGray;
+
+                                if (PbSTS == "49")
+                                {
+                                    grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value = "100";
+                                }
+                            }
                         }
                         grdPurchaseList.Columns["clmProductName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
                         lblTpro.Text = Convert.ToString(grdPurchaseList.RowCount) + " / " + Convert.ToString(varInvQty);
+                         
                     }
                     if (pbSupplierTin != pbConcernTin)  //Supplier type IGST
                     {
@@ -8045,6 +8118,7 @@ namespace ROMS
                         grdPurchaseList.Columns["clmIGST"].Visible = false;
                         grdPurchaseList.Columns["clmIGSTamt"].Visible = false;
                     }
+                    
                 }
             }
             catch (Exception ex)
@@ -8123,9 +8197,14 @@ namespace ROMS
                             pbConditionIDs = Convert.ToString(grdPurchaseList.Rows[i].Cells["clmGRNProType"].Value);
                             var idSet = new HashSet<string>(pbConditionIDs.Split(',').Select(id => id.Trim()));
                             decimal varQty = 0, varFreeQuantity = 0, varRecqty = 0, varDiffQty = 0, varInvqty = 0, varFlag = 0, varDCQty = 0, varerrFlag = 0;
-                            int varProductType = 0,varConvertProductID=0;
+                            int varProductType = 0,varConvertProductID=0,varProCategoryId=0;
                             decimal varPurchaseRate = 0, varDiscAmt = 0; decimal varPOqty = 0, varCosting = 0, varDiscountValue = 0;
                             decimal varSGSTPer = 0, varCGSTPer = 0, varIGSTPer = 0, varSGSTAmt = 0, varCGSTAmt = 0, varIGSTAmt = 0;
+
+
+                            if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmProCategoryID"].Value) != "")
+                            { varProCategoryId = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmProCategoryID"].Value); }
+
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value) != "")
                             { varRecqty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmRecqty"].Value); }
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmFreeqty"].Value) != "")
@@ -8162,6 +8241,7 @@ namespace ROMS
                             { varCGSTAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmCGSTamt"].Value); }
                             if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmIGSTamt"].Value) != "")
                             { varIGSTAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmIGSTamt"].Value); }
+
                             if (rbDiscountAfter.Checked == true)
                             {
                                 if (Convert.ToString(grdPurchaseList.Rows[i].Cells["clmDiscountValue"].Value) != "")
@@ -8172,7 +8252,7 @@ namespace ROMS
                             {
                                 if (!idSet.Contains("281") && varConvertProductID==0)  //Parent item and condition should be pro not received
                                 {
-                                    if (varPurchaseRate == 0)
+                                    if (varPurchaseRate == 0 && varProCategoryId!=15) //free category pro bill rate is 0
                                     {
                                         varcount++; varcount1++;
                                         grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Style.BackColor = Color.LightPink;
@@ -8405,6 +8485,7 @@ namespace ROMS
                 objPurchaseentry.Columns.Add("PURPR_MismatchQty", typeof(decimal));
                 objPurchaseentry.Columns.Add("PURPR_InwardDate", typeof(string));
                 objPurchaseentry.Columns.Add("PURPR_ReturnType", typeof(int));
+                objPurchaseentry.Columns.Add("PURPR_SNo", typeof(int));
 
                 objPurchaseProdValidation.TableName = "TRN_Products";
                 objPurchaseProdValidation.Columns.Add("GRNPR_SNO", typeof(int));
@@ -8694,7 +8775,7 @@ namespace ROMS
                                 Convert.ToInt32(grdSupplierList.Rows[i].Cells["UTID"].Value), varGrnMRP, varMRP, Convert.ToString(varTempExpiryDate)
                                 , InvBatchno,slid,rkid, HSNid, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, ProShelflife, varShelfPer , 0, POno, BatchEnable, batchGeneration , Shelflifevalue,shelflifeFlag, Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmTransId"].Value)
                                 , varTotQty,varGRNQty  , varDCQty, varPURPRID, varProductId,0, 0, 0, 0, 0, 0, 0,MRPFlag, RMFlag, varConvertProduct, varProMRP,
-                                Convert.ToString(varProductExpiryDate),  ProBatchNo, varCondition,  varMismatchQty, varInwardDate, varReasonID); 
+                                Convert.ToString(varProductExpiryDate),  ProBatchNo, varCondition,  varMismatchQty, varInwardDate, varReasonID, sno); 
 
                                 objPurchaseProdValidation.Rows.Add(sno, Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmProid"].Value), varMismatchQty, varCondition, varProMRP, Convert.ToString(varProductExpiryDate), slid, rkid, varMRP, Convert.ToString(varTempExpiryDate), varReasonID, ProBatchNo, InvBatchno);
                             }
@@ -8997,7 +9078,7 @@ namespace ROMS
                 var varTaxValue = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("Tax Value")).ToString();
                 var varIGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("IGST")).ToString();
                 var varCGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("CGST")).ToString();
-                var varSGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("CGST")).ToString();
+                var varSGST = dtTaxTable.AsEnumerable().Sum(x => x.Field<decimal>("SGST")).ToString();
 
                 dtTaxTable.Rows.Add("Total", Convert.ToDecimal(varTaxableValue), Convert.ToDecimal(varTaxValue), "", Convert.ToDecimal(varIGST), "",
                     Convert.ToDecimal(varSGST), "", Convert.ToDecimal(varCGST));
@@ -13450,6 +13531,40 @@ namespace ROMS
                     varHSNid = Convert.ToInt32(DGV_FilterProduct.SelectedRows[0].Cells["PR_HSNID"].Value);
                     varPrMRPFlag = Convert.ToString(DGV_FilterProduct.SelectedRows[0].Cells["PR_MRPflag"].Value);
 
+                    if (varPrcategory == "15" && Convert.ToInt32(cmbPONo.SelectedValue) != 220) //Product Category -Free
+                    {
+                        pbConditionIDs = "275";
+                        udfnCheckCondition();
+                        btnConditions.Enabled = false;
+                        var result = (grdConditions.DataSource as DataTable).AsEnumerable()
+                         .Where(r => Convert.ToBoolean(r["clmCheck"]))  // Filter where clmCheck is true
+                         .Select(r => new
+                         {
+                             ConditionId = r["ConditionID"],
+                             ConditionName = r["ConditionShortName"]
+                         })
+                         .ToList();
+                        if (result.Count != 0)
+                        {
+                            pbConditionIDs = string.Join(",", result.Select(r => r.ConditionId.ToString()));
+                            pbCondition = string.Join(",", result.Select(r => r.ConditionName));
+                            if (pbConditionIDs == "275" || pbConditionIDs == "280" || pbConditionIDs == "281")
+                            {
+                                cmbReason.Enabled = false; cmbReason.SelectedValue = 286;
+                                txtMrp.Enabled = false; txtMrp.ReadOnly = true;
+                                if (pbConditionIDs == "275")
+                                { txtMismatchQty.Enabled = false; txtMismatchQty.ReadOnly = true; }
+                                else { txtMismatchQty.Enabled = true; txtMismatchQty.ReadOnly = false; }
+                            }
+                            else
+                            {
+                                cmbReason.Enabled = true; cmbReason.SelectedValue = 286;
+                                txtMrp.Enabled = true; txtMrp.ReadOnly = false;
+                                txtMismatchQty.Enabled = true; txtMismatchQty.ReadOnly = false;
+                            }
+                        }
+                    }
+
                     if (varShelflife == 1)
                     {
                         expirydateFlag = 1;
@@ -13581,6 +13696,7 @@ namespace ROMS
                 }
                 if (Convert.ToString(cmbPONo.SelectedValue) == "220")
                 { udfnConditionEnable(); }
+                
             }
             catch (Exception ex)
             {

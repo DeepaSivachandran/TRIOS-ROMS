@@ -824,7 +824,7 @@ namespace ROMS
                 Varflag = 0;
                 picLoader.Visible = true;
                 picLoader.BringToFront();
-                Application.DoEvents();
+                //Application.DoEvents();
                 //********** To display a data in a grid  ******************
                 epQueueList.Clear();
                 grdInwardQueueList.DataSource = null;

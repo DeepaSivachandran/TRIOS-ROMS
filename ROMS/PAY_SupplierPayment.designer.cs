@@ -129,31 +129,6 @@
             this.txtChequeDate = new System.Windows.Forms.TextBox();
             this.txtDChequeNo = new System.Windows.Forms.TextBox();
             this.grdSupplierPayment = new System.Windows.Forms.DataGridView();
-            this.grbSupplierDetails = new System.Windows.Forms.GroupBox();
-            this.lblReturn = new System.Windows.Forms.Label();
-            this.lblSuppliername = new System.Windows.Forms.Label();
-            this.lblSupplierOrderpolicy = new System.Windows.Forms.Label();
-            this.lblsupplierScheduletype = new System.Windows.Forms.Label();
-            this.lblSupplierCity = new System.Windows.Forms.Label();
-            this.lblsupplierGST = new System.Windows.Forms.Label();
-            this.lblsupplierpayment = new System.Windows.Forms.Label();
-            this.txtRemark = new System.Windows.Forms.TextBox();
-            this.lblnarration = new System.Windows.Forms.Label();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.btnClose = new System.Windows.Forms.Button();
-            this.grbgodown = new System.Windows.Forms.GroupBox();
-            this.lblschedule = new System.Windows.Forms.Label();
-            this.lblSupplierCode = new System.Windows.Forms.Label();
-            this.cmbConcern = new System.Windows.Forms.ComboBox();
-            this.txtTransactionNo = new System.Windows.Forms.TextBox();
-            this.lblTransactionNo = new System.Windows.Forms.Label();
-            this.lblConcern = new System.Windows.Forms.Label();
-            this.dpDate = new System.Windows.Forms.DateTimePicker();
-            this.txtsuppliername = new System.Windows.Forms.TextBox();
-            this.lblSupplier = new System.Windows.Forms.Label();
-            this.lblDate = new System.Windows.Forms.Label();
-            this.lblEdit = new System.Windows.Forms.Label();
-            this.epSupplier = new System.Windows.Forms.ErrorProvider(this.components);
             this.clmcheck = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.clmdsno = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmVoucherDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -187,6 +162,31 @@
             this.clmSPOB_InvoiceID = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmGSTRFlag = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.clmCheckBoxEnable = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.grbSupplierDetails = new System.Windows.Forms.GroupBox();
+            this.lblReturn = new System.Windows.Forms.Label();
+            this.lblSuppliername = new System.Windows.Forms.Label();
+            this.lblSupplierOrderpolicy = new System.Windows.Forms.Label();
+            this.lblsupplierScheduletype = new System.Windows.Forms.Label();
+            this.lblSupplierCity = new System.Windows.Forms.Label();
+            this.lblsupplierGST = new System.Windows.Forms.Label();
+            this.lblsupplierpayment = new System.Windows.Forms.Label();
+            this.txtRemark = new System.Windows.Forms.TextBox();
+            this.lblnarration = new System.Windows.Forms.Label();
+            this.btnSave = new System.Windows.Forms.Button();
+            this.btnClose = new System.Windows.Forms.Button();
+            this.grbgodown = new System.Windows.Forms.GroupBox();
+            this.lblschedule = new System.Windows.Forms.Label();
+            this.lblSupplierCode = new System.Windows.Forms.Label();
+            this.cmbConcern = new System.Windows.Forms.ComboBox();
+            this.txtTransactionNo = new System.Windows.Forms.TextBox();
+            this.lblTransactionNo = new System.Windows.Forms.Label();
+            this.lblConcern = new System.Windows.Forms.Label();
+            this.dpDate = new System.Windows.Forms.DateTimePicker();
+            this.txtsuppliername = new System.Windows.Forms.TextBox();
+            this.lblSupplier = new System.Windows.Forms.Label();
+            this.lblDate = new System.Windows.Forms.Label();
+            this.lblEdit = new System.Windows.Forms.Label();
+            this.epSupplier = new System.Windows.Forms.ErrorProvider(this.components);
             this.tsSupplierPayment.SuspendLayout();
             this.pnlinward.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.grdReurnDC)).BeginInit();
@@ -998,7 +998,7 @@
             this.label3.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.label3.Location = new System.Drawing.Point(9, 93);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(75, 16);
+            this.label3.Size = new System.Drawing.Size(74, 16);
             this.label3.TabIndex = 9;
             this.label3.Text = "IFS Code         :";
             // 
@@ -1008,7 +1008,7 @@
             this.label4.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.label4.Location = new System.Drawing.Point(9, 39);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(76, 16);
+            this.label4.Size = new System.Drawing.Size(75, 16);
             this.label4.TabIndex = 8;
             this.label4.Text = "Account No.     :";
             // 
@@ -1018,7 +1018,7 @@
             this.label5.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.label5.Location = new System.Drawing.Point(9, 21);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(75, 16);
+            this.label5.Size = new System.Drawing.Size(74, 16);
             this.label5.TabIndex = 7;
             this.label5.Text = "Account Name :";
             // 
@@ -1028,7 +1028,7 @@
             this.label6.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.label6.Location = new System.Drawing.Point(9, 74);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(76, 16);
+            this.label6.Size = new System.Drawing.Size(75, 16);
             this.label6.TabIndex = 6;
             this.label6.Text = "Branch Name   :";
             // 
@@ -1038,7 +1038,7 @@
             this.label7.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.label7.Location = new System.Drawing.Point(9, 56);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(79, 16);
+            this.label7.Size = new System.Drawing.Size(78, 16);
             this.label7.TabIndex = 5;
             this.label7.Text = "Bank Name      : ";
             // 
@@ -1048,7 +1048,7 @@
             this.lblBIFSCode.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblBIFSCode.Location = new System.Drawing.Point(89, 93);
             this.lblBIFSCode.Name = "lblBIFSCode";
-            this.lblBIFSCode.Size = new System.Drawing.Size(46, 16);
+            this.lblBIFSCode.Size = new System.Drawing.Size(45, 16);
             this.lblBIFSCode.TabIndex = 4;
             this.lblBIFSCode.Text = "IFS Code";
             // 
@@ -1058,7 +1058,7 @@
             this.lblBAccNo.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblBAccNo.Location = new System.Drawing.Point(89, 39);
             this.lblBAccNo.Name = "lblBAccNo";
-            this.lblBAccNo.Size = new System.Drawing.Size(59, 16);
+            this.lblBAccNo.Size = new System.Drawing.Size(58, 16);
             this.lblBAccNo.TabIndex = 3;
             this.lblBAccNo.Text = "Account No.";
             // 
@@ -1068,7 +1068,7 @@
             this.lblBAccName.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblBAccName.Location = new System.Drawing.Point(89, 21);
             this.lblBAccName.Name = "lblBAccName";
-            this.lblBAccName.Size = new System.Drawing.Size(70, 16);
+            this.lblBAccName.Size = new System.Drawing.Size(69, 16);
             this.lblBAccName.TabIndex = 2;
             this.lblBAccName.Text = "Account Name";
             // 
@@ -1078,7 +1078,7 @@
             this.lblBranchName.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblBranchName.Location = new System.Drawing.Point(89, 74);
             this.lblBranchName.Name = "lblBranchName";
-            this.lblBranchName.Size = new System.Drawing.Size(65, 16);
+            this.lblBranchName.Size = new System.Drawing.Size(64, 16);
             this.lblBranchName.TabIndex = 1;
             this.lblBranchName.Text = "Virudhunagar";
             // 
@@ -1088,7 +1088,7 @@
             this.lblBankName.Font = new System.Drawing.Font("Oswald Regular", 9F);
             this.lblBankName.Location = new System.Drawing.Point(89, 56);
             this.lblBankName.Name = "lblBankName";
-            this.lblBankName.Size = new System.Drawing.Size(131, 16);
+            this.lblBankName.Size = new System.Drawing.Size(130, 16);
             this.lblBankName.TabIndex = 0;
             this.lblBankName.Text = "Tamilnadu Merchantile Bank";
             // 
@@ -1261,295 +1261,6 @@
             this.grdSupplierPayment.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdSupplierPayment_CellValueChanged);
             this.grdSupplierPayment.CurrentCellDirtyStateChanged += new System.EventHandler(this.GrdSupplierPayment_CurrentCellDirtyStateChanged);
             this.grdSupplierPayment.SelectionChanged += new System.EventHandler(this.GrdSupplierPayment_SelectionChanged);
-            // 
-            // grbSupplierDetails
-            // 
-            this.grbSupplierDetails.Controls.Add(this.lblReturn);
-            this.grbSupplierDetails.Controls.Add(this.lblSuppliername);
-            this.grbSupplierDetails.Controls.Add(this.lblSupplierOrderpolicy);
-            this.grbSupplierDetails.Controls.Add(this.lblsupplierScheduletype);
-            this.grbSupplierDetails.Controls.Add(this.lblSupplierCity);
-            this.grbSupplierDetails.Controls.Add(this.lblsupplierGST);
-            this.grbSupplierDetails.Controls.Add(this.lblsupplierpayment);
-            this.grbSupplierDetails.Location = new System.Drawing.Point(736, 2);
-            this.grbSupplierDetails.Name = "grbSupplierDetails";
-            this.grbSupplierDetails.Size = new System.Drawing.Size(300, 122);
-            this.grbSupplierDetails.TabIndex = 958813;
-            this.grbSupplierDetails.TabStop = false;
-            this.grbSupplierDetails.Text = "Supplier Details";
-            // 
-            // lblReturn
-            // 
-            this.lblReturn.AutoSize = true;
-            this.lblReturn.BackColor = System.Drawing.Color.White;
-            this.lblReturn.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblReturn.Location = new System.Drawing.Point(243, 103);
-            this.lblReturn.Name = "lblReturn";
-            this.lblReturn.Size = new System.Drawing.Size(37, 16);
-            this.lblReturn.TabIndex = 1111222;
-            this.lblReturn.Text = "Retrun";
-            this.lblReturn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.lblReturn.Visible = false;
-            // 
-            // lblSuppliername
-            // 
-            this.lblSuppliername.AutoSize = true;
-            this.lblSuppliername.BackColor = System.Drawing.Color.White;
-            this.lblSuppliername.Font = new System.Drawing.Font("Oswald Regular", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSuppliername.Location = new System.Drawing.Point(6, 18);
-            this.lblSuppliername.Name = "lblSuppliername";
-            this.lblSuppliername.Size = new System.Drawing.Size(46, 17);
-            this.lblSuppliername.TabIndex = 1111216;
-            this.lblSuppliername.Text = "supplier";
-            this.lblSuppliername.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblSupplierOrderpolicy
-            // 
-            this.lblSupplierOrderpolicy.AutoSize = true;
-            this.lblSupplierOrderpolicy.BackColor = System.Drawing.Color.White;
-            this.lblSupplierOrderpolicy.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSupplierOrderpolicy.Location = new System.Drawing.Point(6, 103);
-            this.lblSupplierOrderpolicy.Name = "lblSupplierOrderpolicy";
-            this.lblSupplierOrderpolicy.Size = new System.Drawing.Size(61, 16);
-            this.lblSupplierOrderpolicy.TabIndex = 1111221;
-            this.lblSupplierOrderpolicy.Text = "Order policy";
-            this.lblSupplierOrderpolicy.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblsupplierScheduletype
-            // 
-            this.lblsupplierScheduletype.AutoSize = true;
-            this.lblsupplierScheduletype.BackColor = System.Drawing.Color.White;
-            this.lblsupplierScheduletype.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblsupplierScheduletype.Location = new System.Drawing.Point(6, 70);
-            this.lblsupplierScheduletype.Name = "lblsupplierScheduletype";
-            this.lblsupplierScheduletype.Size = new System.Drawing.Size(70, 16);
-            this.lblsupplierScheduletype.TabIndex = 1111219;
-            this.lblsupplierScheduletype.Text = "Schedule Type";
-            this.lblsupplierScheduletype.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblSupplierCity
-            // 
-            this.lblSupplierCity.AutoSize = true;
-            this.lblSupplierCity.BackColor = System.Drawing.Color.White;
-            this.lblSupplierCity.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSupplierCity.Location = new System.Drawing.Point(6, 35);
-            this.lblSupplierCity.Name = "lblSupplierCity";
-            this.lblSupplierCity.Size = new System.Drawing.Size(25, 16);
-            this.lblSupplierCity.TabIndex = 1111217;
-            this.lblSupplierCity.Text = "city";
-            this.lblSupplierCity.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblsupplierGST
-            // 
-            this.lblsupplierGST.AutoSize = true;
-            this.lblsupplierGST.BackColor = System.Drawing.Color.White;
-            this.lblsupplierGST.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblsupplierGST.Location = new System.Drawing.Point(6, 51);
-            this.lblsupplierGST.Name = "lblsupplierGST";
-            this.lblsupplierGST.Size = new System.Drawing.Size(21, 16);
-            this.lblsupplierGST.TabIndex = 1111218;
-            this.lblsupplierGST.Text = "gst";
-            this.lblsupplierGST.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // lblsupplierpayment
-            // 
-            this.lblsupplierpayment.AutoSize = true;
-            this.lblsupplierpayment.BackColor = System.Drawing.Color.White;
-            this.lblsupplierpayment.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblsupplierpayment.Location = new System.Drawing.Point(6, 86);
-            this.lblsupplierpayment.Name = "lblsupplierpayment";
-            this.lblsupplierpayment.Size = new System.Drawing.Size(46, 16);
-            this.lblsupplierpayment.TabIndex = 1111220;
-            this.lblsupplierpayment.Text = "Payment";
-            this.lblsupplierpayment.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
-            // txtRemark
-            // 
-            this.txtRemark.Location = new System.Drawing.Point(670, 539);
-            this.txtRemark.Multiline = true;
-            this.txtRemark.Name = "txtRemark";
-            this.txtRemark.Size = new System.Drawing.Size(150, 66);
-            this.txtRemark.TabIndex = 12;
-            this.txtRemark.Enter += new System.EventHandler(this.TxtRemark_Enter);
-            this.txtRemark.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TxtRemark_KeyDown);
-            this.txtRemark.Leave += new System.EventHandler(this.TxtRemark_Leave);
-            // 
-            // lblnarration
-            // 
-            this.lblnarration.AutoSize = true;
-            this.lblnarration.Location = new System.Drawing.Point(581, 542);
-            this.lblnarration.Name = "lblnarration";
-            this.lblnarration.Size = new System.Drawing.Size(56, 20);
-            this.lblnarration.TabIndex = 958812;
-            this.lblnarration.Text = "Remarks";
-            // 
-            // btnSave
-            // 
-            this.btnSave.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
-            this.btnSave.Image = global::ROMS.Properties.Resources.save;
-            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnSave.Location = new System.Drawing.Point(1189, 609);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(75, 29);
-            this.btnSave.TabIndex = 13;
-            this.btnSave.Text = "Save";
-            this.btnSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnSave.UseVisualStyleBackColor = true;
-            this.btnSave.Click += new System.EventHandler(this.BtnSave_Click);
-            this.btnSave.Enter += new System.EventHandler(this.BtnSave_Enter);
-            this.btnSave.Leave += new System.EventHandler(this.BtnSave_Leave);
-            // 
-            // btnClose
-            // 
-            this.btnClose.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
-            this.btnClose.Image = global::ROMS.Properties.Resources.close;
-            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnClose.Location = new System.Drawing.Point(1270, 609);
-            this.btnClose.Name = "btnClose";
-            this.btnClose.Size = new System.Drawing.Size(75, 29);
-            this.btnClose.TabIndex = 14;
-            this.btnClose.Text = "Close";
-            this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.btnClose.UseVisualStyleBackColor = true;
-            this.btnClose.Click += new System.EventHandler(this.BtnClose_Click);
-            this.btnClose.Enter += new System.EventHandler(this.BtnClose_Enter);
-            this.btnClose.Leave += new System.EventHandler(this.BtnClose_Leave);
-            // 
-            // grbgodown
-            // 
-            this.grbgodown.Controls.Add(this.lblschedule);
-            this.grbgodown.Controls.Add(this.lblSupplierCode);
-            this.grbgodown.Controls.Add(this.cmbConcern);
-            this.grbgodown.Controls.Add(this.txtTransactionNo);
-            this.grbgodown.Controls.Add(this.lblTransactionNo);
-            this.grbgodown.Controls.Add(this.lblConcern);
-            this.grbgodown.Controls.Add(this.dpDate);
-            this.grbgodown.Controls.Add(this.txtsuppliername);
-            this.grbgodown.Controls.Add(this.lblSupplier);
-            this.grbgodown.Controls.Add(this.lblDate);
-            this.grbgodown.Location = new System.Drawing.Point(10, 2);
-            this.grbgodown.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grbgodown.Name = "grbgodown";
-            this.grbgodown.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
-            this.grbgodown.Size = new System.Drawing.Size(717, 70);
-            this.grbgodown.TabIndex = 0;
-            this.grbgodown.TabStop = false;
-            // 
-            // lblschedule
-            // 
-            this.lblschedule.AutoSize = true;
-            this.lblschedule.Location = new System.Drawing.Point(695, 14);
-            this.lblschedule.Name = "lblschedule";
-            this.lblschedule.Size = new System.Drawing.Size(16, 20);
-            this.lblschedule.TabIndex = 1111211;
-            this.lblschedule.Text = "0";
-            this.lblschedule.Visible = false;
-            // 
-            // lblSupplierCode
-            // 
-            this.lblSupplierCode.AutoSize = true;
-            this.lblSupplierCode.Location = new System.Drawing.Point(671, 14);
-            this.lblSupplierCode.Name = "lblSupplierCode";
-            this.lblSupplierCode.Size = new System.Drawing.Size(16, 20);
-            this.lblSupplierCode.TabIndex = 1111210;
-            this.lblSupplierCode.Text = "0";
-            this.lblSupplierCode.Visible = false;
-            // 
-            // cmbConcern
-            // 
-            this.cmbConcern.Font = new System.Drawing.Font("Oswald Regular", 10.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cmbConcern.FormattingEnabled = true;
-            this.cmbConcern.Location = new System.Drawing.Point(6, 36);
-            this.cmbConcern.Name = "cmbConcern";
-            this.cmbConcern.Size = new System.Drawing.Size(117, 27);
-            this.cmbConcern.TabIndex = 0;
-            this.cmbConcern.SelectedIndexChanged += new System.EventHandler(this.CmbConcern_SelectedIndexChanged);
-            this.cmbConcern.Enter += new System.EventHandler(this.CmbConcern_Enter);
-            this.cmbConcern.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CmbConcern_KeyDown);
-            this.cmbConcern.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.CmbConcern_KeyPress);
-            this.cmbConcern.Leave += new System.EventHandler(this.CmbConcern_Leave);
-            // 
-            // txtTransactionNo
-            // 
-            this.txtTransactionNo.Enabled = false;
-            this.txtTransactionNo.Location = new System.Drawing.Point(243, 36);
-            this.txtTransactionNo.Name = "txtTransactionNo";
-            this.txtTransactionNo.ReadOnly = true;
-            this.txtTransactionNo.Size = new System.Drawing.Size(92, 27);
-            this.txtTransactionNo.TabIndex = 2;
-            // 
-            // lblTransactionNo
-            // 
-            this.lblTransactionNo.AutoSize = true;
-            this.lblTransactionNo.Location = new System.Drawing.Point(243, 14);
-            this.lblTransactionNo.Name = "lblTransactionNo";
-            this.lblTransactionNo.Size = new System.Drawing.Size(92, 20);
-            this.lblTransactionNo.TabIndex = 90;
-            this.lblTransactionNo.Text = "Transaction No.";
-            // 
-            // lblConcern
-            // 
-            this.lblConcern.AutoSize = true;
-            this.lblConcern.Location = new System.Drawing.Point(6, 14);
-            this.lblConcern.Name = "lblConcern";
-            this.lblConcern.Size = new System.Drawing.Size(54, 20);
-            this.lblConcern.TabIndex = 87;
-            this.lblConcern.Text = "Concern";
-            // 
-            // dpDate
-            // 
-            this.dpDate.CustomFormat = "dd/MM/yyyy";
-            this.dpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dpDate.Location = new System.Drawing.Point(129, 36);
-            this.dpDate.Name = "dpDate";
-            this.dpDate.Size = new System.Drawing.Size(108, 27);
-            this.dpDate.TabIndex = 1;
-            this.dpDate.ValueChanged += new System.EventHandler(this.DpDate_ValueChanged);
-            this.dpDate.Enter += new System.EventHandler(this.DpDate_Enter);
-            this.dpDate.KeyDown += new System.Windows.Forms.KeyEventHandler(this.DpDate_KeyDown);
-            this.dpDate.Leave += new System.EventHandler(this.DpDate_Leave);
-            // 
-            // txtsuppliername
-            // 
-            this.txtsuppliername.Location = new System.Drawing.Point(341, 36);
-            this.txtsuppliername.Name = "txtsuppliername";
-            this.txtsuppliername.Size = new System.Drawing.Size(288, 27);
-            this.txtsuppliername.TabIndex = 3;
-            this.txtsuppliername.TextChanged += new System.EventHandler(this.Txtsuppliername_TextChanged);
-            this.txtsuppliername.Enter += new System.EventHandler(this.Txtsuppliername_Enter);
-            this.txtsuppliername.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Txtsuppliername_KeyDown);
-            this.txtsuppliername.Leave += new System.EventHandler(this.Txtsuppliername_Leave);
-            // 
-            // lblSupplier
-            // 
-            this.lblSupplier.AutoSize = true;
-            this.lblSupplier.Location = new System.Drawing.Point(341, 14);
-            this.lblSupplier.Name = "lblSupplier";
-            this.lblSupplier.Size = new System.Drawing.Size(57, 20);
-            this.lblSupplier.TabIndex = 27;
-            this.lblSupplier.Text = "Supplier ";
-            // 
-            // lblDate
-            // 
-            this.lblDate.AutoSize = true;
-            this.lblDate.Location = new System.Drawing.Point(129, 14);
-            this.lblDate.Name = "lblDate";
-            this.lblDate.Size = new System.Drawing.Size(34, 20);
-            this.lblDate.TabIndex = 70;
-            this.lblDate.Text = "Date";
-            // 
-            // lblEdit
-            // 
-            this.lblEdit.AutoSize = true;
-            this.lblEdit.Location = new System.Drawing.Point(711, 19);
-            this.lblEdit.Name = "lblEdit";
-            this.lblEdit.Size = new System.Drawing.Size(0, 20);
-            this.lblEdit.TabIndex = 37;
-            this.lblEdit.Visible = false;
-            // 
-            // epSupplier
-            // 
-            this.epSupplier.ContainerControl = this;
             // 
             // clmcheck
             // 
@@ -1801,6 +1512,295 @@
             this.clmCheckBoxEnable.HeaderText = "CheckBoxEnable";
             this.clmCheckBoxEnable.Name = "clmCheckBoxEnable";
             this.clmCheckBoxEnable.ReadOnly = true;
+            // 
+            // grbSupplierDetails
+            // 
+            this.grbSupplierDetails.Controls.Add(this.lblReturn);
+            this.grbSupplierDetails.Controls.Add(this.lblSuppliername);
+            this.grbSupplierDetails.Controls.Add(this.lblSupplierOrderpolicy);
+            this.grbSupplierDetails.Controls.Add(this.lblsupplierScheduletype);
+            this.grbSupplierDetails.Controls.Add(this.lblSupplierCity);
+            this.grbSupplierDetails.Controls.Add(this.lblsupplierGST);
+            this.grbSupplierDetails.Controls.Add(this.lblsupplierpayment);
+            this.grbSupplierDetails.Location = new System.Drawing.Point(736, 2);
+            this.grbSupplierDetails.Name = "grbSupplierDetails";
+            this.grbSupplierDetails.Size = new System.Drawing.Size(300, 122);
+            this.grbSupplierDetails.TabIndex = 958813;
+            this.grbSupplierDetails.TabStop = false;
+            this.grbSupplierDetails.Text = "Supplier Details";
+            // 
+            // lblReturn
+            // 
+            this.lblReturn.AutoSize = true;
+            this.lblReturn.BackColor = System.Drawing.Color.White;
+            this.lblReturn.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblReturn.Location = new System.Drawing.Point(243, 103);
+            this.lblReturn.Name = "lblReturn";
+            this.lblReturn.Size = new System.Drawing.Size(36, 16);
+            this.lblReturn.TabIndex = 1111222;
+            this.lblReturn.Text = "Retrun";
+            this.lblReturn.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.lblReturn.Visible = false;
+            // 
+            // lblSuppliername
+            // 
+            this.lblSuppliername.AutoSize = true;
+            this.lblSuppliername.BackColor = System.Drawing.Color.White;
+            this.lblSuppliername.Font = new System.Drawing.Font("Oswald Regular", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSuppliername.Location = new System.Drawing.Point(6, 18);
+            this.lblSuppliername.Name = "lblSuppliername";
+            this.lblSuppliername.Size = new System.Drawing.Size(46, 17);
+            this.lblSuppliername.TabIndex = 1111216;
+            this.lblSuppliername.Text = "supplier";
+            this.lblSuppliername.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lblSupplierOrderpolicy
+            // 
+            this.lblSupplierOrderpolicy.AutoSize = true;
+            this.lblSupplierOrderpolicy.BackColor = System.Drawing.Color.White;
+            this.lblSupplierOrderpolicy.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSupplierOrderpolicy.Location = new System.Drawing.Point(6, 103);
+            this.lblSupplierOrderpolicy.Name = "lblSupplierOrderpolicy";
+            this.lblSupplierOrderpolicy.Size = new System.Drawing.Size(60, 16);
+            this.lblSupplierOrderpolicy.TabIndex = 1111221;
+            this.lblSupplierOrderpolicy.Text = "Order policy";
+            this.lblSupplierOrderpolicy.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lblsupplierScheduletype
+            // 
+            this.lblsupplierScheduletype.AutoSize = true;
+            this.lblsupplierScheduletype.BackColor = System.Drawing.Color.White;
+            this.lblsupplierScheduletype.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblsupplierScheduletype.Location = new System.Drawing.Point(6, 70);
+            this.lblsupplierScheduletype.Name = "lblsupplierScheduletype";
+            this.lblsupplierScheduletype.Size = new System.Drawing.Size(69, 16);
+            this.lblsupplierScheduletype.TabIndex = 1111219;
+            this.lblsupplierScheduletype.Text = "Schedule Type";
+            this.lblsupplierScheduletype.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lblSupplierCity
+            // 
+            this.lblSupplierCity.AutoSize = true;
+            this.lblSupplierCity.BackColor = System.Drawing.Color.White;
+            this.lblSupplierCity.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSupplierCity.Location = new System.Drawing.Point(6, 35);
+            this.lblSupplierCity.Name = "lblSupplierCity";
+            this.lblSupplierCity.Size = new System.Drawing.Size(24, 16);
+            this.lblSupplierCity.TabIndex = 1111217;
+            this.lblSupplierCity.Text = "city";
+            this.lblSupplierCity.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lblsupplierGST
+            // 
+            this.lblsupplierGST.AutoSize = true;
+            this.lblsupplierGST.BackColor = System.Drawing.Color.White;
+            this.lblsupplierGST.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblsupplierGST.Location = new System.Drawing.Point(6, 51);
+            this.lblsupplierGST.Name = "lblsupplierGST";
+            this.lblsupplierGST.Size = new System.Drawing.Size(20, 16);
+            this.lblsupplierGST.TabIndex = 1111218;
+            this.lblsupplierGST.Text = "gst";
+            this.lblsupplierGST.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // lblsupplierpayment
+            // 
+            this.lblsupplierpayment.AutoSize = true;
+            this.lblsupplierpayment.BackColor = System.Drawing.Color.White;
+            this.lblsupplierpayment.Font = new System.Drawing.Font("Oswald Regular", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblsupplierpayment.Location = new System.Drawing.Point(6, 86);
+            this.lblsupplierpayment.Name = "lblsupplierpayment";
+            this.lblsupplierpayment.Size = new System.Drawing.Size(45, 16);
+            this.lblsupplierpayment.TabIndex = 1111220;
+            this.lblsupplierpayment.Text = "Payment";
+            this.lblsupplierpayment.TextAlign = System.Drawing.ContentAlignment.TopCenter;
+            // 
+            // txtRemark
+            // 
+            this.txtRemark.Location = new System.Drawing.Point(670, 539);
+            this.txtRemark.Multiline = true;
+            this.txtRemark.Name = "txtRemark";
+            this.txtRemark.Size = new System.Drawing.Size(150, 66);
+            this.txtRemark.TabIndex = 12;
+            this.txtRemark.Enter += new System.EventHandler(this.TxtRemark_Enter);
+            this.txtRemark.KeyDown += new System.Windows.Forms.KeyEventHandler(this.TxtRemark_KeyDown);
+            this.txtRemark.Leave += new System.EventHandler(this.TxtRemark_Leave);
+            // 
+            // lblnarration
+            // 
+            this.lblnarration.AutoSize = true;
+            this.lblnarration.Location = new System.Drawing.Point(581, 542);
+            this.lblnarration.Name = "lblnarration";
+            this.lblnarration.Size = new System.Drawing.Size(56, 20);
+            this.lblnarration.TabIndex = 958812;
+            this.lblnarration.Text = "Remarks";
+            // 
+            // btnSave
+            // 
+            this.btnSave.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
+            this.btnSave.Image = global::ROMS.Properties.Resources.save;
+            this.btnSave.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSave.Location = new System.Drawing.Point(1177, 609);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Size = new System.Drawing.Size(87, 29);
+            this.btnSave.TabIndex = 13;
+            this.btnSave.Text = "Save";
+            this.btnSave.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnSave.UseVisualStyleBackColor = true;
+            this.btnSave.Click += new System.EventHandler(this.BtnSave_Click);
+            this.btnSave.Enter += new System.EventHandler(this.BtnSave_Enter);
+            this.btnSave.Leave += new System.EventHandler(this.BtnSave_Leave);
+            // 
+            // btnClose
+            // 
+            this.btnClose.Font = new System.Drawing.Font("Oswald Regular", 10.75F);
+            this.btnClose.Image = global::ROMS.Properties.Resources.close;
+            this.btnClose.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnClose.Location = new System.Drawing.Point(1270, 609);
+            this.btnClose.Name = "btnClose";
+            this.btnClose.Size = new System.Drawing.Size(75, 29);
+            this.btnClose.TabIndex = 14;
+            this.btnClose.Text = "Close";
+            this.btnClose.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnClose.UseVisualStyleBackColor = true;
+            this.btnClose.Click += new System.EventHandler(this.BtnClose_Click);
+            this.btnClose.Enter += new System.EventHandler(this.BtnClose_Enter);
+            this.btnClose.Leave += new System.EventHandler(this.BtnClose_Leave);
+            // 
+            // grbgodown
+            // 
+            this.grbgodown.Controls.Add(this.lblschedule);
+            this.grbgodown.Controls.Add(this.lblSupplierCode);
+            this.grbgodown.Controls.Add(this.cmbConcern);
+            this.grbgodown.Controls.Add(this.txtTransactionNo);
+            this.grbgodown.Controls.Add(this.lblTransactionNo);
+            this.grbgodown.Controls.Add(this.lblConcern);
+            this.grbgodown.Controls.Add(this.dpDate);
+            this.grbgodown.Controls.Add(this.txtsuppliername);
+            this.grbgodown.Controls.Add(this.lblSupplier);
+            this.grbgodown.Controls.Add(this.lblDate);
+            this.grbgodown.Location = new System.Drawing.Point(10, 2);
+            this.grbgodown.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.grbgodown.Name = "grbgodown";
+            this.grbgodown.Padding = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.grbgodown.Size = new System.Drawing.Size(717, 70);
+            this.grbgodown.TabIndex = 0;
+            this.grbgodown.TabStop = false;
+            // 
+            // lblschedule
+            // 
+            this.lblschedule.AutoSize = true;
+            this.lblschedule.Location = new System.Drawing.Point(695, 14);
+            this.lblschedule.Name = "lblschedule";
+            this.lblschedule.Size = new System.Drawing.Size(16, 20);
+            this.lblschedule.TabIndex = 1111211;
+            this.lblschedule.Text = "0";
+            this.lblschedule.Visible = false;
+            // 
+            // lblSupplierCode
+            // 
+            this.lblSupplierCode.AutoSize = true;
+            this.lblSupplierCode.Location = new System.Drawing.Point(671, 14);
+            this.lblSupplierCode.Name = "lblSupplierCode";
+            this.lblSupplierCode.Size = new System.Drawing.Size(16, 20);
+            this.lblSupplierCode.TabIndex = 1111210;
+            this.lblSupplierCode.Text = "0";
+            this.lblSupplierCode.Visible = false;
+            // 
+            // cmbConcern
+            // 
+            this.cmbConcern.Font = new System.Drawing.Font("Oswald Regular", 10.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cmbConcern.FormattingEnabled = true;
+            this.cmbConcern.Location = new System.Drawing.Point(6, 36);
+            this.cmbConcern.Name = "cmbConcern";
+            this.cmbConcern.Size = new System.Drawing.Size(117, 27);
+            this.cmbConcern.TabIndex = 0;
+            this.cmbConcern.SelectedIndexChanged += new System.EventHandler(this.CmbConcern_SelectedIndexChanged);
+            this.cmbConcern.Enter += new System.EventHandler(this.CmbConcern_Enter);
+            this.cmbConcern.KeyDown += new System.Windows.Forms.KeyEventHandler(this.CmbConcern_KeyDown);
+            this.cmbConcern.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.CmbConcern_KeyPress);
+            this.cmbConcern.Leave += new System.EventHandler(this.CmbConcern_Leave);
+            // 
+            // txtTransactionNo
+            // 
+            this.txtTransactionNo.Enabled = false;
+            this.txtTransactionNo.Location = new System.Drawing.Point(243, 36);
+            this.txtTransactionNo.Name = "txtTransactionNo";
+            this.txtTransactionNo.ReadOnly = true;
+            this.txtTransactionNo.Size = new System.Drawing.Size(92, 27);
+            this.txtTransactionNo.TabIndex = 2;
+            // 
+            // lblTransactionNo
+            // 
+            this.lblTransactionNo.AutoSize = true;
+            this.lblTransactionNo.Location = new System.Drawing.Point(243, 14);
+            this.lblTransactionNo.Name = "lblTransactionNo";
+            this.lblTransactionNo.Size = new System.Drawing.Size(92, 20);
+            this.lblTransactionNo.TabIndex = 90;
+            this.lblTransactionNo.Text = "Transaction No.";
+            // 
+            // lblConcern
+            // 
+            this.lblConcern.AutoSize = true;
+            this.lblConcern.Location = new System.Drawing.Point(6, 14);
+            this.lblConcern.Name = "lblConcern";
+            this.lblConcern.Size = new System.Drawing.Size(54, 20);
+            this.lblConcern.TabIndex = 87;
+            this.lblConcern.Text = "Concern";
+            // 
+            // dpDate
+            // 
+            this.dpDate.CustomFormat = "dd/MM/yyyy";
+            this.dpDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dpDate.Location = new System.Drawing.Point(129, 36);
+            this.dpDate.Name = "dpDate";
+            this.dpDate.Size = new System.Drawing.Size(108, 27);
+            this.dpDate.TabIndex = 1;
+            this.dpDate.ValueChanged += new System.EventHandler(this.DpDate_ValueChanged);
+            this.dpDate.Enter += new System.EventHandler(this.DpDate_Enter);
+            this.dpDate.KeyDown += new System.Windows.Forms.KeyEventHandler(this.DpDate_KeyDown);
+            this.dpDate.Leave += new System.EventHandler(this.DpDate_Leave);
+            // 
+            // txtsuppliername
+            // 
+            this.txtsuppliername.Location = new System.Drawing.Point(341, 36);
+            this.txtsuppliername.Name = "txtsuppliername";
+            this.txtsuppliername.Size = new System.Drawing.Size(288, 27);
+            this.txtsuppliername.TabIndex = 3;
+            this.txtsuppliername.TextChanged += new System.EventHandler(this.Txtsuppliername_TextChanged);
+            this.txtsuppliername.Enter += new System.EventHandler(this.Txtsuppliername_Enter);
+            this.txtsuppliername.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Txtsuppliername_KeyDown);
+            this.txtsuppliername.Leave += new System.EventHandler(this.Txtsuppliername_Leave);
+            // 
+            // lblSupplier
+            // 
+            this.lblSupplier.AutoSize = true;
+            this.lblSupplier.Location = new System.Drawing.Point(341, 14);
+            this.lblSupplier.Name = "lblSupplier";
+            this.lblSupplier.Size = new System.Drawing.Size(57, 20);
+            this.lblSupplier.TabIndex = 27;
+            this.lblSupplier.Text = "Supplier ";
+            // 
+            // lblDate
+            // 
+            this.lblDate.AutoSize = true;
+            this.lblDate.Location = new System.Drawing.Point(129, 14);
+            this.lblDate.Name = "lblDate";
+            this.lblDate.Size = new System.Drawing.Size(34, 20);
+            this.lblDate.TabIndex = 70;
+            this.lblDate.Text = "Date";
+            // 
+            // lblEdit
+            // 
+            this.lblEdit.AutoSize = true;
+            this.lblEdit.Location = new System.Drawing.Point(711, 19);
+            this.lblEdit.Name = "lblEdit";
+            this.lblEdit.Size = new System.Drawing.Size(0, 20);
+            this.lblEdit.TabIndex = 37;
+            this.lblEdit.Visible = false;
+            // 
+            // epSupplier
+            // 
+            this.epSupplier.ContainerControl = this;
             // 
             // PAY_SupplierPayment
             // 

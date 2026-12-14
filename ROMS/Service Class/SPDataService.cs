@@ -2824,7 +2824,7 @@ namespace ROMS
 
         // added by venkat on 03/11/2023 for GRN list
         public DataSet udfnGrnListLoad(int paraViewType, int ParaSupplierId, int ParaScheduleId, int paraCompanyID, int paraDcID, string ParaGRNFromDate, string ParaGRNToDate,
-            int paraGRNID, int paraStatus, int paraOrdertype, string ParaExpiryDate, string ParaGRNDate, int paraProductId, int paraLocationID, String paraGRNIds, string paraQRCode, string paraCompletedIDs, int paraQtyType, int paraGroupId, int paraSubgroupId, int paraDelayMin)
+            int paraGRNID, int paraStatus, int paraOrdertype, string ParaExpiryDate, string ParaGRNDate, int paraProductId, int paraLocationID, String paraGRNIds, string paraQRCode, string paraCompletedIDs, int paraQtyType, int paraGroupId, int paraSubgroupId, int paraDelayMin )
         {
             DataSet ds = new DataSet();
             try
@@ -3519,6 +3519,8 @@ namespace ROMS
                 varSqlCommand.Parameters.AddWithValue("@paraLoadingCharges", objTRN_PurchaseEntryApproval.paraLoadingCharges);
                 varSqlCommand.Parameters.AddWithValue("@paraPurchaseEntryApprovalDate", objTRN_PurchaseEntryApproval.paraPurchaseEntryApprovalDate);
                 varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products_Error", objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products_Error);
+                varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products", objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products);
+                varSqlCommand.Parameters.AddWithValue("@ParaTRN_Purchase_Products_Details", objTRN_PurchaseEntryApproval.Purchase_Products_Details);
                 varSqlCommand.CommandTimeout = 0;
                 result = varSqlCommand.ExecuteScalar().ToString();
             }

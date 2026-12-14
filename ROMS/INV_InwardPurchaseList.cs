@@ -52,7 +52,7 @@ namespace ROMS
                 {
                     picLoader.Visible = true;
                     picLoader.BringToFront();
-                    Application.DoEvents();
+                    //Application.DoEvents();
                     MainForm.objINV_InwardPurchase = new INV_InwardPurchase();
                     MainForm.objINV_InwardPurchase.MdiParent = this.ParentForm;
                     //MainForm.objINV_InwardPurchase.btnSave.Text = "Update";
@@ -696,7 +696,7 @@ namespace ROMS
                 Varflag = 0;
                 picLoader.Visible = true;
                 picLoader.BringToFront();
-                Application.DoEvents();
+                //Application.DoEvents();
                 //********** To display a data in a grid  ******************
                 // ep_PurchaseDC.Clear();
                 grdInwardList.DataSource = null;
@@ -816,6 +816,7 @@ namespace ROMS
                                 grdInwardList.Columns["Purchase Status"].Visible = false;
                                 grdInwardList.Columns["Overall Full Status"].Visible = false;
                                 grdInwardList.Columns["Goods Inward Full Status"].Visible = false;
+                                grdInwardList.Columns["StickerFlag"].Visible = false;
                             }
                             else
                             {

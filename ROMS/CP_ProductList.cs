@@ -384,6 +384,7 @@ namespace ROMS
                             grdItemList.Columns["R.Rate"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                             grdItemList.Columns["GST %"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
                             grdItemList.Columns["clmClone"].Frozen = true;
+                            grdItemList.Columns["clmFreeClone"].Frozen = true;
                             grdItemList.Columns["S.No."].Frozen = true;
                             grdItemList.Columns["Concern"].Frozen = true; 
                             grdItemList.Columns["P.I Code"].Frozen = true;
@@ -816,6 +817,7 @@ namespace ROMS
                     DGV_SearchGrid.Columns["S.No."].ReadOnly = true;
                     DGV_SearchGrid.Columns[0].ReadOnly = true;
                     DGV_SearchGrid.Rows[0].Cells[0].Value = new Bitmap(1, 1);
+                    DGV_SearchGrid.Rows[0].Cells[1].Value = new Bitmap(1, 1);
                 }
             }
             catch (Exception ex) { objError = new DataError(); objError.WriteFile(ex); }
@@ -1580,6 +1582,9 @@ namespace ROMS
                 grdItemList.Columns["clmClone"].Visible = privilege.Contains("11");
                 DGV_SearchGrid.Columns["clmClone"].Visible = privilege.Contains("11");
 
+                DGV_SearchGrid.Columns["clmFreeClone"].Visible = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 64 && sp.EditAccess.Split(',').Contains("9"));
+                grdItemList.Columns["clmFreeClone"].Visible = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 64 && sp.EditAccess.Split(',').Contains("9"));
+
                 if (Convert.ToInt32(MainForm.pbUserRoleId) != 1)
                 {
                     varListTypeView = MainForm.objCP_Itemlist.SpecialPermissions.Any(sp => sp.MUP_Code == 47 && sp.EditAccess.Split(',').Contains("9"));
@@ -2245,6 +2250,16 @@ namespace ROMS
                             MainForm.objCP_Items.varproductcode = Convert.ToInt32(grdItemList.SelectedRows[0].Cells["ID"].Value);
                             MainForm.objCP_Items.pbFormStatus = Convert.ToInt32(grdItemList.SelectedRows[0].Cells["STSID"].Value.ToString());
                             MainForm.objCP_Items.pbCloneFlag = 1;
+                            MainForm.objCP_Items.ShowDialog();
+                            break; 
+                        case "clmFreeClone":
+                            picLoader.Visible = true;
+                            picLoader.BringToFront();
+                            Application.DoEvents();
+                            MainForm.objCP_Items = new CP_Product();
+                            MainForm.objCP_Items.varproductcode = Convert.ToInt32(grdItemList.SelectedRows[0].Cells["ID"].Value);
+                            MainForm.objCP_Items.pbFormStatus = Convert.ToInt32(grdItemList.SelectedRows[0].Cells["STSID"].Value.ToString());
+                            MainForm.objCP_Items.pbFreeCloneFlag = 1;
                             MainForm.objCP_Items.ShowDialog();
                             break;
                     }
