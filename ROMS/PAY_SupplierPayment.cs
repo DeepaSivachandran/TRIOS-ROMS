@@ -1642,6 +1642,46 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
+
+        private void btnCancel_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                btnCancel.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void btnCancel_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                btnCancel.BackColor = Color.Transparent;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void btnCancel_Click(object sender, EventArgs e)
+        {
+            try
+            {
+
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
         public void udfnChequeDate()
         {
             try
