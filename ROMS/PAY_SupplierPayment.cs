@@ -205,6 +205,63 @@ namespace ROMS
                 MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        public void udfnCancel()
+        {
+            try
+            {
+                SPDataService objspservice = new SPDataService();
+                string varResult = "",
+                varoriginator = "Payment Cancel"; int ViewType = 4, varStatusID = 159 ;
+                PurchaseID = "0";
+                DialogResult dialogResult = MessageBox.Show("Are you sure you want to cancel this payment entry? Any mapped advance, discount voucher, or return adjustment will also be reverted.", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (dialogResult == DialogResult.Yes)
+                {
+                    dtPayment.Clear();
+
+                    varUserID = Convert.ToString(MainForm.pbUserID);
+                l: MainForm.objCP_Verify = new CP_Verify();
+                    MainForm.objCP_Verify.ShowDialog();
+                    varUserID = MainForm.objCP_Verify.varUserId;
+                    if (MainForm.objCP_Verify.flag == 1)
+                    {
+                        Model.TRN_Supplier_Payment objTRN_Supplier_Payment = new Model.TRN_Supplier_Payment();
+                        objTRN_Supplier_Payment.ViewType = ViewType;
+                        objTRN_Supplier_Payment.paraPYID = varSupplierPaymentID;
+                        objTRN_Supplier_Payment.paraSTSID = varStatusID;
+                        objTRN_Supplier_Payment.paraUserID = Convert.ToInt32(varUserID);
+                        objTRN_Supplier_Payment.paraOriginator = varoriginator;
+                        varResult = objspservice.udfnSetPayment(objTRN_Supplier_Payment);
+                        objspservice.CloseConnection();
+                        string[] varvalue = varResult.Split('~');
+                        if (varvalue[0] == "3")
+                        {
+                            MessageBox.Show(varvalue[1], "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MainForm.objPAY_SupplierPaymentList.udfnList();
+                            varModifiedFlag = 0;
+                            udfnClear();
+                            this.Close();
+                        }
+                        else
+                        {
+                            MessageBox.Show(varResult.Split('~')[1], "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            btnSave.Enabled = true;
+                            btnSave.Focus();
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+                SPDataService objDServ = new SPDataService();
+                string varMessage = objDServ.udfnGetMessages(48);
+                objDServ.CloseConnection();
+                MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                btnSave.Enabled = true;
+                btnSave.Focus();
+            }
+        }
         public void udfnSave()
         {
             try
@@ -763,8 +820,10 @@ namespace ROMS
                 //    btnApply.Enabled = true;
                 //}
                 udfnChequeTemplateDetails();
-                if (varPaymentStatus == 77 || varPaymentStatus == 117)
+                
+                if (varPaymentStatus == 77 || varPaymentStatus == 117 || varPaymentStatus== 159)
                 {
+                    btnCancel.Enabled = false;
                     btnSave.Enabled = false;
                     grdSupplierPayment.ReadOnly = true;
                     btnClear.Enabled = false;
@@ -776,6 +835,10 @@ namespace ROMS
                     cmbBank.Enabled = false;
                     txtRemark.ReadOnly = true;
                     txtRemark.Enabled = false;
+                }
+                if (varSupplierPaymentID != 0 && varPaymentStatus != 159)
+                {
+                    btnCancel.Enabled = true;
                 }
 
             }
@@ -1673,7 +1736,7 @@ namespace ROMS
         {
             try
             {
-
+                udfnCancel();
             }
             catch (Exception ex)
             {
@@ -2884,7 +2947,7 @@ namespace ROMS
             try
             {
                 if (varSupplierPaymentID != 0)
-                {
+                { 
                     varEditFlag = 1;
                     varApplyFlag = 1;
                     varCreatemodeFlag = 1;

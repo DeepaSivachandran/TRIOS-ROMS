@@ -5490,6 +5490,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <None Include="Resources\Payment Cancel.png" />
     <None Include="Resources\zoom-out.jpg" />
     <None Include="Resources\zoom-in.jpg" />
     <None Include="Resources\right rotate.jpg" />
