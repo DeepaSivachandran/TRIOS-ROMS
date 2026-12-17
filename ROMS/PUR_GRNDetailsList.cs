@@ -361,6 +361,7 @@ namespace ROMS
                             grdGRNList.Columns["GRN_STSID"].Visible = false;
                             grdGRNList.Columns["GRN_OrderType"].Visible = false;
                             grdGRNList.Columns["Completed"].Visible = false;
+                            grdGRNList.Columns["GRN_Reprint_Flag"].Visible = false;
                             grdGRNList.Columns["STSID"].Visible = false;
                             grdGRNList.Columns["GRN_INVSTSID"].Visible = false;
                             grdGRNList.Columns["SP_SupplierType"].Visible = false;
@@ -653,7 +654,7 @@ namespace ROMS
                                 }
                             }
                             break;
-                        case "clmCheck":
+                         case "clmCheck":
                             List<string> varValues = new List<string>();
                             foreach (DataGridViewRow row in grdGRNList.Rows)
                             {
@@ -666,6 +667,29 @@ namespace ROMS
                                 }
                             }
                             varGRNCheckedId = varValues.ToArray();
+
+                            break;
+
+                        case "clmGRNReprint":
+
+                            int selectedFlag = Convert.ToInt32(
+                                grdGRNList.CurrentRow.Cells["GRN_Reprint_Flag"].Value ?? 0
+                            );
+
+                            if (selectedFlag == 0)
+                                break;
+
+                            bool isChecked = Convert.ToBoolean(
+                                grdGRNList.CurrentRow.Cells["clmGRNReprint"].Value ?? false
+                            );
+
+                            foreach (DataGridViewRow row in grdGRNList.Rows)
+                            {
+                                if (Convert.ToInt32(row.Cells["GRN_Reprint_Flag"].Value ?? 0) == selectedFlag)
+                                {
+                                    row.Cells["clmGRNReprint"].Value = isChecked;
+                                }
+                            }
 
                             break;
                     }
@@ -1860,6 +1884,7 @@ namespace ROMS
                         cell2.Value = new Bitmap(1, 1);
                         cell2.ReadOnly = true;
                     }
+                    
                     /*
                     if (Convert.ToString(grdGRNList.Rows[i].Cells["GRN Status"].Value) == "")
                     {
@@ -1899,6 +1924,20 @@ namespace ROMS
                     {
                         grdGRNList.Rows[i].Cells["clmCheck"].ReadOnly = false;
                     }
+
+
+                    if (Convert.ToString(grdGRNList.Rows[i].Cells["Completed"].Value) == "0")                    
+                    {
+                        DataGridViewTextBoxCell Check = new DataGridViewTextBoxCell();
+                        Check.Value = null;
+                        grdGRNList.Rows[i].Cells["clmGRNReprint"] = Check;
+                        Check.ReadOnly = true;
+                        //Check.Style.BackColor = Color.LightGray;
+                    }
+                    else
+                    {
+                        grdGRNList.Rows[i].Cells["clmGRNReprint"].ReadOnly = false;
+                    }
                 } 
                 
                 grdGRNList.Columns["ClmEdit"].Frozen = true;
@@ -1923,6 +1962,57 @@ namespace ROMS
                 //grdGRNList.Columns["Supplier"].Frozen = true;
                 //grdGRNList.Columns["Supplier"].DefaultCellStyle.BackColor = Color.AliceBlue;
                 grdGRNList.Columns["clmLocPrint"].Resizable = DataGridViewTriState.False;
+
+
+                // 8 Mild colors
+                Color[] flagColors =
+                {
+                    Color.FromArgb(255, 235, 238), // Light Pink
+                    Color.FromArgb(232, 245, 233), // Light Green
+                    Color.FromArgb(227, 242, 253), // Light Blue
+                    Color.FromArgb(255, 243, 224), // Light Orange
+                    Color.FromArgb(243, 229, 245), // Light Purple
+                    Color.FromArgb(255, 249, 196), // Light Yellow
+                    Color.FromArgb(224, 247, 250), // Light Cyan
+                    Color.FromArgb(239, 235, 233), // Light Brown
+                    Color.FromArgb(252, 228, 236), // Rose
+                    Color.FromArgb(232, 234, 246), // Indigo
+                    Color.FromArgb(220, 237, 200), // Lime
+                    Color.FromArgb(255, 224, 178), // Peach
+                    Color.FromArgb(209, 250, 229), // Mint
+                    Color.FromArgb(225, 190, 231), // Lavender
+                    Color.FromArgb(255, 236, 179), // Amber
+                    Color.FromArgb(178, 235, 242), // Aqua
+                    Color.FromArgb(215, 204, 200), // Coffee
+                    Color.FromArgb(248, 187, 208), // Soft Pink
+                    Color.FromArgb(200, 230, 201), // Soft Green
+                    Color.FromArgb(187, 222, 251)  // Soft Sky Blue
+                };
+
+                Random random = new Random();
+                Dictionary<int, Color> flagColorMap = new Dictionary<int, Color>();
+
+                foreach (DataGridViewRow row in grdGRNList.Rows)
+                {
+                    if (row.IsNewRow)
+                        continue;
+
+                    int flag = Convert.ToInt32(
+                        row.Cells["GRN_Reprint_Flag"].Value ?? 0
+                    );
+
+                    // Skip zero values
+                    if (flag == 0)
+                        continue;
+
+                    // Assign a color only once for each unique flag
+                    if (!flagColorMap.ContainsKey(flag))
+                    {
+                        flagColorMap.Add(flag, flagColors[random.Next(flagColors.Length)]);
+                    }
+
+                    row.Cells["clmGRNReprint"].Style.BackColor = flagColorMap[flag];
+                }
             }
             catch (Exception ex)
             {
