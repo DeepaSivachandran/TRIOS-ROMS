@@ -4479,7 +4479,7 @@ using System.Windows.Forms;
                     MainForm.objCP_Product_Supplier.MdiParent = this.ParentForm;
                     MainForm.objCP_Product_Supplier.ShowDialog();
                 }
-                if (e.KeyCode == Keys.F4) //Supplier products
+                if (e.KeyCode == Keys.F6) //Products Details
                 {
                     MainForm.objCP_ProductDetails = new CP_ProductDetails(); 
                     MainForm.objCP_ProductDetails.MdiParent = this.ParentForm;
@@ -5115,7 +5115,7 @@ using System.Windows.Forms;
                 objError.WriteFile(ex);
             }
         }
-         private void tsmF4_Click(object sender, EventArgs e)
+        private void tsmF6_Click(object sender, EventArgs e)
         {
             MainForm.objCP_ProductDetails = new CP_ProductDetails();
             MainForm.objCP_ProductDetails.MdiParent = this.ParentForm;
