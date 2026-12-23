@@ -1085,6 +1085,7 @@ namespace ROMS
                                     }
                                     else { varConvertFlag = 1; }
                                 }
+                                udfnArrangeSupplierRowsByParent();
                                 lblTpro.Text = Convert.ToString(grdSupplierList.Rows.Count);
                                
                             }
@@ -2856,7 +2857,7 @@ namespace ROMS
                     }
                 }
 
-                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmPicode")
+                if (e.ColumnIndex >= 0 && grdSupplierList.Columns[e.ColumnIndex].Name == "clmPicode")
                 {
                     udfnConvertProductDetails(sender, e);
                 }
@@ -3550,6 +3551,7 @@ namespace ROMS
                             }
                             udfnApplyPurchaseRecQtyEditState(i, Convert.ToInt16(objDs.Tables[0].Rows[i]["PEAConvertedProductFlag"]), Convert.ToString(objDs.Tables[0].Rows[i]["ParentConvertFlag"]));
                         }
+                        udfnArrangePurchaseRowsByParent();
                         grdPurchaseList.Columns["clmProductName"].DefaultCellStyle.Font = new System.Drawing.Font("Uni Ila.Sundaram-03", 11.75F);
                         lblTpro.Text = Convert.ToString(grdPurchaseList.RowCount) + " / " + Convert.ToString(varInvQty);
                     }
@@ -5693,6 +5695,10 @@ namespace ROMS
                 DataTable objPurchaseentry = new DataTable();
                 DataTable objPurchaseentryDetails = new DataTable();
                 DataTable objPurchaseProdValidation = new DataTable();
+                if (!udfnValidateConversionChildRows())
+                {
+                    return;
+                }
                 (objPurchaseentry, objPurchaseProdValidation) = udfnobjPurchaseprod();
                 objTRN_PurchaseEntryApproval.ParaTRN_Purchase_Products = objPurchaseentry;
                 objPurchaseentryDetails = udfnobjPurchaseprodDetailsConvertProduct();
@@ -7935,82 +7941,9 @@ namespace ROMS
                         case "clmConvert":
                             try
                             {
-                                DataGridView dgv = sender as DataGridView;
-                                string varPICode = "", varProMRP = "", varInvoiceMRP = "", varInvoiceBatchNo = "",
-                                    varInvoiceExpiryDate = "", varProdutShelfLife = "", varActualShelffLife = "", varShelfLifePer = "", varProductExpiryDate = "",varParentPURPRID="",
-                                    varErrorFlag="0";
-                                if (e.ColumnIndex != 0)
+                                if (e.ColumnIndex != 0 && e.RowIndex >= 0)
                                 {
-                                    grdSupplierList.Rows.Add(false,grdSupplierList.Rows.Count + 1, null, "None",
-                                    "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-                                    "", "", "", "", "", "", "", "", 0, 0, 0, 0, 0, "0", 0, "0", 0, 0, 0, 0, 0, 0, "");
-                                    string varProductType = "0";
-                                    if (Convert.ToString(cmbEntryType.SelectedValue) == "56")
-                                    { varProductType = "0"; }
-                                    else if (Convert.ToString(cmbEntryType.SelectedValue) == "55")
-                                    { varProductType = "214"; }
-                                    else if (Convert.ToString(cmbEntryType.SelectedValue) == "57")
-                                    { varProductType = "219"; }
-                                    else if (Convert.ToString(cmbEntryType.SelectedValue) == "54")
-                                    { varProductType = "217"; }
-                                    varPICode = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmPicode"].Value);
-                                    varProMRP = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmProMRP"].Value);
-                                    varInvoiceMRP = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmMRP"].Value);
-                                    varInvoiceBatchNo = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmBatchno"].Value);
-                                    varInvoiceExpiryDate = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmexpirydate"].Value);
-                                    varProductExpiryDate = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmProExpiryDate"].Value);
-
-                                    varProdutShelfLife = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmShelflife"].Value);
-                                    varActualShelffLife = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmactuallife"].Value);
-                                    varShelfLifePer = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmshelfper"].Value);
-                                    varParentPURPRID = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmPURPRIDDetail"].Value); 
-
-                                    string varInwardDate = DateTime.Now.ToString("dd/MM/yyyy", CultureInfo.InvariantCulture);
-
-                                    grdSupplierList.ReadOnly = false;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].ReadOnly = false;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConditionID"].Value = "275"; // nodifference    
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmReasonID"].Value = "286";
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmid"].Value = varProductType;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"].Value = varPICode;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvertProduct"].Value = Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmPURPRIDDetail"].Value);
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmProMRP"].Value = varProMRP;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmMRP"].Value = varInvoiceMRP; 
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmBatchno"].Value = varInvoiceBatchNo;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmexpirydate"].Value = varInvoiceExpiryDate;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmProExpiryDate"].Value = varProductExpiryDate;
-
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmShelflife"].Value = varProdutShelfLife;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmactuallife"].Value = varActualShelffLife;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmshelfper"].Value = varShelfLifePer;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmParentPURPRID"].Value = varParentPURPRID;
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmErrMarkFlag"].Value = varErrorFlag;
-
-                                    //grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvertProductFlag"].Value = "1"; 
-                                    grdSupplierList.Columns["clmRemove"].Visible = true;
-                                    int rowcount = Convert.ToInt32(grdSupplierList.RowCount - 1);
-                                    //for (int i = 0; i < rowcount; i++)
-                                    //{
-                                    //    if (i == rowcount)
-                                    //    {
-                                    //        grdSupplierList.Rows[i].ReadOnly = false;
-                                    //    }
-                                    //    else
-                                    //    {
-                                    //        grdSupplierList.Rows[i].ReadOnly = true;
-                                    //    }
-                                    //    //if (Convert.ToString(grdSupplierList.Rows[i].Cells["clmConvertProductFlag"].Value) == "0")
-                                    //    //{
-                                    //    //    ((DataGridViewImageCell)grdSupplierList.Rows[i].Cells["clmRemove"]).Value = new System.Drawing.Bitmap(1, 1);
-                                    //    //}
-                                    //}
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].ReadOnly = false;
-                                    ((DataGridViewImageCell)grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1); 
-                                    grdSupplierList.CurrentCell = grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"];
-                                    grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"].ReadOnly = false ; 
-                                    udfnConvertProductDetails(sender, e);
-                                    udfnConvertButtonVisibility();
-                                    pbConvertSaveFlag = 1;
+                                    udfnInsertConversionChildRow(e.RowIndex);
                                 }
                             }
                             catch (Exception ex)
@@ -8124,12 +8057,536 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
+        private int udfnGridIntValue(object value)
+        {
+            int parsedValue = 0;
+            int.TryParse(Convert.ToString(value)?.Trim(), out parsedValue);
+            return parsedValue;
+        }
+        private string udfnGridTextValue(object value)
+        {
+            if (value == null || value == DBNull.Value)
+            {
+                return "";
+            }
+            return Convert.ToString(value).Trim();
+        }
+        private bool udfnIsConversionChildRow(int rowIndex)
+        {
+            if (rowIndex < 0 || rowIndex >= grdSupplierList.Rows.Count)
+            {
+                return false;
+            }
+            return udfnGridIntValue(grdSupplierList.Rows[rowIndex].Cells["clmParentPURPRID"].Value) != 0;
+        }
+        private bool udfnIsGridCellEditable(DataGridView grid, int rowIndex, string columnName)
+        {
+            if (grid.ReadOnly || grid.Columns[columnName].ReadOnly || grid.Rows[rowIndex].ReadOnly)
+            {
+                return false;
+            }
+            return !grid.Rows[rowIndex].Cells[columnName].ReadOnly;
+        }
+        private void udfnInsertConversionChildRow(int parentRowIndex)
+        {
+            if (parentRowIndex < 0 || parentRowIndex >= grdSupplierList.Rows.Count)
+            {
+                return;
+            }
+            if (udfnIsConversionChildRow(parentRowIndex))
+            {
+                return;
+            }
+            string varParentPURPRID = udfnGridTextValue(grdSupplierList.Rows[parentRowIndex].Cells["clmPURPRIDDetail"].Value);
+            if (varParentPURPRID == "" || varParentPURPRID == "0")
+            {
+                return;
+            }
+            int insertIndex = parentRowIndex + 1;
+            while (insertIndex < grdSupplierList.Rows.Count
+                && udfnGridTextValue(grdSupplierList.Rows[insertIndex].Cells["clmParentPURPRID"].Value) == varParentPURPRID)
+            {
+                insertIndex++;
+            }
+            grdSupplierList.Rows.Insert(insertIndex, false, insertIndex + 1, null, "None",
+                "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
+                "", "", "", "", "", "", "", "", 0, 0, 0, 0, 0, "0", 0, "0", 0, 0, 0, 0, 0, 0, "");
+            string varProductType = "0";
+            if (Convert.ToString(cmbEntryType.SelectedValue) == "56")
+            { varProductType = "0"; }
+            else if (Convert.ToString(cmbEntryType.SelectedValue) == "55")
+            { varProductType = "214"; }
+            else if (Convert.ToString(cmbEntryType.SelectedValue) == "57")
+            { varProductType = "219"; }
+            else if (Convert.ToString(cmbEntryType.SelectedValue) == "54")
+            { varProductType = "217"; }
+
+            grdSupplierList.ReadOnly = false;
+            DataGridViewRow childRow = grdSupplierList.Rows[insertIndex];
+            childRow.ReadOnly = false;
+            childRow.Cells["clmConditionID"].Value = "275";
+            childRow.Cells["clmReasonID"].Value = "286";
+            childRow.Cells["clmid"].Value = varProductType;
+            childRow.Cells["clmConvertProduct"].Value = varParentPURPRID;
+            childRow.Cells["clmParentPURPRID"].Value = varParentPURPRID;
+            childRow.Cells["clmParentPurid"].Value = varParentPURPRID;
+            childRow.Cells["clmErrMarkFlag"].Value = "0";
+            childRow.Cells["clmPURPRIDDetail"].Value = "0";
+            childRow.Cells["clmPicode"].Value = "";
+            childRow.Cells["clmProid"].Value = "";
+            childRow.Cells["clmProTname"].Value = "";
+            childRow.Cells["clmMRP"].Value = "";
+            childRow.Cells["clmProMRP"].Value = "";
+            childRow.Cells["clmexpirydate"].Value = "";
+            childRow.Cells["clmProExpiryDate"].Value = "";
+            childRow.Cells["clmBatchno"].Value = "";
+            childRow.Cells["clmProBatchNo"].Value = "";
+            childRow.Cells["clmLocation"].Value = "";
+            childRow.Cells["clmrack"].Value = "";
+            childRow.Cells["slid"].Value = "";
+            childRow.Cells["rkid"].Value = "";
+            grdSupplierList.Columns["clmRemove"].Visible = true;
+            ((DataGridViewImageCell)childRow.Cells["clmConvert"]).Value = new System.Drawing.Bitmap(1, 1);
+            childRow.Cells["clmPicode"].ReadOnly = false;
+            childRow.Cells["clmPicode"].Style.BackColor = Color.PaleGreen;
+            childRow.Cells["clmPicode"].Style.ForeColor = Color.Black;
+            udfnApplyConversionLocationRackState(insertIndex);
+            grdSupplierList.CurrentCell = childRow.Cells["clmPicode"];
+            udfnConvertButtonVisibility();
+            pbConvertSaveFlag = 1;
+        }
+        private void udfnApplyConversionLocationRackState(int rowIndex)
+        {
+            DataGridViewRow childRow = grdSupplierList.Rows[rowIndex];
+            if (udfnIsGridCellEditable(grdSupplierList, rowIndex, "clmLocation"))
+            {
+                childRow.Cells["clmLocation"].Style.BackColor = Color.PaleGreen;
+                childRow.Cells["clmLocation"].Style.ForeColor = Color.Black;
+            }
+            else
+            {
+                childRow.Cells["clmLocation"].Style.BackColor = Color.LightGray;
+                childRow.Cells["clmLocation"].Style.ForeColor = Color.Black;
+            }
+            if (udfnIsGridCellEditable(grdSupplierList, rowIndex, "clmrack"))
+            {
+                childRow.Cells["clmrack"].Style.BackColor = Color.PaleGreen;
+                childRow.Cells["clmrack"].Style.ForeColor = Color.Black;
+            }
+            else
+            {
+                childRow.Cells["clmrack"].Style.BackColor = Color.LightGray;
+                childRow.Cells["clmrack"].Style.ForeColor = Color.Black;
+            }
+        }
+        private bool udfnConversionValuesEqual(object parentValue, object childValue, bool numericCompare, bool dateCompare)
+        {
+            string parentText = udfnGridTextValue(parentValue);
+            string childText = udfnGridTextValue(childValue);
+            if (parentText == "" && childText == "")
+            {
+                return true;
+            }
+            if (numericCompare)
+            {
+                decimal parentNumber = 0, childNumber = 0;
+                if (decimal.TryParse(parentText, NumberStyles.Any, CultureInfo.InvariantCulture, out parentNumber)
+                    && decimal.TryParse(childText, NumberStyles.Any, CultureInfo.InvariantCulture, out childNumber))
+                {
+                    return parentNumber == childNumber;
+                }
+                if (decimal.TryParse(parentText, NumberStyles.Any, CultureInfo.CurrentCulture, out parentNumber)
+                    && decimal.TryParse(childText, NumberStyles.Any, CultureInfo.CurrentCulture, out childNumber))
+                {
+                    return parentNumber == childNumber;
+                }
+            }
+            if (dateCompare)
+            {
+                DateTime parentDate, childDate;
+                string[] formats = { "dd/MM/yyyy", "d/M/yyyy", "dd/MM/yy", "d/M/yy", "yyyy-MM-dd" };
+                if (DateTime.TryParseExact(parentText, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out parentDate)
+                    && DateTime.TryParseExact(childText, formats, CultureInfo.InvariantCulture, DateTimeStyles.None, out childDate))
+                {
+                    return parentDate.Date == childDate.Date;
+                }
+                if (DateTime.TryParse(parentText, CultureInfo.InvariantCulture, DateTimeStyles.None, out parentDate)
+                    && DateTime.TryParse(childText, CultureInfo.InvariantCulture, DateTimeStyles.None, out childDate))
+                {
+                    return parentDate.Date == childDate.Date;
+                }
+            }
+            return string.Equals(parentText, childText, StringComparison.OrdinalIgnoreCase);
+        }
+        private bool udfnSameProductAttributesMatch(int parentRowIndex, int childRowIndex)
+        {
+            DataGridViewRow parentRow = grdSupplierList.Rows[parentRowIndex];
+            DataGridViewRow childRow = grdSupplierList.Rows[childRowIndex];
+            int applicableCount = 0;
+            int matchedCount = 0;
+
+            bool mrpEnabled = udfnGridTextValue(childRow.Cells["clmMrpFlag"].Value) != "0"
+                && udfnGridTextValue(childRow.Cells["clmMrpFlag"].Value) != ""
+                && udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmMRP");
+            if (mrpEnabled)
+            {
+                applicableCount++;
+                bool invoiceMrpSame = udfnConversionValuesEqual(parentRow.Cells["clmMRP"].Value, childRow.Cells["clmMRP"].Value, true, false);
+                bool productMrpSame = true;
+                if (udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmProMRP"))
+                {
+                    productMrpSame = udfnConversionValuesEqual(parentRow.Cells["clmProMRP"].Value, childRow.Cells["clmProMRP"].Value, true, false);
+                }
+                if (invoiceMrpSame && productMrpSame)
+                {
+                    matchedCount++;
+                }
+            }
+
+            bool expiryEnabled = udfnGridIntValue(childRow.Cells["clmShelflifeenable"].Value) == 1
+                && udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmexpirydate");
+            if (expiryEnabled)
+            {
+                applicableCount++;
+                bool invoiceExpirySame = udfnConversionValuesEqual(parentRow.Cells["clmexpirydate"].Value, childRow.Cells["clmexpirydate"].Value, false, true);
+                bool productExpirySame = true;
+                if (udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmProExpiryDate"))
+                {
+                    productExpirySame = udfnConversionValuesEqual(parentRow.Cells["clmProExpiryDate"].Value, childRow.Cells["clmProExpiryDate"].Value, false, true);
+                }
+                if (invoiceExpirySame && productExpirySame)
+                {
+                    matchedCount++;
+                }
+            }
+
+            bool batchEnabled = udfnGridTextValue(childRow.Cells["clmBatchenable"].Value) == "72"
+                && udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmBatchno");
+            if (batchEnabled)
+            {
+                applicableCount++;
+                bool invoiceBatchSame = udfnConversionValuesEqual(parentRow.Cells["clmBatchno"].Value, childRow.Cells["clmBatchno"].Value, false, false);
+                bool productBatchSame = true;
+                if (udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmProBatchNo"))
+                {
+                    productBatchSame = udfnConversionValuesEqual(parentRow.Cells["clmProBatchNo"].Value, childRow.Cells["clmProBatchNo"].Value, false, false);
+                }
+                if (invoiceBatchSame && productBatchSame)
+                {
+                    matchedCount++;
+                }
+            }
+
+            if (udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmLocation"))
+            {
+                applicableCount++;
+                bool locationIdSame = udfnConversionValuesEqual(parentRow.Cells["slid"].Value, childRow.Cells["slid"].Value, true, false);
+                bool locationNameSame = udfnConversionValuesEqual(parentRow.Cells["clmLocation"].Value, childRow.Cells["clmLocation"].Value, false, false);
+                if (locationIdSame && locationNameSame)
+                {
+                    matchedCount++;
+                }
+            }
+
+            if (udfnIsGridCellEditable(grdSupplierList, childRowIndex, "clmrack"))
+            {
+                applicableCount++;
+                bool rackIdSame = udfnConversionValuesEqual(parentRow.Cells["rkid"].Value, childRow.Cells["rkid"].Value, true, false);
+                bool rackNameSame = udfnConversionValuesEqual(parentRow.Cells["clmrack"].Value, childRow.Cells["clmrack"].Value, false, false);
+                if (rackIdSame && rackNameSame)
+                {
+                    matchedCount++;
+                }
+            }
+
+            if (applicableCount == 0)
+            {
+                return false;
+            }
+            return matchedCount == applicableCount;
+        }
+        private void udfnHighlightConversionChildRow(int rowIndex)
+        {
+            foreach (DataGridViewCell cell in grdSupplierList.Rows[rowIndex].Cells)
+            {
+                cell.Style.BackColor = Color.LightPink;
+                cell.Style.ForeColor = Color.Black;
+            }
+        }
+        private void udfnRestoreConversionChildRowColors(int rowIndex)
+        {
+            DataGridViewRow childRow = grdSupplierList.Rows[rowIndex];
+            foreach (DataGridViewCell cell in childRow.Cells)
+            {
+                cell.Style.BackColor = Color.Empty;
+                cell.Style.ForeColor = Color.Empty;
+            }
+            string mrpFlag = udfnGridTextValue(childRow.Cells["clmMrpFlag"].Value);
+            string shelfFlag = udfnGridTextValue(childRow.Cells["clmShelflifeenable"].Value);
+            string batchEnable = udfnGridTextValue(childRow.Cells["clmBatchenable"].Value);
+            string batchGeneration = udfnGridTextValue(childRow.Cells["clmBatchgeneration"].Value);
+            if (mrpFlag == "0" || mrpFlag == "")
+            {
+                childRow.Cells["clmMRP"].Style.BackColor = Color.LightGray;
+                childRow.Cells["clmProMRP"].Style.BackColor = Color.LightGray;
+            }
+            else
+            {
+                childRow.Cells["clmMRP"].Style.BackColor = childRow.Cells["clmMRP"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+                childRow.Cells["clmProMRP"].Style.BackColor = childRow.Cells["clmProMRP"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+            }
+            if (shelfFlag != "1")
+            {
+                childRow.Cells["clmexpirydate"].Style.BackColor = Color.LightGray;
+                childRow.Cells["clmProExpiryDate"].Style.BackColor = Color.LightGray;
+            }
+            else
+            {
+                childRow.Cells["clmexpirydate"].Style.BackColor = childRow.Cells["clmexpirydate"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+                childRow.Cells["clmProExpiryDate"].Style.BackColor = childRow.Cells["clmProExpiryDate"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+            }
+            if (batchEnable == "72" && batchGeneration == "75")
+            {
+                childRow.Cells["clmBatchno"].Style.BackColor = childRow.Cells["clmBatchno"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+                childRow.Cells["clmProBatchNo"].Style.BackColor = childRow.Cells["clmProBatchNo"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+            }
+            else
+            {
+                childRow.Cells["clmBatchno"].Style.BackColor = Color.LightGray;
+                childRow.Cells["clmProBatchNo"].Style.BackColor = Color.LightGray;
+            }
+            childRow.Cells["clmPicode"].Style.BackColor = childRow.Cells["clmPicode"].ReadOnly ? Color.LightGray : Color.PaleGreen;
+            childRow.Cells["clmPicode"].Style.ForeColor = Color.Black;
+            udfnApplyConversionLocationRackState(rowIndex);
+        }
+        private int udfnFindSupplierParentRow(int parentPurprid)
+        {
+            for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+            {
+                if (udfnGridIntValue(grdSupplierList.Rows[i].Cells["clmPURPRIDDetail"].Value) == parentPurprid
+                    && !udfnIsConversionChildRow(i))
+                {
+                    return i;
+                }
+            }
+            return -1;
+        }
+        private bool udfnValidateConversionChildRows()
+        {
+            bool validationFailed = false;
+            bool missingProduct = false;
+            for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+            {
+                if (!udfnIsConversionChildRow(i))
+                {
+                    continue;
+                }
+                udfnRestoreConversionChildRowColors(i);
+                int childProductId = udfnGridIntValue(grdSupplierList.Rows[i].Cells["clmProid"].Value);
+                if (childProductId == 0)
+                {
+                    missingProduct = true;
+                    udfnHighlightConversionChildRow(i);
+                    continue;
+                }
+                int parentPurprid = udfnGridIntValue(grdSupplierList.Rows[i].Cells["clmParentPURPRID"].Value);
+                int parentRowIndex = udfnFindSupplierParentRow(parentPurprid);
+                if (parentRowIndex < 0)
+                {
+                    continue;
+                }
+                int parentProductId = udfnGridIntValue(grdSupplierList.Rows[parentRowIndex].Cells["clmProid"].Value);
+                if (parentProductId != 0 && parentProductId == childProductId && udfnSameProductAttributesMatch(parentRowIndex, i))
+                {
+                    validationFailed = true;
+                    udfnHighlightConversionChildRow(i);
+                }
+            }
+            if (missingProduct)
+            {
+                MessageBox.Show("Please select a product for the conversion row.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            if (validationFailed)
+            {
+                MessageBox.Show("The parent and conversion product have identical applicable attributes. Please change at least one attribute before converting.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+            return true;
+        }
+        private void udfnMoveGridRow(DataGridView grid, int fromIndex, int toIndex)
+        {
+            if (fromIndex == toIndex || fromIndex < 0 || toIndex < 0 || fromIndex >= grid.Rows.Count || toIndex >= grid.Rows.Count)
+            {
+                return;
+            }
+            DataGridViewRow row = grid.Rows[fromIndex];
+            grid.Rows.RemoveAt(fromIndex);
+            if (fromIndex < toIndex)
+            {
+                toIndex--;
+            }
+            grid.Rows.Insert(toIndex, row);
+        }
+        private void udfnArrangeRowsByParent(DataGridView grid, string idColumn, string parentColumn, string serialColumn)
+        {
+            if (grid.Rows.Count < 2)
+            {
+                return;
+            }
+            List<int> orderedIndexes = new List<int>();
+            HashSet<int> usedIndexes = new HashSet<int>();
+            for (int i = 0; i < grid.Rows.Count; i++)
+            {
+                if (grid.Rows[i].IsNewRow || usedIndexes.Contains(i))
+                {
+                    continue;
+                }
+                if (udfnGridIntValue(grid.Rows[i].Cells[parentColumn].Value) != 0)
+                {
+                    continue;
+                }
+                orderedIndexes.Add(i);
+                usedIndexes.Add(i);
+                int parentId = udfnGridIntValue(grid.Rows[i].Cells[idColumn].Value);
+                if (parentId == 0)
+                {
+                    continue;
+                }
+                for (int j = 0; j < grid.Rows.Count; j++)
+                {
+                    if (grid.Rows[j].IsNewRow || usedIndexes.Contains(j))
+                    {
+                        continue;
+                    }
+                    if (udfnGridIntValue(grid.Rows[j].Cells[parentColumn].Value) == parentId)
+                    {
+                        orderedIndexes.Add(j);
+                        usedIndexes.Add(j);
+                    }
+                }
+            }
+            for (int i = 0; i < grid.Rows.Count; i++)
+            {
+                if (!grid.Rows[i].IsNewRow && !usedIndexes.Contains(i))
+                {
+                    orderedIndexes.Add(i);
+                }
+            }
+            bool alreadyOrdered = true;
+            for (int i = 0; i < orderedIndexes.Count; i++)
+            {
+                if (orderedIndexes[i] != i)
+                {
+                    alreadyOrdered = false;
+                    break;
+                }
+            }
+            if (!alreadyOrdered)
+            {
+                List<DataGridViewRow> orderedRows = new List<DataGridViewRow>();
+                foreach (int rowIndex in orderedIndexes)
+                {
+                    orderedRows.Add(grid.Rows[rowIndex]);
+                }
+                for (int i = 0; i < orderedRows.Count; i++)
+                {
+                    int currentIndex = grid.Rows.IndexOf(orderedRows[i]);
+                    udfnMoveGridRow(grid, currentIndex, i);
+                }
+            }
+            if (!string.IsNullOrEmpty(serialColumn) && grid.Columns.Contains(serialColumn))
+            {
+                for (int i = 0; i < grid.Rows.Count; i++)
+                {
+                    if (!grid.Rows[i].IsNewRow)
+                    {
+                        grid.Rows[i].Cells[serialColumn].Value = i + 1;
+                    }
+                }
+            }
+        }
+        private int udfnSupplierRowParentId(DataGridViewRow row)
+        {
+            int parentId = udfnGridIntValue(row.Cells["clmParentPurid"].Value);
+            if (parentId == 0)
+            {
+                parentId = udfnGridIntValue(row.Cells["clmParentPURPRID"].Value);
+            }
+            return parentId;
+        }
+        private void udfnArrangeSupplierRowsByParent()
+        {
+            if (grdSupplierList.Rows.Count < 2)
+            {
+                return;
+            }
+            List<int> orderedIndexes = new List<int>();
+            HashSet<int> usedIndexes = new HashSet<int>();
+            for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+            {
+                if (grdSupplierList.Rows[i].IsNewRow || usedIndexes.Contains(i) || udfnSupplierRowParentId(grdSupplierList.Rows[i]) != 0)
+                {
+                    continue;
+                }
+                orderedIndexes.Add(i);
+                usedIndexes.Add(i);
+                int parentId = udfnGridIntValue(grdSupplierList.Rows[i].Cells["clmPURPRIDDetail"].Value);
+                if (parentId == 0)
+                {
+                    continue;
+                }
+                for (int j = 0; j < grdSupplierList.Rows.Count; j++)
+                {
+                    if (grdSupplierList.Rows[j].IsNewRow || usedIndexes.Contains(j))
+                    {
+                        continue;
+                    }
+                    if (udfnSupplierRowParentId(grdSupplierList.Rows[j]) == parentId)
+                    {
+                        orderedIndexes.Add(j);
+                        usedIndexes.Add(j);
+                    }
+                }
+            }
+            for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+            {
+                if (!grdSupplierList.Rows[i].IsNewRow && !usedIndexes.Contains(i))
+                {
+                    orderedIndexes.Add(i);
+                }
+            }
+            List<DataGridViewRow> orderedRows = new List<DataGridViewRow>();
+            foreach (int rowIndex in orderedIndexes)
+            {
+                orderedRows.Add(grdSupplierList.Rows[rowIndex]);
+            }
+            for (int i = 0; i < orderedRows.Count; i++)
+            {
+                int currentIndex = grdSupplierList.Rows.IndexOf(orderedRows[i]);
+                udfnMoveGridRow(grdSupplierList, currentIndex, i);
+            }
+        }
+        private void udfnArrangePurchaseRowsByParent()
+        {
+            udfnArrangeRowsByParent(grdPurchaseList, "clmPURPRID", "clmParentFlag", "dataGridViewTextBoxColumn6");
+            udfnApplyPurchaseRecQtyEditState();
+        }
+
          public void udfnConvertProductDetails(object sender, DataGridViewCellEventArgs e)
         {
             try
             {
-                int row = Convert.ToInt16(grdSupplierList.Rows.Count - 1);
-                string SelectedPICode = grdSupplierList.Rows[grdSupplierList.Rows.Count - 1].Cells["clmPicode"].Value?.ToString();
+                if (e == null || e.RowIndex < 0 || e.RowIndex >= grdSupplierList.Rows.Count)
+                {
+                    return;
+                }
+                int row = e.RowIndex;
+                string SelectedPICode = Convert.ToString(grdSupplierList.Rows[row].Cells["clmPicode"].Value);
+                if (string.IsNullOrWhiteSpace(SelectedPICode))
+                {
+                    return;
+                }
                 DataGridView dataGridView = (DataGridView)sender;
                 DataGridViewCell cellPICode = dataGridView.Rows[row].Cells["clmPicode"];
                 DataGridViewCell cellPrid = dataGridView.Rows[row].Cells["clmProid"];
@@ -8292,6 +8749,10 @@ namespace ROMS
                         cellProExpiryDate.ReadOnly = true;
                     } 
                     cellPICode.ReadOnly = false;
+                    if (udfnIsConversionChildRow(row))
+                    {
+                        udfnRestoreConversionChildRowColors(row);
+                    }
                     cellPrid.ReadOnly = true;
                     cellUnit.ReadOnly = true;
                     cellProductName.ReadOnly = true;
