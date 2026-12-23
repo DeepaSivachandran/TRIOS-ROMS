@@ -56,6 +56,8 @@ namespace ROMS
         public int grid_flag = 0, varEditProAdd = 0, varEditFlag = 0, varQuantityErr = 0, varDiscountErr = 0, PbApprovalStsid = 0, varPurEditFlag = 0, varDiscountFlag = 0,
             varSupplierType = 0, pbRefreshFlag = 0, pbConcernTin = 0, pbSupplierTin = 0, varTinFlag = 0;
         public decimal varDiscountPer = 0, varDiscountAmount = 0, pbCostingRate = 0;
+        int varSupplierOriginalSno = 0;
+        bool varSupplierSnoReorderInProgress = false;
         public string varCalculator = "0", varGRNPaymentType = "0";
         public string varPrMRP = "", varPrDate = "", varPrMonth = "", varPrYear = "", varPrLocation = "", varPrRack = "", varPrBatch = "", varPrInvFlag = "",
             varPrslid = "0", varPrRkid = "0", varGRNProCount = "0", varId = "0", varPrid = "0", varPrMRPFlag = "0", varGRNProType = "0", varGrnType = "0", varProductMRP = "0", varProductBatch = "", varProductExpiry = "";
@@ -4185,8 +4187,13 @@ namespace ROMS
                     DataGridViewCell cellSno = dataGridView.Rows[e.RowIndex].Cells["clmsno"];
                     DataGridViewCell cellProConditionID = dataGridView.Rows[e.RowIndex].Cells["clmConditionID"];
 
-                    int varsno = Convert.ToInt16(grdSupplierList.Rows[e.RowIndex].Cells["clmsno"].Value);
-                    var varRowsToUpdate = dtPurchaseAutoComplete.AsEnumerable().Where(r => r.Field<int>("SNo") == Convert.ToInt16(varsno));
+                    if (varSupplierSnoReorderInProgress)
+                    {
+                        return;
+                    }
+                    int varsno = 0;
+                    int.TryParse(Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmsno"].Value), out varsno);
+                    var varRowsToUpdate = dtPurchaseAutoComplete.AsEnumerable().Where(r => r.Field<int>("SNo") == varsno);
 
                     if (e.ColumnIndex == grdSupplierList.Columns["clmLocation"].Index && e.RowIndex >= 0)
                     {
@@ -6158,13 +6165,132 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
+        private void GrdSupplierList_CellBeginEdit(object sender, DataGridViewCellCancelEventArgs e)
+        {
+            try
+            {
+                if (e.RowIndex >= 0 && grdSupplierList.Columns[e.ColumnIndex].Name == "clmsno")
+                {
+                    int.TryParse(Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmsno"].Value), out varSupplierOriginalSno);
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+        private void udfnSyncPurchaseAutoCompleteSno(Dictionary<int, int> snoMap)
+        {
+            if (dtPurchaseAutoComplete == null || dtPurchaseAutoComplete.Rows.Count == 0 || snoMap == null || snoMap.Count == 0)
+            {
+                return;
+            }
+            foreach (DataRow row in dtPurchaseAutoComplete.Rows)
+            {
+                int oldSno = Convert.ToInt32(row["Sno"]);
+                if (snoMap.ContainsKey(oldSno))
+                {
+                    row["Sno"] = -oldSno;
+                }
+            }
+            foreach (DataRow row in dtPurchaseAutoComplete.Rows)
+            {
+                int tempSno = Convert.ToInt32(row["Sno"]);
+                if (tempSno < 0 && snoMap.ContainsKey(-tempSno))
+                {
+                    row["Sno"] = snoMap[-tempSno];
+                }
+            }
+        }
+        private void udfnReorderSupplierListBySno(int rowIndex)
+        {
+            if (varSupplierSnoReorderInProgress || rowIndex < 0 || rowIndex >= grdSupplierList.Rows.Count)
+            {
+                return;
+            }
+
+            DataGridViewRow selectedRow = grdSupplierList.Rows[rowIndex];
+            int totalRows = grdSupplierList.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow);
+            int currentSno = varSupplierOriginalSno > 0 ? varSupplierOriginalSno : (totalRows - rowIndex);
+
+            if (!int.TryParse(Convert.ToString(selectedRow.Cells["clmsno"].Value), out int newSno) || newSno <= 0 || newSno > totalRows)
+            {
+                selectedRow.Cells["clmsno"].Value = currentSno;
+                return;
+            }
+
+            int newIndex = totalRows - newSno;
+            if (rowIndex == newIndex)
+            {
+                selectedRow.Cells["clmsno"].Value = currentSno;
+                return;
+            }
+
+            varSupplierSnoReorderInProgress = true;
+            try
+            {
+                Dictionary<DataGridViewRow, int> oldSnoByRow = new Dictionary<DataGridViewRow, int>();
+                for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+                {
+                    if (grdSupplierList.Rows[i].IsNewRow)
+                    {
+                        continue;
+                    }
+                    int oldSno;
+                    if (i == rowIndex)
+                    {
+                        oldSno = currentSno;
+                    }
+                    else if (!int.TryParse(Convert.ToString(grdSupplierList.Rows[i].Cells["clmsno"].Value), out oldSno))
+                    {
+                        oldSno = totalRows - i;
+                    }
+                    oldSnoByRow[grdSupplierList.Rows[i]] = oldSno;
+                }
+
+                grdSupplierList.Rows.Remove(selectedRow);
+                grdSupplierList.Rows.Insert(newIndex, selectedRow);
+
+                Dictionary<int, int> snoMap = new Dictionary<int, int>();
+                int rowCount = grdSupplierList.Rows.Cast<DataGridViewRow>().Count(r => !r.IsNewRow);
+                for (int i = 0; i < grdSupplierList.Rows.Count; i++)
+                {
+                    if (grdSupplierList.Rows[i].IsNewRow)
+                    {
+                        continue;
+                    }
+                    int regeneratedSno = rowCount - i;
+                    grdSupplierList.Rows[i].Cells["clmsno"].Value = regeneratedSno;
+                    if (oldSnoByRow.ContainsKey(grdSupplierList.Rows[i]) && !snoMap.ContainsKey(oldSnoByRow[grdSupplierList.Rows[i]]))
+                    {
+                        snoMap[oldSnoByRow[grdSupplierList.Rows[i]]] = regeneratedSno;
+                    }
+                }
+                udfnSyncPurchaseAutoCompleteSno(snoMap);
+
+                grdSupplierList.ClearSelection();
+                grdSupplierList.Rows[newIndex].Selected = true;
+            }
+            finally
+            {
+                varSupplierSnoReorderInProgress = false;
+            }
+        }
         private void GrdSupplierList_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             try
-            { 
-                int varsno = Convert.ToInt16(grdSupplierList.Rows[e.RowIndex].Cells["clmsno"].Value);
+            {
+                if (e.RowIndex >= 0 && grdSupplierList.Columns[e.ColumnIndex].Name == "clmsno")
+                {
+                    udfnReorderSupplierListBySno(e.RowIndex);
+                    return;
+                }
+
+                int varsno = 0;
+                int.TryParse(Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmsno"].Value), out varsno);
                 //Auto complete data table to update value
-                var varRowsToUpdate = dtPurchaseAutoComplete.AsEnumerable().Where(r => r.Field<int>("SNo") == Convert.ToInt16(varsno));
+                var varRowsToUpdate = dtPurchaseAutoComplete.AsEnumerable().Where(r => r.Field<int>("SNo") == varsno);
                 if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmMRP")
                 {
                     if (Convert.ToString(grdSupplierList.Rows[e.RowIndex].Cells["clmMRP"].Value) != "")
@@ -6374,54 +6500,6 @@ namespace ROMS
                     {
                         udfnConvertProductDetails(sender, e);
                     }  
-                }
-                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmsno")
-                {
-
-                    if (e.RowIndex < 0 || grdSupplierList.Columns[e.ColumnIndex].Name != "clmsno")
-                        return;
-
-                    DataGridViewRow selectedRow = grdSupplierList.Rows[e.RowIndex];
-
-                    if (!int.TryParse(Convert.ToString(selectedRow.Cells["clmsno"].Value),
-                        out int newSno))
-                        return;
-
-                    // Do not allow 0 or negative values
-                    if (newSno <= 0)
-                    {
-                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
-                        return;
-                    }
-
-                    int totalRows = grdSupplierList.Rows.Cast<DataGridViewRow>()
-                        .Count(r => !r.IsNewRow);
-
-                    // Do not allow S.No. greater than total rows
-                    if (newSno > totalRows)
-                    {
-                        selectedRow.Cells["clmsno"].Value = e.RowIndex + 1;
-                        return;
-                    }
-
-                    int oldIndex = e.RowIndex;
-                    int newIndex = newSno - 1;
-
-                    if (oldIndex == newIndex)
-                        return;
-
-                    grdSupplierList.Rows.Remove(selectedRow);
-                    grdSupplierList.Rows.Insert(newIndex, selectedRow);
-
-                    // Regenerate S.No.
-                    for (int i = 0; i < grdSupplierList.Rows.Count; i++)
-                    {
-                        if (!grdSupplierList.Rows[i].IsNewRow)
-                            grdSupplierList.Rows[i].Cells["clmsno"].Value = i + 1;
-                    }
-
-                    grdSupplierList.ClearSelection();
-                    grdSupplierList.Rows[newIndex].Selected = true;
                 }
             }
             catch (Exception ex)

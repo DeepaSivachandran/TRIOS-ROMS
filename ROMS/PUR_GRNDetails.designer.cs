@@ -1754,6 +1754,7 @@
             this.grdGrnlist.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.grdGrnlist.Size = new System.Drawing.Size(1302, 334);
             this.grdGrnlist.TabIndex = 4;
+            this.grdGrnlist.CellBeginEdit += new System.Windows.Forms.DataGridViewCellCancelEventHandler(this.GrdGrnlist_CellBeginEdit);
             this.grdGrnlist.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdGrnlist_CellContentClick);
             this.grdGrnlist.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdGrnlist_CellEndEdit);
             this.grdGrnlist.CellEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.GrdGrnlist_CellEnter);
@@ -1955,7 +1956,7 @@
             this.clmsno.MaxInputLength = 4;
             this.clmsno.MinimumWidth = 6;
             this.clmsno.Name = "clmsno";
-            this.clmsno.ReadOnly = true;
+            this.clmsno.ReadOnly = false;
             this.clmsno.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.clmsno.Width = 50;
             // 
