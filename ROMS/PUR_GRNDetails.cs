@@ -38,6 +38,7 @@ namespace ROMS
         int grid_flag = 0;
         int varGrnOriginalSno = 0;
         bool varGrnSnoReorderInProgress = false;
+        bool varGrnSnoReorderPending = false;
         public int varGrnId = 0, varCloseflag = 0, pbDateflag = 0, varShelflife = 0, varMRPFlag = 0, varMRPEditflag = 0, expirydateFlag = 0, varErrorFormat = 0, varcount = 0, varErroronGrid = 0, varpono = 0, varModifiedFlag = 0, varUpDownKey = 0, varDecimal = 0, shelfLifeError = 0,MismatchQtyError=0;
         public bool VarSearchFlag = true;
         public int PbVerified = 0, ParaSupplierAMT = 0, varSupplierType = 0, varGRNPrintFlag = 0;
@@ -4575,6 +4576,45 @@ namespace ROMS
                 }
             }
         }
+        private void udfnQueueGrnListSnoReorder(int rowIndex)
+        {
+            if (varGrnSnoReorderInProgress || varGrnSnoReorderPending || rowIndex < 0)
+            {
+                return;
+            }
+
+            varGrnSnoReorderPending = true;
+            int capturedOriginalSno = varGrnOriginalSno;
+            MethodInvoker reorderAction = delegate
+            {
+                try
+                {
+                    varGrnOriginalSno = capturedOriginalSno;
+                    udfnReorderGrnListBySno(rowIndex);
+                }
+                finally
+                {
+                    varGrnSnoReorderPending = false;
+                }
+            };
+
+            try
+            {
+                if (IsHandleCreated)
+                {
+                    BeginInvoke(reorderAction);
+                }
+                else
+                {
+                    reorderAction();
+                }
+            }
+            catch (Exception)
+            {
+                varGrnSnoReorderPending = false;
+                throw;
+            }
+        }
         private void udfnReorderGrnListBySno(int rowIndex)
         {
             if (varGrnSnoReorderInProgress || rowIndex < 0 || rowIndex >= grdGrnlist.Rows.Count)
@@ -4655,7 +4695,7 @@ namespace ROMS
             {
                 if (e.RowIndex >= 0 && grdGrnlist.Columns[e.ColumnIndex].Name == "clmsno")
                 {
-                    udfnReorderGrnListBySno(e.RowIndex);
+                    udfnQueueGrnListSnoReorder(e.RowIndex);
                     return;
                 }
                 if (varErrorFormat == 0)

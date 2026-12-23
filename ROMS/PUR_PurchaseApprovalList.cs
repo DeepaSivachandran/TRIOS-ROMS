@@ -294,7 +294,7 @@ namespace ROMS
                     main.CurrentParentListForm = this;
                     MainForm.objPUR_PurchaseEntryApproval.Show();
                 }
-                catch (Exception ex)
+                catch (Exception ex) 
                 {
                     objError = new DataError();
                     objError.WriteFile(ex);

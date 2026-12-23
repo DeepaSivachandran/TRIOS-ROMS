@@ -4100,6 +4100,7 @@
             this.clmConvertedProFlag.HeaderText = "Converted Pro Flag";
             this.clmConvertedProFlag.Name = "clmConvertedProFlag";
             this.clmConvertedProFlag.ReadOnly = true;
+            this.clmConvertedProFlag.Visible = false;
             // 
             // clmConvertedProID
             // 

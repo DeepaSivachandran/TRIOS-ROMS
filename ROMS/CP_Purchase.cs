@@ -58,6 +58,7 @@ namespace ROMS
         public decimal varDiscountPer = 0, varDiscountAmount = 0, pbCostingRate = 0;
         int varSupplierOriginalSno = 0;
         bool varSupplierSnoReorderInProgress = false;
+        bool varSupplierSnoReorderPending = false;
         public string varCalculator = "0", varGRNPaymentType = "0";
         public string varPrMRP = "", varPrDate = "", varPrMonth = "", varPrYear = "", varPrLocation = "", varPrRack = "", varPrBatch = "", varPrInvFlag = "",
             varPrslid = "0", varPrRkid = "0", varGRNProCount = "0", varId = "0", varPrid = "0", varPrMRPFlag = "0", varGRNProType = "0", varGrnType = "0", varProductMRP = "0", varProductBatch = "", varProductExpiry = "";
@@ -6203,6 +6204,45 @@ namespace ROMS
                 }
             }
         }
+        private void udfnQueueSupplierListSnoReorder(int rowIndex)
+        {
+            if (varSupplierSnoReorderInProgress || varSupplierSnoReorderPending || rowIndex < 0)
+            {
+                return;
+            }
+
+            varSupplierSnoReorderPending = true;
+            int capturedOriginalSno = varSupplierOriginalSno;
+            MethodInvoker reorderAction = delegate
+            {
+                try
+                {
+                    varSupplierOriginalSno = capturedOriginalSno;
+                    udfnReorderSupplierListBySno(rowIndex);
+                }
+                finally
+                {
+                    varSupplierSnoReorderPending = false;
+                }
+            };
+
+            try
+            {
+                if (IsHandleCreated)
+                {
+                    BeginInvoke(reorderAction);
+                }
+                else
+                {
+                    reorderAction();
+                }
+            }
+            catch (Exception)
+            {
+                varSupplierSnoReorderPending = false;
+                throw;
+            }
+        }
         private void udfnReorderSupplierListBySno(int rowIndex)
         {
             if (varSupplierSnoReorderInProgress || rowIndex < 0 || rowIndex >= grdSupplierList.Rows.Count)
@@ -6283,7 +6323,7 @@ namespace ROMS
             {
                 if (e.RowIndex >= 0 && grdSupplierList.Columns[e.ColumnIndex].Name == "clmsno")
                 {
-                    udfnReorderSupplierListBySno(e.RowIndex);
+                    udfnQueueSupplierListSnoReorder(e.RowIndex);
                     return;
                 }
 
