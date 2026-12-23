@@ -53,6 +53,8 @@ namespace ROMS
         byte[] varobjBarCodeByte;
         List<int> varProductsIDs = new List<int>();
         public int varRackGroupID = 0, varProductTypeID = 0, varTellerID = 0, pbscreenflag = 0, pbID = 0;
+        object varPreviousRequestTypeValue = null;
+        bool varSuppressRequestTypeChange = false;
         public int pbPrintStatus=0;//print pending
         public INV_StockRequest()
         {
@@ -247,6 +249,7 @@ namespace ROMS
                 objDataBind.BindComboBoxListSelected("DEF_Master", " MST_TransactionID in (0,171) AND MSTID<>0 ORDER BY MSTID", "MST_DisplayText,MSTID", cmbProductType, "", "MST_DisplayText", "MSTID");
                 objDataBind.BindComboBoxListSelected("MR_RackGroup", "RKGID NOT IN(0) ORDER BY RKG_SINO", "RKG_Name,RKGID", cmbRackGroup, "", "RKG_Name", "RKGID"); 
                 objDataBind = null;
+                varPreviousRequestTypeValue = cmbRequestType.SelectedValue;
                 udfnRackGroupEnable();
             }
             catch (Exception ex)
@@ -281,6 +284,7 @@ namespace ROMS
                             txtRemarks.Text = objDS.Tables[1].Rows[0]["Remarks"].ToString().Replace("''", "'");
                             cmbConcern.SelectedValue =Convert.ToInt16(objDS.Tables[1].Rows[0]["ConcernID"]);
                             cmbRequestType.SelectedValue = Convert.ToInt16(objDS.Tables[1].Rows[0]["SR_RequestTypeID"]);
+                            varPreviousRequestTypeValue = cmbRequestType.SelectedValue;
                             if (Convert.ToInt16(objDS.Tables[1].Rows[0]["SR_LoadByRackGroup"]) == 0)
                             {
                                 chkRackGroup.Checked = false;
@@ -1791,7 +1795,7 @@ namespace ROMS
                         }
                         else
                         {
-                            grdStockRequest.CurrentRow.DefaultCellStyle.BackColor = Color.White;
+                            //grdStockRequest.CurrentRow.DefaultCellStyle.BackColor = Color.White;
                             grdStockRequest.Rows[i].Cells["clmRequiredQty"].Style.BackColor = Color.PaleGreen;
                         }
                     }
@@ -2384,11 +2388,49 @@ namespace ROMS
                 {
                     grdStockRequest.Rows.Remove(row);
                 }
+
+                HashSet<int> remainingProductIds = new HashSet<int>(
+                    grdStockRequest.Rows
+                    .Cast<DataGridViewRow>()
+                    .Where(r => !r.IsNewRow && r.Cells["clmPRID"].Value != null && Convert.ToString(r.Cells["clmPRID"].Value) != "")
+                    .Select(r => Convert.ToInt32(r.Cells["clmPRID"].Value)));
+
+                for (int i = dtStock.Rows.Count - 1; i >= 0; i--)
+                {
+                    if (!remainingProductIds.Contains(Convert.ToInt32(dtStock.Rows[i]["SRQ_PRID"])))
+                    {
+                        dtStock.Rows.RemoveAt(i);
+                    }
+                }
             }
             catch (Exception ex)
             {
                 objError = new DataError();
                 objError.WriteFile(ex);
+            }
+        }
+
+        private bool udfnHasStockRequestGridData()
+        {
+            return grdStockRequest.Rows
+                .Cast<DataGridViewRow>()
+                .Any(row => !row.IsNewRow
+                    && row.Cells["clmPRID"].Value != null
+                    && Convert.ToString(row.Cells["clmPRID"].Value) != "");
+        }
+
+        private void udfnClearStockRequestGridData()
+        {
+            grdStockRequest.Rows.Clear();
+            dtStock.Rows.Clear();
+            varProductsIDs.Clear();
+            varProducts = "";
+            dtLocation = new DataTable();
+            txttotalitem.Text = Convert.ToString(grdStockRequest.Rows.Count);
+            txttotalUnits.Text = "0";
+            if (grdStockRequest.Rows.Count == 0)
+            {
+                cmbConcern.Enabled = true;
             }
         }
 
@@ -2464,10 +2506,33 @@ namespace ROMS
         {
             try
             {
+                if (varSuppressRequestTypeChange)
+                {
+                    return;
+                }
+
+                if (udfnHasStockRequestGridData()
+                    && varPreviousRequestTypeValue != null
+                    && Convert.ToString(cmbRequestType.SelectedValue) != Convert.ToString(varPreviousRequestTypeValue))
+                {
+                    DialogResult dialogResult = MessageBox.Show("Changing the Request Type will clear the data. Do you want to continue?", "Confirmation", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (dialogResult == DialogResult.No)
+                    {
+                        varSuppressRequestTypeChange = true;
+                        cmbRequestType.SelectedValue = varPreviousRequestTypeValue;
+                        varSuppressRequestTypeChange = false;
+                        return;
+                    }
+
+                    udfnClearStockRequestGridData();
+                }
+
+                varPreviousRequestTypeValue = cmbRequestType.SelectedValue;
                 udfnBillNoEnable();
             }
             catch (Exception ex)
             {
+                varSuppressRequestTypeChange = false;
                 objError = new DataError();
                 objError.WriteFile(ex);
             }
