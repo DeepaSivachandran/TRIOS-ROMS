@@ -3733,6 +3733,15 @@ namespace ROMS
                             string varExpiryDate = "", varBatch = ""; 
                             varPURPRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["clmPURPRID"].Value);
                             varPRID = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["proid"].Value);
+                            DataGridViewRow supplierApprovalRow = grdSupplierList.Rows[i];
+                            for (int supplierIndex = 0; supplierIndex < grdSupplierList.Rows.Count; supplierIndex++)
+                            {
+                                if (Convert.ToString(grdSupplierList.Rows[supplierIndex].Cells["clmPURPRIDDetail"].Value) == Convert.ToString(varPURPRID))
+                                {
+                                    supplierApprovalRow = grdSupplierList.Rows[supplierIndex];
+                                    break;
+                                }
+                            }
 
                             if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value)) != "")
                             {    varPurchaseRate = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmPurchaseRate"].Value);    }
@@ -3765,19 +3774,19 @@ namespace ROMS
                             if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmDiscountValue"].Value)) != "")
                             { varDiscountValue = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmDiscountValue"].Value);    }
 
-                            varMRPerr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmMRPError"].Value);
+                            varMRPerr = Convert.ToInt16(supplierApprovalRow.Cells["clmMRPError"].Value);
                             varPurchaseRateErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmPurchaseRateErr"].Value);
-                            varExpiryErr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmExpiryDateError"].Value);
-                            varBatchErr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmBatchError"].Value);
+                            varExpiryErr = Convert.ToInt16(supplierApprovalRow.Cells["clmExpiryDateError"].Value);
+                            varBatchErr = Convert.ToInt16(supplierApprovalRow.Cells["clmBatchError"].Value);
                             varInvoiceQtyErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmInvoiceError"].Value);
                             varReceivedQtyErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmReceivedErr"].Value);
                             varFreeQtyErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmFreeQtyErr"].Value);
                             varDisAmtErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmDiscountErr"].Value);
                             varDisPerErr = Convert.ToInt16(grdPurchaseList.Rows[i].Cells["clmDisPerErr"].Value);
 
-                            varProBatchErr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmProBatchError"].Value);
-                            varProExpiryErr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmProExpiryDateError"].Value);
-                            varProMRPErr = Convert.ToInt16(grdSupplierList.Rows[i].Cells["clmProMRPError"].Value); 
+                            varProBatchErr = Convert.ToInt16(supplierApprovalRow.Cells["clmProBatchError"].Value);
+                            varProExpiryErr = Convert.ToInt16(supplierApprovalRow.Cells["clmProExpiryDateError"].Value);
+                            varProMRPErr = Convert.ToInt16(supplierApprovalRow.Cells["clmProMRPError"].Value); 
                             if (varMRPerr==0 && varPurchaseRateErr==0 &&  varExpiryErr ==0 &&  varBatchErr==0 && varInvoiceQtyErr==0 && varReceivedQtyErr==0 
                                 && varFreeQtyErr==0 && varDisAmtErr==0 && varDisPerErr==0 && varProBatchErr==0 && varProExpiryErr==0 && varProMRPErr==0)
                             {
@@ -3789,20 +3798,20 @@ namespace ROMS
                                 grdSupplierList.Columns["clmCheck"].DefaultCellStyle.NullValue = 0;
                                 DataGridViewTextBoxCell Check = new DataGridViewTextBoxCell();
                                 Check.Value = "";
-                                grdSupplierList.Rows[i].Cells["clmCheck"] = Check;
+                                supplierApprovalRow.Cells["clmCheck"] = Check;
                                 Check.ReadOnly = true;
                             }
-                            if (Convert.ToString(grdSupplierList.Rows[i].Cells["clmcheck"].Value) == "" && Convert.ToString(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value) == "0")
+                            if (Convert.ToString(supplierApprovalRow.Cells["clmcheck"].Value) == "" && Convert.ToString(supplierApprovalRow.Cells["clmApprovalSts"].Value) == "0")
                             {
                                 varcheck = 0;
                             }
-                            else if (Convert.ToString(grdSupplierList.Rows[i].Cells["clmcheck"].Value) == "" && Convert.ToString(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value) == "63")
+                            else if (Convert.ToString(supplierApprovalRow.Cells["clmcheck"].Value) == "" && Convert.ToString(supplierApprovalRow.Cells["clmApprovalSts"].Value) == "63")
                             {
                                 varcheck = 63;
                             }
-                            else if (grdSupplierList.Rows[i].Cells["clmCheck"].ValueType == typeof(bool))
+                            else if (supplierApprovalRow.Cells["clmCheck"].ValueType == typeof(bool))
                             {
-                                if (Convert.ToBoolean(grdSupplierList.Rows[i].Cells["clmCheck"].Value) == true)
+                                if (Convert.ToBoolean(supplierApprovalRow.Cells["clmCheck"].Value) == true)
                                 {
                                     varcheck = 63;
                                 }
@@ -9614,7 +9623,6 @@ namespace ROMS
                 {
                     string[] varShelflifevalue = Convert.ToString(grdSupplierList.Rows[i].Cells["clmshelfper"].Value).Split(' ');
                     int varReason = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmReaon"].Value);
-                    int varParentPurid = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmParentPurid"].Value);
                     int varApprovedStatus = Convert.ToInt32(grdSupplierList.Rows[i].Cells["clmApprovalSts"].Value);
                     if (varShelflifevalue[0] != "")
                     {
@@ -9650,7 +9658,7 @@ namespace ROMS
                         Check.ReadOnly = true;
                         varCheckButtonFlag++;
                     }
-                    if(varApprovedStatus==63 || varParentPurid != 0)
+                    if(varApprovedStatus==63)
                     {
                         DataGridViewTextBoxCell Check = new DataGridViewTextBoxCell();
                         Check.Value = "";
