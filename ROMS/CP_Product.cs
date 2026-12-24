@@ -194,7 +194,7 @@ namespace ROMS
                     errItems.SetError(txtBarcode, "Please enter valid barcode");
                     return;
                 }
-                if (Convert.ToInt16(cmbProductType.SelectedValue) == 342 && Convert.ToInt16(lblParentcode.Text) == 0)
+                if (Convert.ToInt32(cmbProductType.SelectedValue) == 342 && Convert.ToInt32(lblParentcode.Text) == 0)
                 {
                     txtProductName.BackColor = ColorTranslator.FromHtml("#fabdbd");
                     errItems.SetError(txtProductName, "Please enter valid parent product");
@@ -11648,37 +11648,40 @@ namespace ROMS
                 MainForm.objCP_SubGroup.varmastertype = 1;
                 MainForm.objCP_SubGroup.ShowDialog();
                 //udfnDropDownload();
-                lblSubGroupCode.Text = Convert.ToString(varSubgroupCode);
-                txtSubGroup.Text = varSubGroupName;
-                txtSubgroupType.Text = varSubgroupType;
-                txtGroup.Text = varGroupName;
-                lblGroupCode.Text = Convert.ToString(varGroupCode);
-                lblPurLocationCode.Text = Convert.ToString(varPURSLID);
-                lblSaleLocationCode.Text = Convert.ToString(varSALESLID);
-                lblPurRackCode.Text = Convert.ToString(varPURRKID);
-                // lblPurRackCode.Text = Convert.ToString(varPURRKID);
-                lblSaleRackCode.Text = Convert.ToString("0");
-                txtSaleLocation.Text = "";
-                txtPurLocation.Text = varPurchaseLocation;
-                // txtSaleRack.Text = varSalesRack;
-                txtPurRack.Text = varPurchaseRack;
-                txtRackDescription.Text = varRackDescription;
-                //if (varBatchCode == 72)
-                //{
-                //    cmbBatchNoEntry.SelectedValue = 72;
-                //}
-                //else
-                //{
-                //    cmbBatchNoEntry.SelectedValue = 73;
-                //}
-                if (Convert.ToString(lblPurRackCode.Text) == "0")
+                if(Convert.ToString(varSubgroupCode) !="0" && Convert.ToString(varSubgroupCode) !="")
                 {
-                    txtPurRack.Text = "None";
-                    txtPurRack.BackColor = Color.White;
-                    txtPurRack.Enabled = false;
+                    lblSubGroupCode.Text = Convert.ToString(varSubgroupCode);
+                    txtSubGroup.Text = varSubGroupName;
+                    txtSubgroupType.Text = varSubgroupType;
+                    txtGroup.Text = varGroupName;
+                    lblGroupCode.Text = Convert.ToString(varGroupCode);
+                    lblPurLocationCode.Text = Convert.ToString(varPURSLID);
+                    lblSaleLocationCode.Text = Convert.ToString(varSALESLID);
+                    lblPurRackCode.Text = Convert.ToString(varPURRKID);
+                    // lblPurRackCode.Text = Convert.ToString(varPURRKID);
+                    lblSaleRackCode.Text = Convert.ToString("0");
+                    txtSaleLocation.Text = "";
+                    txtPurLocation.Text = varPurchaseLocation;
+                    // txtSaleRack.Text = varSalesRack;
+                    txtPurRack.Text = varPurchaseRack;
+                    txtRackDescription.Text = varRackDescription;
+                    //if (varBatchCode == 72)
+                    //{
+                    //    cmbBatchNoEntry.SelectedValue = 72;
+                    //}
+                    //else
+                    //{
+                    //    cmbBatchNoEntry.SelectedValue = 73;
+                    //}
+                    if (Convert.ToString(lblPurRackCode.Text) == "0")
+                    {
+                        txtPurRack.Text = "None";
+                        txtPurRack.BackColor = Color.White;
+                        txtPurRack.Enabled = false;
+                    }
+                    txtSubGroup.Focus();
+                    lvGroup.Visible = false;
                 }
-                txtSubGroup.Focus();
-                lvGroup.Visible = false;
             }
             catch (Exception ex)
             {
@@ -11706,12 +11709,12 @@ namespace ROMS
                 MainForm.objCP_Group.varmastertype = 1;
                 MainForm.objCP_Group.ShowDialog();
                 //  udfnDropDownload();
-                lblGroupCode.Text = Convert.ToString(varGroupCode);
-                txtGroup.Text = varGroupName;
-                txtGroup.Focus();
-                if (varGroupCode != 0)
+                if(Convert.ToString(varGroupCode) != "0" && Convert.ToString(varGroupCode) != "")
                 {
-                    // cmbSubGroup.SelectedValue = -1;
+                    lblGroupCode.Text = Convert.ToString(varGroupCode);
+                    txtGroup.Text = varGroupName;
+                    txtGroup.Focus();
+                    lvSubGroup.Visible = false;
                 }
             }
             catch (Exception ex)
@@ -11787,26 +11790,31 @@ namespace ROMS
                     // varSubgroupId = lblSubGroupCode.Text;
                     MainForm.objCP_Brand.varmastertype = 1;
                     MainForm.objCP_Brand.ShowDialog();
-                    if (btnSave.Text == "Save")
+                    //if (btnSave.Text == "Save")
+                    //{
+                    //    lblBrand.Text = Convert.ToString(varbrandcode);
+                    //    txtBrand.Text = varBrandName;
+                    //}
+                    //else
+                    //{
+                    //    if (varbrandcode != 0)
+                    //    {
+                    //        lblBrand.Text = Convert.ToString(varbrandcode);
+                    //        txtBrand.Text = varBrandName;
+                    //    }
+                    //    else
+                    //    {
+                    //        lblBrand.Text = Convert.ToString(varbrandcode);
+                    //        txtBrand.Text = varBrandName;
+                    //    }
+                    //}
+                    if(Convert.ToString(varbrandcode) != "0" && Convert.ToString(varbrandcode) != "")
                     {
                         lblBrand.Text = Convert.ToString(varbrandcode);
                         txtBrand.Text = varBrandName;
+                        txtBrand.Focus();
+                        lvBrand.Visible = false;
                     }
-                    else
-                    {
-                        if (varbrandcode != 0)
-                        {
-                            lblBrand.Text = Convert.ToString(varbrandcode);
-                            txtBrand.Text = varBrandName;
-                        }
-                        else
-                        {
-                            lblBrand.Text = Convert.ToString(varbrandcode);
-                            txtBrand.Text = varBrandName;
-                        }
-                    }
-                    txtBrand.Focus();
-                    lvBrand.Visible = false;
                 }
                 else
                 {
@@ -11851,9 +11859,12 @@ namespace ROMS
                 MainForm.objCP_Unit.ShowDialog();
                 //  udfnDropDownload();
                 udfnUnitLoad();
-                cmbUnit.SelectedValue = Convert.ToInt16(varUnitCode);
-                cmbChildUnit.SelectedValue = Convert.ToInt16(-1);
-                cmbUnit.Focus();
+                if (Convert.ToString(varUnitCode) != "0" && Convert.ToString(varUnitCode) != "")
+                {
+                    cmbUnit.SelectedValue = Convert.ToInt32(varUnitCode);
+                    cmbChildUnit.SelectedValue = Convert.ToInt32(-1);
+                    cmbUnit.Focus();
+                }
             }
             catch (Exception ex)
             {
