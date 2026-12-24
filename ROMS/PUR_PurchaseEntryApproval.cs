@@ -2332,6 +2332,17 @@ namespace ROMS
                     e.Control.KeyPress -= udfnHandleKeyPressGRD1;
                     e.Control.KeyPress += udfnHandleKeyPressGRD1;
                 }
+                if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmexpirydate"
+                    || grdSupplierList.CurrentCell.OwningColumn.Name == "clmProExpiryDate")
+                {
+                    TextBox txtExpiryDate = e.Control as TextBox;
+                    if (txtExpiryDate != null)
+                    {
+                        txtExpiryDate.AutoCompleteMode = AutoCompleteMode.None;
+                        txtExpiryDate.AutoCompleteSource = AutoCompleteSource.None;
+                        txtExpiryDate.AutoCompleteCustomSource = null;
+                    }
+                }
                 if (grdSupplierList.CurrentCell.OwningColumn.Name == "clmPicode")
                 {
                     TextBox txtProduct = e.Control as TextBox;
