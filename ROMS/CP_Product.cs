@@ -7,6 +7,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows.Forms;
 //using Color = System.Drawing.Color;
 //using Control = System.Windows.Forms.Control;
@@ -94,6 +95,9 @@ namespace ROMS
         private ToolTip tpVerifier = new ToolTip();
         private ToolTip tpSalesPICode = new ToolTip();
         private List<string> imagePaths = new List<string>();
+        private Dictionary<string, string> uploadedImageSources = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private const long MaxProductImageUploadBytes = 5L * 1024L * 1024L;
+        private const long MaxProductImageCompressedBytes = 300L * 1024L;
         public int varGroupCode = 0, varSubgroupCode = 0, varUnitCode = 0, varbrandcode = 0, varGroupId = 0, varSubGroupId = 0, varHsnId = 0, varUnitid = 0, varcompanyid = 0, varBrandId = 0, varBatchCode = 0, varPURSLID = 0, varPURRKID = 0, varSALESLID = 0, varSALERKID = 0, pbCloneFlag = 0, pbFreeCloneFlag = 0, varPurHSNID = 0, varSalesHSNID = 0, varPurEffectiveFromErr = 0, varSalesEffectiveFromErr = 0, varMarginType = 0;
         public string varSubGroupName = "", varGroupName = "", varPurchaseLocation = "", varSalesLocation = "", varPurchaseRack = "", varMasterType = "0", varSalesRack = "", varBrandName = "", varRackDescription = "", varEname = "", varGRNid = "0", varNewproid = "0", varPurHSNCode = "", varPurGST = "", varSalesHSNCode = "", varSalesGST = "", varSubgroupType = "";
         int varF5Flag = 0;
@@ -8208,45 +8212,45 @@ namespace ROMS
                     ofd.Filter = "Image Files|*.jpg;*.jpeg;*.png;*.bmp;*.gif";
                     if (ofd.ShowDialog() == DialogResult.OK)
                     {
-                        int varUploadFlag = 0;
+                        List<string> rejectedImages = new List<string>();
                         foreach (string file in ofd.FileNames)
                         {
-                            FileInfo fileInfo = new FileInfo(file);
-                            if (fileInfo.Length > 512000) // 500KB limit
-                            {
-                                varUploadFlag++;
-                                continue; // Skip this file
-                            }
-                        }
-                        if (varUploadFlag == 0)
-                        {
-                            foreach (string file in ofd.FileNames)
+                            try
                             {
                                 FileInfo fileInfo = new FileInfo(file);
-                                if (fileInfo.Length > 512000) // 500KB limit
+                                if (fileInfo.Length > MaxProductImageUploadBytes)
                                 {
-                                    MessageBox.Show($"The file '{fileInfo.Name}' is too large. Please select an image below 500KB.",
-                                                    "File Size Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                                    continue; // Skip this file
+                                    rejectedImages.Add("'" + fileInfo.Name + "' is larger than 5 MB and was not added.");
+                                    continue;
                                 }
-                                else
+                                if (uploadedImageSources.ContainsValue(file) || imagePaths.Contains(file))
                                 {
-                                    if (!imagePaths.Contains(file))  // Avoid duplicate images
-                                    {
-                                        imagePaths.Add(file);
-                                        AddImageToPanel(file);
-                                        if (imagePaths.Count == 1)
-                                        {
-                                            ZoomImage(file);
-                                        }
-                                    }
+                                    continue;
+                                }
+                                string preparedPath;
+                                string prepareError;
+                                if (!TryPrepareProductImage(file, out preparedPath, out prepareError))
+                                {
+                                    rejectedImages.Add(prepareError);
+                                    continue;
+                                }
+                                uploadedImageSources[preparedPath] = file;
+                                imagePaths.Add(preparedPath);
+                                AddImageToPanel(preparedPath);
+                                if (imagePaths.Count == 1)
+                                {
+                                    ZoomImage(preparedPath);
                                 }
                             }
+                            catch (Exception fileEx)
+                            {
+                                rejectedImages.Add("'" + Path.GetFileName(file) + "' could not be added. " + fileEx.Message);
+                            }
                         }
-                        else
+                        if (rejectedImages.Count > 0)
                         {
-                            MessageBox.Show($"The file is too large. Please select an image below 500KB.",
-                                                  "File Size Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            MessageBox.Show(string.Join(Environment.NewLine, rejectedImages.ToArray()),
+                                            "Image Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
                     }
                 }
@@ -8255,6 +8259,310 @@ namespace ROMS
             {
                 objError = new DataError();
                 objError.WriteFile(ex);
+            }
+        }
+        private bool TryPrepareProductImage(string sourcePath, out string preparedPath, out string errorMessage)
+        {
+            preparedPath = null;
+            errorMessage = null;
+            string extension = Path.GetExtension(sourcePath);
+            if (string.IsNullOrEmpty(extension))
+            {
+                extension = ".jpg";
+            }
+            string tempFolder = Path.Combine(Path.GetTempPath(), "ROMS_ProductImages");
+            Directory.CreateDirectory(tempFolder);
+            string targetPath = Path.Combine(tempFolder, Guid.NewGuid().ToString("N") + extension.ToLowerInvariant());
+            FileInfo sourceInfo = new FileInfo(sourcePath);
+            if (sourceInfo.Length <= MaxProductImageCompressedBytes)
+            {
+                File.Copy(sourcePath, targetPath, true);
+                if (new FileInfo(targetPath).Length <= MaxProductImageCompressedBytes)
+                {
+                    preparedPath = targetPath;
+                    return true;
+                }
+            }
+            byte[] compressedBytes;
+            if (!TryCompressProductImage(sourcePath, extension, out compressedBytes, out errorMessage))
+            {
+                return false;
+            }
+            if (compressedBytes == null || compressedBytes.Length == 0 || compressedBytes.Length > MaxProductImageCompressedBytes)
+            {
+                errorMessage = "'" + Path.GetFileName(sourcePath) + "' could not be compressed to 300 KB or below.";
+                return false;
+            }
+            File.WriteAllBytes(targetPath, compressedBytes);
+            FileInfo preparedInfo = new FileInfo(targetPath);
+            if (!preparedInfo.Exists || preparedInfo.Length == 0 || preparedInfo.Length > MaxProductImageCompressedBytes)
+            {
+                errorMessage = "'" + Path.GetFileName(sourcePath) + "' could not be compressed to 300 KB or below.";
+                return false;
+            }
+            preparedPath = targetPath;
+            return true;
+        }
+        private bool TryCompressProductImage(string sourcePath, string extension, out byte[] compressedBytes, out string errorMessage)
+        {
+            compressedBytes = null;
+            errorMessage = null;
+            string format = (extension ?? string.Empty).ToLowerInvariant();
+            try
+            {
+                byte[] sourceBytes = File.ReadAllBytes(sourcePath);
+                using (MemoryStream sourceStream = new MemoryStream(sourceBytes))
+                using (Image sourceImage = Image.FromStream(sourceStream))
+                {
+                    if (format == ".gif" && sourceImage.GetFrameCount(FrameDimension.Time) > 1)
+                    {
+                        errorMessage = "'" + Path.GetFileName(sourcePath) + "' is an animated GIF larger than 300 KB and could not be compressed without losing animation.";
+                        return false;
+                    }
+                    using (Bitmap workingImage = new Bitmap(sourceImage))
+                    {
+                        ApplyExifOrientation(sourceImage, workingImage);
+                        if (format == ".jpg" || format == ".jpeg")
+                        {
+                            compressedBytes = CompressJpegToTarget(workingImage);
+                        }
+                        else if (format == ".png")
+                        {
+                            compressedBytes = CompressPngToTarget(workingImage);
+                        }
+                        else if (format == ".gif" || format == ".bmp")
+                        {
+                            compressedBytes = CompressImageByResize(workingImage, format);
+                        }
+                        else
+                        {
+                            errorMessage = "'" + Path.GetFileName(sourcePath) + "' uses an unsupported image format.";
+                            return false;
+                        }
+                    }
+                }
+                if (compressedBytes == null || compressedBytes.Length > MaxProductImageCompressedBytes)
+                {
+                    errorMessage = "'" + Path.GetFileName(sourcePath) + "' could not be compressed to 300 KB or below.";
+                    return false;
+                }
+                return true;
+            }
+            catch (Exception)
+            {
+                errorMessage = "'" + Path.GetFileName(sourcePath) + "' could not be read as an image.";
+                return false;
+            }
+        }
+        private byte[] CompressJpegToTarget(Bitmap sourceImage)
+        {
+            int width = sourceImage.Width;
+            int height = sourceImage.Height;
+            while (width >= 1 && height >= 1)
+            {
+                using (Bitmap resizedImage = ResizeBitmap(sourceImage, width, height, false))
+                {
+                    for (long quality = 90; quality >= 40; quality -= 5)
+                    {
+                        byte[] jpegBytes = SaveJpegBytes(resizedImage, quality);
+                        if (jpegBytes.Length <= MaxProductImageCompressedBytes)
+                        {
+                            return jpegBytes;
+                        }
+                    }
+                }
+                if (width == 1 && height == 1)
+                {
+                    break;
+                }
+                width = Math.Max(1, (int)Math.Round(width * 0.9));
+                height = Math.Max(1, (int)Math.Round(height * 0.9));
+            }
+            return null;
+        }
+        private byte[] CompressPngToTarget(Bitmap sourceImage)
+        {
+            byte[] pngBytes = SavePngBytes(sourceImage);
+            if (pngBytes != null && pngBytes.Length <= MaxProductImageCompressedBytes)
+            {
+                return pngBytes;
+            }
+            for (int bitsPerChannel = 7; bitsPerChannel >= 4; bitsPerChannel--)
+            {
+                using (Bitmap quantizedImage = QuantizeBitmapPreserveAlpha(sourceImage, bitsPerChannel))
+                {
+                    pngBytes = SavePngBytes(quantizedImage);
+                    if (pngBytes != null && pngBytes.Length <= MaxProductImageCompressedBytes)
+                    {
+                        return pngBytes;
+                    }
+                }
+            }
+            int width = sourceImage.Width;
+            int height = sourceImage.Height;
+            while (width > 1 || height > 1)
+            {
+                width = Math.Max(1, (int)Math.Round(width * 0.9));
+                height = Math.Max(1, (int)Math.Round(height * 0.9));
+                using (Bitmap resizedImage = ResizeBitmap(sourceImage, width, height, true))
+                {
+                    pngBytes = SavePngBytes(resizedImage);
+                    if (pngBytes != null && pngBytes.Length <= MaxProductImageCompressedBytes)
+                    {
+                        return pngBytes;
+                    }
+                    for (int bitsPerChannel = 7; bitsPerChannel >= 4; bitsPerChannel--)
+                    {
+                        using (Bitmap quantizedImage = QuantizeBitmapPreserveAlpha(resizedImage, bitsPerChannel))
+                        {
+                            pngBytes = SavePngBytes(quantizedImage);
+                            if (pngBytes != null && pngBytes.Length <= MaxProductImageCompressedBytes)
+                            {
+                                return pngBytes;
+                            }
+                        }
+                    }
+                }
+                if (width == 1 && height == 1)
+                {
+                    break;
+                }
+            }
+            return null;
+        }
+        private byte[] SavePngBytes(Bitmap image)
+        {
+            using (MemoryStream outputStream = new MemoryStream())
+            {
+                image.Save(outputStream, ImageFormat.Png);
+                return outputStream.ToArray();
+            }
+        }
+        private Bitmap QuantizeBitmapPreserveAlpha(Bitmap sourceImage, int bitsPerChannel)
+        {
+            Bitmap quantizedImage = new Bitmap(sourceImage.Width, sourceImage.Height, PixelFormat.Format32bppArgb);
+            using (Graphics graphics = Graphics.FromImage(quantizedImage))
+            {
+                graphics.DrawImage(sourceImage, 0, 0, sourceImage.Width, sourceImage.Height);
+            }
+            int shift = 8 - bitsPerChannel;
+            int mask = (0xFF << shift) & 0xFF;
+            BitmapData bitmapData = quantizedImage.LockBits(
+                new Rectangle(0, 0, quantizedImage.Width, quantizedImage.Height),
+                ImageLockMode.ReadWrite,
+                PixelFormat.Format32bppArgb);
+            try
+            {
+                int byteCount = Math.Abs(bitmapData.Stride) * bitmapData.Height;
+                byte[] pixelBuffer = new byte[byteCount];
+                Marshal.Copy(bitmapData.Scan0, pixelBuffer, 0, byteCount);
+                for (int index = 0; index < byteCount; index += 4)
+                {
+                    pixelBuffer[index] = (byte)(pixelBuffer[index] & mask);
+                    pixelBuffer[index + 1] = (byte)(pixelBuffer[index + 1] & mask);
+                    pixelBuffer[index + 2] = (byte)(pixelBuffer[index + 2] & mask);
+                }
+                Marshal.Copy(pixelBuffer, 0, bitmapData.Scan0, byteCount);
+            }
+            finally
+            {
+                quantizedImage.UnlockBits(bitmapData);
+            }
+            return quantizedImage;
+        }
+        private byte[] CompressImageByResize(Bitmap sourceImage, string format)
+        {
+            int width = sourceImage.Width;
+            int height = sourceImage.Height;
+            bool preserveTransparency = format == ".png" || format == ".gif";
+            while (width >= 1 && height >= 1)
+            {
+                using (Bitmap resizedImage = ResizeBitmap(sourceImage, width, height, preserveTransparency))
+                using (MemoryStream outputStream = new MemoryStream())
+                {
+                    ImageFormat imageFormat = ImageFormat.Png;
+                    if (format == ".gif")
+                    {
+                        imageFormat = ImageFormat.Gif;
+                    }
+                    else if (format == ".bmp")
+                    {
+                        imageFormat = ImageFormat.Bmp;
+                    }
+                    resizedImage.Save(outputStream, imageFormat);
+                    if (outputStream.Length <= MaxProductImageCompressedBytes)
+                    {
+                        return outputStream.ToArray();
+                    }
+                }
+                if (width == 1 && height == 1)
+                {
+                    break;
+                }
+                width = Math.Max(1, (int)Math.Round(width * 0.9));
+                height = Math.Max(1, (int)Math.Round(height * 0.9));
+            }
+            return null;
+        }
+        private Bitmap ResizeBitmap(Bitmap sourceImage, int width, int height, bool preserveTransparency)
+        {
+            Bitmap resizedImage = new Bitmap(width, height, preserveTransparency ? PixelFormat.Format32bppArgb : PixelFormat.Format24bppRgb);
+            using (Graphics graphics = Graphics.FromImage(resizedImage))
+            {
+                graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
+                graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.HighQuality;
+                graphics.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+                if (!preserveTransparency)
+                {
+                    graphics.Clear(Color.White);
+                }
+                graphics.DrawImage(sourceImage, 0, 0, width, height);
+            }
+            return resizedImage;
+        }
+        private byte[] SaveJpegBytes(Bitmap image, long quality)
+        {
+            ImageCodecInfo jpegCodec = ImageCodecInfo.GetImageEncoders().First(codec => codec.FormatID == ImageFormat.Jpeg.Guid);
+            using (EncoderParameters encoderParameters = new EncoderParameters(1))
+            using (MemoryStream outputStream = new MemoryStream())
+            {
+                encoderParameters.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, quality);
+                image.Save(outputStream, jpegCodec, encoderParameters);
+                return outputStream.ToArray();
+            }
+        }
+        private void ApplyExifOrientation(Image sourceImage, Bitmap targetImage)
+        {
+            const int orientationId = 0x0112;
+            if (Array.IndexOf(sourceImage.PropertyIdList, orientationId) < 0)
+            {
+                return;
+            }
+            int orientation = sourceImage.GetPropertyItem(orientationId).Value[0];
+            switch (orientation)
+            {
+                case 2:
+                    targetImage.RotateFlip(RotateFlipType.RotateNoneFlipX);
+                    break;
+                case 3:
+                    targetImage.RotateFlip(RotateFlipType.Rotate180FlipNone);
+                    break;
+                case 4:
+                    targetImage.RotateFlip(RotateFlipType.Rotate180FlipX);
+                    break;
+                case 5:
+                    targetImage.RotateFlip(RotateFlipType.Rotate90FlipX);
+                    break;
+                case 6:
+                    targetImage.RotateFlip(RotateFlipType.Rotate90FlipNone);
+                    break;
+                case 7:
+                    targetImage.RotateFlip(RotateFlipType.Rotate270FlipX);
+                    break;
+                case 8:
+                    targetImage.RotateFlip(RotateFlipType.Rotate270FlipNone);
+                    break;
             }
         }
         private Image LoadImageWithoutLock(string path)
@@ -8419,6 +8727,10 @@ namespace ROMS
                 if (imagePaths.Contains(imagePath))
                 {
                     imagePaths.Remove(imagePath);
+                }
+                if (uploadedImageSources.ContainsKey(imagePath))
+                {
+                    uploadedImageSources.Remove(imagePath);
                 }
                 flowLayoutPanel1.Controls.Remove(panel);
                 panel.Dispose();
@@ -10414,6 +10726,7 @@ namespace ROMS
             }
             editableImages.Clear();
             imagePaths.Clear();
+            uploadedImageSources.Clear();
             flowLayoutPanel1.Controls.Clear();
             zoom = 1f;
             UpdateZoomButtonsVisibility();
@@ -10436,6 +10749,7 @@ namespace ROMS
             }
             editableImages.Clear();
             imagePaths.Clear();
+            uploadedImageSources.Clear();
             flowLayoutPanel1.Controls.Clear();
             if (pictureBox1.Image != null)
             {
@@ -11618,6 +11932,7 @@ namespace ROMS
             {
                 flowLayoutPanel1.Controls.Clear(); // Remove all controls
                 imagePaths.Clear(); // Clear the stored paths
+                uploadedImageSources.Clear();
                 pictureBox1.Image = null;
                 if (objdt.Rows.Count > 0)
                 {
