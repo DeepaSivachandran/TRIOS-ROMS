@@ -348,6 +348,8 @@
             this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
             this.tsbColour = new System.Windows.Forms.ToolStripButton();
             this.tabPage4 = new System.Windows.Forms.TabPage();
+            this.chkAutoUpdateMargin = new System.Windows.Forms.CheckBox();
+            this.chkAutoUpdateCp = new System.Windows.Forms.CheckBox();
             this.lblMarkupProd = new System.Windows.Forms.Label();
             this.grdPrice = new System.Windows.Forms.DataGridView();
             this.chkColumn = new System.Windows.Forms.DataGridViewCheckBoxColumn();
@@ -374,8 +376,7 @@
             this.btnImageUpdate = new System.Windows.Forms.Button();
             this.pnlProductDetails = new System.Windows.Forms.Panel();
             this.btnFetch = new System.Windows.Forms.Button();
-            this.chkAutoUpdateCp = new System.Windows.Forms.CheckBox();
-            this.chkAutoUpdateMargin = new System.Windows.Forms.CheckBox();
+            this.chkAllowFreeitem = new System.Windows.Forms.CheckBox();
             this.grbform.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.DGV_FilterProduct)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.errItems)).BeginInit();
@@ -541,6 +542,7 @@
             // 
             // grbform
             // 
+            this.grbform.Controls.Add(this.chkAllowFreeitem);
             this.grbform.Controls.Add(this.chkITCReversible);
             this.grbform.Controls.Add(this.txtSalesPICode);
             this.grbform.Controls.Add(this.txtDSalesPICode);
@@ -598,7 +600,7 @@
             // chkITCReversible
             // 
             this.chkITCReversible.AutoSize = true;
-            this.chkITCReversible.Location = new System.Drawing.Point(436, 49);
+            this.chkITCReversible.Location = new System.Drawing.Point(436, 50);
             this.chkITCReversible.Name = "chkITCReversible";
             this.chkITCReversible.Size = new System.Drawing.Size(105, 24);
             this.chkITCReversible.TabIndex = 111111165;
@@ -636,7 +638,7 @@
             // chkSalesProduct
             // 
             this.chkSalesProduct.AutoSize = true;
-            this.chkSalesProduct.Location = new System.Drawing.Point(365, 24);
+            this.chkSalesProduct.Location = new System.Drawing.Point(327, 24);
             this.chkSalesProduct.Name = "chkSalesProduct";
             this.chkSalesProduct.Size = new System.Drawing.Size(106, 24);
             this.chkSalesProduct.TabIndex = 1;
@@ -1022,7 +1024,7 @@
             this.cmbConcern.FormattingEnabled = true;
             this.cmbConcern.Location = new System.Drawing.Point(160, 23);
             this.cmbConcern.Name = "cmbConcern";
-            this.cmbConcern.Size = new System.Drawing.Size(199, 27);
+            this.cmbConcern.Size = new System.Drawing.Size(161, 27);
             this.cmbConcern.TabIndex = 0;
             this.cmbConcern.SelectedIndexChanged += new System.EventHandler(this.CmbConcern_SelectedIndexChanged);
             this.cmbConcern.Enter += new System.EventHandler(this.CmbConcern_Enter);
@@ -3946,6 +3948,26 @@
             this.tabPage4.Text = "Price Markup";
             this.tabPage4.UseVisualStyleBackColor = true;
             // 
+            // chkAutoUpdateMargin
+            // 
+            this.chkAutoUpdateMargin.AutoSize = true;
+            this.chkAutoUpdateMargin.Location = new System.Drawing.Point(133, 7);
+            this.chkAutoUpdateMargin.Name = "chkAutoUpdateMargin";
+            this.chkAutoUpdateMargin.Size = new System.Drawing.Size(136, 24);
+            this.chkAutoUpdateMargin.TabIndex = 1111148;
+            this.chkAutoUpdateMargin.Text = "Auto Update Margin";
+            this.chkAutoUpdateMargin.UseVisualStyleBackColor = true;
+            // 
+            // chkAutoUpdateCp
+            // 
+            this.chkAutoUpdateCp.AutoSize = true;
+            this.chkAutoUpdateCp.Location = new System.Drawing.Point(10, 7);
+            this.chkAutoUpdateCp.Name = "chkAutoUpdateCp";
+            this.chkAutoUpdateCp.Size = new System.Drawing.Size(113, 24);
+            this.chkAutoUpdateCp.TabIndex = 1111147;
+            this.chkAutoUpdateCp.Text = "Auto Update CP";
+            this.chkAutoUpdateCp.UseVisualStyleBackColor = true;
+            // 
             // lblMarkupProd
             // 
             this.lblMarkupProd.AutoSize = true;
@@ -4249,25 +4271,18 @@
             this.btnFetch.Visible = false;
             this.btnFetch.Click += new System.EventHandler(this.btnFetch_Click);
             // 
-            // chkAutoUpdateCp
+            // chkAllowFreeitem
             // 
-            this.chkAutoUpdateCp.AutoSize = true;
-            this.chkAutoUpdateCp.Location = new System.Drawing.Point(10, 7);
-            this.chkAutoUpdateCp.Name = "chkAutoUpdateCp";
-            this.chkAutoUpdateCp.Size = new System.Drawing.Size(113, 24);
-            this.chkAutoUpdateCp.TabIndex = 1111147;
-            this.chkAutoUpdateCp.Text = "Auto Update CP";
-            this.chkAutoUpdateCp.UseVisualStyleBackColor = true;
-            // 
-            // chkAutoUpdateMargin
-            // 
-            this.chkAutoUpdateMargin.AutoSize = true;
-            this.chkAutoUpdateMargin.Location = new System.Drawing.Point(133, 7);
-            this.chkAutoUpdateMargin.Name = "chkAutoUpdateMargin";
-            this.chkAutoUpdateMargin.Size = new System.Drawing.Size(136, 24);
-            this.chkAutoUpdateMargin.TabIndex = 1111148;
-            this.chkAutoUpdateMargin.Text = "Auto Update Margin";
-            this.chkAutoUpdateMargin.UseVisualStyleBackColor = true;
+            this.chkAllowFreeitem.AutoSize = true;
+            this.chkAllowFreeitem.Location = new System.Drawing.Point(436, 24);
+            this.chkAllowFreeitem.Name = "chkAllowFreeitem";
+            this.chkAllowFreeitem.Size = new System.Drawing.Size(110, 24);
+            this.chkAllowFreeitem.TabIndex = 111111166;
+            this.chkAllowFreeitem.Text = "Allow Free Item";
+            this.chkAllowFreeitem.UseVisualStyleBackColor = true;
+            this.chkAllowFreeitem.Enter += new System.EventHandler(this.chkAllowFreeitem_Enter);
+            this.chkAllowFreeitem.KeyDown += new System.Windows.Forms.KeyEventHandler(this.chkAllowFreeitem_KeyDown);
+            this.chkAllowFreeitem.Leave += new System.EventHandler(this.chkAllowFreeitem_Leave);
             // 
             // CP_Product
             // 
@@ -4684,5 +4699,6 @@
         private System.Windows.Forms.CheckBox chkOndemand;
         private System.Windows.Forms.CheckBox chkAutoUpdateMargin;
         private System.Windows.Forms.CheckBox chkAutoUpdateCp;
+        private System.Windows.Forms.CheckBox chkAllowFreeitem;
     }
 }

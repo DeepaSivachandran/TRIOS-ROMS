@@ -1332,6 +1332,11 @@ namespace ROMS
                     {
                         varSalesProduct = 1;
                     }
+                    int varAllowFreeItem = 0;
+                    if (chkAllowFreeitem.Checked == true)
+                    {
+                        varAllowFreeItem = 1;
+                    } 
                     int varIntermediateUPP = 0;
                     decimal varProductionMSQ = 0;
                     if (txtIntermediateUPP.Text.Trim() != "")
@@ -1556,7 +1561,7 @@ namespace ROMS
                     varSupplierId, varScheduleid, varGRNID, varNewPRoid, varMRPflag, dtProductHSN, txtLabelNameEnglish.Text.Trim(), txtLabelNameTamil.Text.Trim(), lblParentcode.Text, varSalesProduct, txtTeller.Text.Trim(), "", varIntermediateUPP, Convert.ToInt32(cmbIntermediateUnit.SelectedValue), varProductionMSQ, null
                         , FocusFlag, Priority_Flag, Spl_Flag, OwnFlag, dtPrice_Markup, Convert.ToInt32(cmbStockTakken.SelectedValue), "", txtSalesPICode.Text.Trim(), "", "",
                     Convert.ToString(txtProductUsage.Text).Trim(), ProductSchemeApplicable, BillSchemeApplicable, "", pbFreeITC, OndemandFlag,
-                    chkAutoUpdateMargin.Checked == true ? 1 : 0, chkAutoUpdateCp.Checked == true ? 1 : 0
+                    chkAutoUpdateMargin.Checked == true ? 1 : 0, chkAutoUpdateCp.Checked == true ? 1 : 0, varAllowFreeItem
                     );
                     objspdservice.CloseConnection();
                     string[] varvalue = result.Split('~');
@@ -9434,7 +9439,7 @@ namespace ROMS
             {
                 if (e.KeyCode == Keys.Enter)
                 {
-                    cmbProductCategory.Focus();
+                    chkAllowFreeitem.Focus();
                 }
             }
             catch (Exception ex)
@@ -9945,7 +9950,50 @@ namespace ROMS
                 objError.WriteFile(ex);
             }
         }
-         private void chkITCReversible_KeyDown(object sender, KeyEventArgs e)
+
+        private void chkAllowFreeitem_KeyDown(object sender, KeyEventArgs e)
+        {
+            try
+            {
+                if (e.KeyCode == Keys.Enter)
+                {
+                    cmbProductCategory.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void chkAllowFreeitem_Enter(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbProductCategory.BackColor = Color.LemonChiffon;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void chkAllowFreeitem_Leave(object sender, EventArgs e)
+        {
+            try
+            {
+                cmbProductCategory.BackColor = Color.White;
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+        }
+
+        private void chkITCReversible_KeyDown(object sender, KeyEventArgs e)
         {
             try
             {
@@ -11684,6 +11732,10 @@ namespace ROMS
                                 chkSameasPurchase.Checked = false;
                             }
                             if (Convert.ToString(objDS.Tables[0].Rows[0]["SalesProduct"]) == "1") { chkSalesProduct.Checked = true; } else { chkSalesProduct.Checked = false; }
+
+
+                            if (Convert.ToString(objDS.Tables[0].Rows[0]["AllowFreeitem"]) == "1") { chkAllowFreeitem.Checked = true; } else { chkAllowFreeitem.Checked = false; }
+                             
                             udfnDropDownload();
                             //txtUpp.Text = Convert.ToString(objDS.Tables[0].Rows[0]["UPP"].ToString().Replace("''", "'"));
                             //objDS = objdservice.GetDataset("SELECT HSN_Code,GST_Value FROM MR_HSN INNER JOIN DEF_GST ON HSN_GSTID=GSTID WHERE HSNID  IN ('" + Convert.ToInt32(objDS.Tables[0].Rows[0]["HSN"].ToString()) + "') AND GSTID  NOT IN (0,-1)");
