@@ -3627,6 +3627,37 @@ namespace ROMS
             }
             return result;
         }
+
+        public string udfnUpdatePurchaseInvoiceDetails(TRN_PurchaseEntry objTRN_PurchaseEntry)
+        {
+            string result = "";
+            try
+            {
+                tmpspcall = new SPCall();
+                SqlCommand varSqlCommand = new SqlCommand("[TRNS_Purchase_Entry]", tmpspcall.objConn);
+                varSqlCommand.CommandType = CommandType.StoredProcedure;
+                varSqlCommand.Parameters.AddWithValue("@ViewType", objTRN_PurchaseEntry.ViewType);
+                varSqlCommand.Parameters.AddWithValue("@paraUserID", objTRN_PurchaseEntry.paraUserID);
+                varSqlCommand.Parameters.AddWithValue("@paraIPAddress", MainForm.pbIpAddress);
+                varSqlCommand.Parameters.AddWithValue("@paraHostName", MainForm.pbHostName);
+                varSqlCommand.Parameters.AddWithValue("@paraOriginator", objTRN_PurchaseEntry.paraOriginator);
+                varSqlCommand.Parameters.AddWithValue("@paraPurchaseId", objTRN_PurchaseEntry.paraPurchaseId);
+                varSqlCommand.Parameters.AddWithValue("@paraINVDate", objTRN_PurchaseEntry.paraINVDate);
+                varSqlCommand.Parameters.AddWithValue("@paraINVNo", objTRN_PurchaseEntry.paraINVNo);
+                varSqlCommand.CommandTimeout = 0;
+                result = varSqlCommand.ExecuteScalar().ToString();
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+            }
+            finally
+            {
+                tmpspcall.CloseConnection();
+            }
+            return result;
+        }
         public string udfnSetGRNApproval(TRN_GRNApproval objTRN_GRNApproval)
         {
             string result = "";

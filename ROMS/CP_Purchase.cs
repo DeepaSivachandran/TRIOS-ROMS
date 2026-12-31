@@ -81,6 +81,7 @@ namespace ROMS
         private bool _isRestoringRecovery = false;
         public int varLPFlag = 0, varNoDiffFlag = 0, varExpDateValidFlag = 0, MA_ReasonFlag = 0, varProValidation = 0, varReasonFlag = 0, MismatchQtyError = 0, varUpDownKeyLocation = 0 ; 
         public int pbvarRateErr = 0;
+        public int pbVarGSTRFlag=0;
         public CP_Purchase()
         {
             InitializeComponent();
@@ -1682,7 +1683,10 @@ namespace ROMS
                 {
                     btnSave.Enabled = false;
                 }
-
+                if (pbPurchaseno != "0" && PbApprovalStsid == 63 && pbPurchaseEntryUnapprovedFlag != 1)
+                {
+                    udfnFormDisable();
+                }
             }
             catch (Exception ex)
             {
@@ -1907,6 +1911,16 @@ namespace ROMS
                     grdPurchaseList.Columns["clmDiscountValue"].ReadOnly = true;
                     grdPurchaseList.Columns["clmnetamt"].ReadOnly = true;
                     grdPurchaseList.Columns["clmCosting"].ReadOnly = true;
+                }
+
+                // Approved-entry invoice edit exception: allow only Invoice Date/No/Save when Purchase is approved (not unapprove mode)
+                if (pbPurchaseno != "0" && PbApprovalStsid == 63 && pbPurchaseEntryUnapprovedFlag != 1 && pbVarGSTRFlag == 0)
+                {
+                    dpInvoiceDate.Enabled = true;
+                    txtInvoiceNo.Enabled = true;
+                    txtInvoiceNo.ReadOnly = false;
+                    btnSave.Enabled = true;
+                    btnSave.Visible = true;
                 }
             }
             catch (Exception ex)
@@ -2455,6 +2469,32 @@ namespace ROMS
                         grdSupplierList.Columns["clmRemove"].Visible = false;
                         txtInvoiceNo.Enabled = false;
                         txtInvoiceamt.Enabled = false;
+                    }
+
+                    // Approved-entry invoice edit (GSTR/Approval based) - enable only Invoice Date, Invoice No, Save
+                    if (objDs.Tables.Count > 0)
+                    {
+                        DataTable dtInvEditFlags = objDs.Tables[objDs.Tables.Count - 1];
+                        if (dtInvEditFlags != null && dtInvEditFlags.Rows.Count > 0
+                            && dtInvEditFlags.Columns.Contains("PUR_GSTRFlag")
+                            && dtInvEditFlags.Columns.Contains("PUR_Approval_STSID"))
+                        {
+                            int varGSTRFlag = 0;
+                            int varApprovalStsid = 0;
+                            int.TryParse(Convert.ToString(dtInvEditFlags.Rows[0]["PUR_GSTRFlag"]), out varGSTRFlag);
+                            int.TryParse(Convert.ToString(dtInvEditFlags.Rows[0]["PUR_Approval_STSID"]), out varApprovalStsid);
+                            PbApprovalStsid = varApprovalStsid; // DB authoritative
+
+                            pbVarGSTRFlag = varGSTRFlag;
+                            if (varApprovalStsid == 63 && pbPurchaseEntryUnapprovedFlag != 1 && varGSTRFlag == 0)
+                            {
+                                dpInvoiceDate.Enabled = true;
+                                txtInvoiceNo.Enabled = true;
+                                txtInvoiceNo.ReadOnly = false;
+                                btnSave.Enabled = true;
+                                btnSave.Visible = true;
+                            }
+                        }
                     }
                 }
             }
@@ -7101,6 +7141,12 @@ namespace ROMS
         {
             try
             {
+                // Approved-entry invoice-only update (do not run full purchase update)
+                if (pbPurchaseno != "0" && PbApprovalStsid == 63 && pbPurchaseEntryUnapprovedFlag != 1)
+                {
+                    udfnUpdatePurchaseInvoiceDetails();
+                    return;
+                }
                 if( Txtdiscount.Text.Trim()!="" || txtDiscountamt.Text.Trim()!="")
                 {
                     if(Convert.ToDecimal(Txtdiscount.Text.Trim())!=0)
@@ -7153,6 +7199,63 @@ namespace ROMS
                 MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        public void udfnUpdatePurchaseInvoiceDetails()
+        {
+            try
+            {
+                if (txtInvoiceNo.Text == "")
+                {
+                    errPurchaseentry.SetError(txtInvoiceNo, "Please enter invoice No.");
+                    txtInvoiceNo.BackColor = System.Drawing.ColorTranslator.FromHtml("#fabdbd");
+                    tpInvNo.ShowAlways = true;
+                    tpInvNo.Show("Please enter invoice No.", txtInvoiceNo, 5000);
+                    txtInvoiceNo.Focus();
+                    return;
+                }
+
+                SPDataService objspdservice = new SPDataService();
+                TRN_PurchaseEntry objTRN_PurchaseEntry = new TRN_PurchaseEntry();
+                objTRN_PurchaseEntry.ViewType = 9;
+                objTRN_PurchaseEntry.paraUserID = Convert.ToInt32(varUserID);
+                objTRN_PurchaseEntry.paraIPAddress = MainForm.pbIpAddress;
+                objTRN_PurchaseEntry.paraHostName = MainForm.pbHostName;
+                objTRN_PurchaseEntry.paraOriginator = "Purchase Entry Approved - Invoice Details Update";
+                objTRN_PurchaseEntry.paraPurchaseId = Convert.ToInt32(pbPurchaseno);
+                objTRN_PurchaseEntry.paraINVDate = dpInvoiceDate.Text;
+                objTRN_PurchaseEntry.paraINVNo = txtInvoiceNo.Text;
+
+                string varResult = objspdservice.udfnUpdatePurchaseInvoiceDetails(objTRN_PurchaseEntry);
+                objspdservice.CloseConnection();
+
+                string[] varvalue = (varResult ?? "").Split('~');
+                if (varvalue.Length > 0 && varvalue[0] == "3")
+                {
+                    MessageBox.Show(varvalue.Length > 1 ? varvalue[1] : "Updated successfully", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    varCloseflag = 1;
+                    udfnclose();
+                }
+                else if (varvalue.Length > 0 && varvalue[0] == "4")
+                {
+                    MessageBox.Show(varvalue.Length > 1 ? varvalue[1] : "Update failed", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    btnSave.Focus();
+                }
+                else
+                {
+                    MessageBox.Show("Update failed", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    btnSave.Focus();
+                }
+            }
+            catch (Exception ex)
+            {
+                objError = new DataError();
+                objError.WriteFile(ex);
+                SPDataService objDServ = new SPDataService();
+                string varMessage = objDServ.udfnGetMessages(48);
+                objDServ.CloseConnection();
+                MessageBox.Show(varMessage, "Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
         public void udfnLoadingGrandTotCalculation()
         {
             try
