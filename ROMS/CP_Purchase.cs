@@ -1510,7 +1510,7 @@ namespace ROMS
                                     grdPurchaseList.Rows[i].Cells["GstValue"].Value = Convert.ToString(result[0].GST_Value); 
                                       
                                     PbGstamt = 0; PbNetamt = 0; pbDiffQty = 0; PbDiscamt = 0; PbTaxvalue = 0; pbDisper = 0; 
-                                    pbCostingRate = 0; PbSGstamt = 0; PbCGstamt = 0; PbIGstamt = 0;
+                                    pbCostingRate = 0; PbSGstamt = 0; PbCGstamt = 0; PbIGstamt = 0; PbDicountValue = 0;
                                     decimal varInvQty = 0, varRecQty = 0, varDiffQty = 0, varFreeQty = 0, varPurchaseRate = 0;
                                     if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmInvQty"].Value)) != "")
                                     { varInvQty = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmInvQty"].Value); } 
@@ -1532,9 +1532,13 @@ namespace ROMS
                                     decimal varNetAmt = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmnetamt"].Value)) != "") { varNetAmt = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmnetamt"].Value); }
                                     decimal varDiscPer = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value)) != "") { varDiscPer = Convert.ToDecimal(grdPurchaseList.Rows[i].Cells["clmDiscPer"].Value); }
                                     int varHSNGSTValue = 0; if (Convert.ToString((grdPurchaseList.Rows[i].Cells["GstValue"].Value)) != "") { varHSNGSTValue = Convert.ToInt32(grdPurchaseList.Rows[i].Cells["GstValue"].Value); }
+                                    // Preserve existing discount amount/percent during refresh; recalculate GST/tax/net only.
+                                    varDiscountFlag = 1;
+                                    PbDiscamt = varCellDiscAmt;
+                                    pbDisper = varDiscPer;
                                     udfnValuesCalcultaion(varInvQty, varRecQty, varDiffQty, varPurchaseRate, varCellDiscAmt, varTaxValue, varGstAmt, varNetAmt, varDiscPer, varHSNGSTValue, varFreeQty);
+                                    varDiscountFlag = 0;
                                   
-                                    grdPurchaseList.Rows[i].Cells["clmDiscAmt"].Value = PbDiscamt.ToString("0.00");
                                     grdPurchaseList.Rows[i].Cells["clmCosting"].Value = pbCostingRate.ToString("0.00");
                                     grdPurchaseList.Rows[i].Cells["clmGstamt"].Value = PbGstamt.ToString("0.00");
                                     grdPurchaseList.Rows[i].Cells["clmSGstamt"].Value = PbSGstamt.ToString("0.00");
@@ -12618,9 +12622,8 @@ namespace ROMS
                 }
                 if (varDiscountFlag == 0)
                 {
-                    //purchase rate , quantity, discount percentage  changed  then discount amount calculated 
-                    if (Convert.ToString((grdPurchaseList.CurrentRow.Cells["clmDiscPer"].Value)) != "")
-                    { varDiscPer = Convert.ToDecimal(grdPurchaseList.CurrentRow.Cells["clmDiscPer"].Value); }
+                    // Purchase rate/quantity/discount percentage changed: calculate discount amount from the row's discount percentage.
+                    // Use the passed varDiscPer (row-specific) instead of CurrentRow to avoid wrong-row recalculation during refresh/loops.
                     PbDiscamt = ((varPurchaseRate * varInvQty)) * ((varDiscPer) / 100);
                     varCellDiscAmt = PbDiscamt;
                 }
