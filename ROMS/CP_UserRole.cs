@@ -1497,6 +1497,7 @@ namespace ROMS
 
                                 MainForm.objCP_UserRole_SPL = new CP_UserRole_SPL();
                                 MainForm.objCP_UserRole_SPL.FormBorderStyle = FormBorderStyle.FixedSingle;
+                                MainForm.objCP_UserRole_SPL.ParentUserRole = this;
                                 MainForm.objCP_UserRole_SPL.varmenuid = Convert.ToInt32(row.Cells["clmMenuId"].Value);
                                 MainForm.objCP_UserRole_SPL.PbMenuName = Convert.ToString(row.Cells["clmMenuname"].Value);
                                 MainForm.objCP_UserRole_SPL.varUserRoleID = varUserRoleID;

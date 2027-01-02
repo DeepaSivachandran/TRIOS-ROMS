@@ -28,6 +28,7 @@ namespace ROMS
         public int varmastertype = 0;
         public int varmenuid = 0, varUserRoleID= 0;
         public string PbMenuName = "";
+        public CP_UserRole ParentUserRole = null;
         DataTable objDtMainMenu = new DataTable(); 
         public CP_UserRole_SPL()
         {
@@ -38,6 +39,10 @@ namespace ROMS
         {
             try
             {
+                if (ParentUserRole == null)
+                {
+                    ParentUserRole = MainForm.objCP_UserRole;
+                }
                  
                 objDtMainMenu = MainForm.objDtMenuDetails.Copy();
                   
@@ -81,21 +86,21 @@ namespace ROMS
                 //    }
                 //}
                 grdUserSPLPermission.Rows.Clear();
-                if (MainForm.objCP_UserRole.objDtSplPermissionFilterTable != null)
+                if (ParentUserRole.objDtSplPermissionFilterTable != null)
                 {
-                    if (MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows.Count != 0)
+                    if (ParentUserRole.objDtSplPermissionFilterTable.Rows.Count != 0)
                     {
-                        for (int i = 0; i < MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows.Count; i++)
+                        for (int i = 0; i < ParentUserRole.objDtSplPermissionFilterTable.Rows.Count; i++)
                         {
                             int varViewaccess = 0, varEditaccess = 0;
-                            if (Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["ViewAccess"]) == "9")
+                            if (Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["ViewAccess"]) == "9")
                             {
                                 varViewaccess = 1;
                             }
-                            if (Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["EditAccess"]) == "10") {
+                            if (Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["EditAccess"]) == "10") {
                                 varEditaccess = 1;
                             }
-                            grdUserSPLPermission.Rows.Add(grdUserSPLPermission.Rows.Count + 1, Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_FieldName"]), varViewaccess, varEditaccess, Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_MU_Code"]), Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_Code"]), Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["AccessLevel"]), Convert.ToString(MainForm.objCP_UserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_PrivilegeCode"]));
+                            grdUserSPLPermission.Rows.Add(grdUserSPLPermission.Rows.Count + 1, Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_FieldName"]), varViewaccess, varEditaccess, Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_MU_Code"]), Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_Code"]), Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["AccessLevel"]), Convert.ToString(ParentUserRole.objDtSplPermissionFilterTable.Rows[i]["MUP_PrivilegeCode"]));
                         }
                     }
                     else {
@@ -424,13 +429,13 @@ namespace ROMS
                 varoriginator = "UserRole SPL Access Creation";
                 varType = 3;
 
-                MainForm.objCP_UserRole.objdtMR_UserRole_Menu_SPL_Access.Rows.Clear();
+                ParentUserRole.objdtMR_UserRole_Menu_SPL_Access.Rows.Clear();
 
                 if (grdUserSPLPermission.RowCount > 0)
                 {
                     for (int i = 0; i < grdUserSPLPermission.Rows.Count; i++)
                     {
-                        MainForm.objCP_UserRole.objdtMR_UserRole_Menu_SPL_Access.Rows.Add(
+                        ParentUserRole.objdtMR_UserRole_Menu_SPL_Access.Rows.Add(
                     Convert.ToInt32(grdUserSPLPermission.Rows[i].Cells["clmMenuId"].Value ?? 0),
                     Convert.ToInt32(string.IsNullOrEmpty(grdUserSPLPermission.Rows[i].Cells["clmViewchk"].Value?.ToString()) ? "0" : grdUserSPLPermission.Rows[i].Cells["clmViewchk"].Value), 
                     Convert.ToInt32(string.IsNullOrEmpty(grdUserSPLPermission.Rows[i].Cells["clmEditchk"].Value?.ToString()) ? "0" : grdUserSPLPermission.Rows[i].Cells["clmEditchk"].Value),
@@ -440,8 +445,8 @@ namespace ROMS
                 }
                
 
-                var varGetSameData = from dt1 in MainForm.objCP_UserRole.objDtSplPermission.AsEnumerable()
-                                     join dt2 in MainForm.objCP_UserRole.objdtMR_UserRole_Menu_SPL_Access.AsEnumerable()
+                var varGetSameData = from dt1 in ParentUserRole.objDtSplPermission.AsEnumerable()
+                                     join dt2 in ParentUserRole.objdtMR_UserRole_Menu_SPL_Access.AsEnumerable()
                                      on Convert.ToInt32(dt1["MUP_Code"] ?? 0)
                                      equals Convert.ToInt32(dt2["UAS_Fieldid"] ?? 0)
                                      select new { dt1, dt2 }; 
@@ -481,3 +486,4 @@ namespace ROMS
         }
     }
 }
+
