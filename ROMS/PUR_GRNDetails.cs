@@ -52,6 +52,7 @@ namespace ROMS
         public int varAutocompleteProduct = 0;
         public string varEditPRID = "0";
         public string pbStsID = "0";
+        public bool IsGRNCompleteAllowed = false;
         string varLocationID = "0", varRackID = "0" , varLocationName="" , varRack="", varPrid="" , varPoIDs="";
         public string varBlockedSupplier = "0", varBlockedReason = "0";
         public string pbConditionIDs = "0",pbCondition="";
@@ -7010,6 +7011,14 @@ namespace ROMS
                     {
                         tsbSupplier.Visible = false;
                     }
+                }
+
+                // Special permission (MUP_Code 65, GRN Complete): allow interaction only when permitted.
+                // Existing completed-GRN handling remains unchanged in the status branch above.
+                if (IsGRNCompleteAllowed == false && pbStsID == "17")
+                {
+                    chkCompleted.Enabled = false;
+                    chkCompleted.Checked = false;
                 }
             }
             catch (Exception ex)

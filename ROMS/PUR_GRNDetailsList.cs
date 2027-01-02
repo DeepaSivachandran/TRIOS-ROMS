@@ -29,6 +29,7 @@ namespace ROMS
         string privilege = "";
         public string varGRNReprintId = "";
         List<(int MUP_Code, string EditAccess)> SpecialPermissions = new List<(int, string)>();
+        public bool IsGRNCompleteAllowed = false;
         public PUR_GRNDetailsList()
         {
             InitializeComponent();
@@ -160,6 +161,10 @@ namespace ROMS
                 {
                     udfnFieldAccess();
                 }
+                else
+                {
+                    IsGRNCompleteAllowed = true;
+                }
                 //grdGRNList.Columns["clmCheck"].ReadOnly = false;
             }
             catch (Exception ex)
@@ -175,6 +180,7 @@ namespace ROMS
                 var result = UserAccessHelper.LoadUserAccess(MenuCode);
                 privilege = result.PrivilegeCode;
                 SpecialPermissions = result.SpecialPermissions;
+                IsGRNCompleteAllowed = SpecialPermissions.Any(sp => sp.MUP_Code == 65 && sp.EditAccess.Split(',').Contains("9"));
                 tsbNew.Visible = privilege.Contains("2");
                 tssNew.Visible = privilege.Contains("2");
                 tsbEdit.Visible = privilege.Contains("3");
@@ -763,6 +769,7 @@ namespace ROMS
                     MainForm.objPUR_GRNDetails.varSupplierType = Convert.ToInt32(grdGRNList.SelectedRows[0].Cells["SP_SupplierType"].Value);
                     MainForm.objPUR_GRNDetails.varOrderType = Convert.ToInt32(grdGRNList.SelectedRows[0].Cells["GRN_OrderType"].Value);
                     MainForm.objPUR_GRNDetails.pbStsID = Convert.ToString(grdGRNList.SelectedRows[0].Cells["GRN_STSID"].Value);
+                    MainForm.objPUR_GRNDetails.IsGRNCompleteAllowed = this.IsGRNCompleteAllowed;
                     //objMainForm.CenterEntryForm(this, MainForm.objPUR_GRNDetails);
                     MainForm main = (MainForm)this.MdiParent;
                     main.IsEntryFormOpen = true;
